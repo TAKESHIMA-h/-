@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * デザイントークン
+ * メイン: ネイビー / ポジティブ: グリーン / 警告: オレンジ / 背景: ライトグレー
+ * ダークモードは自動反転ではなく、暗い背景で読みやすい値を個別に選んでいる。
+ */
+:root {
+  --radius: 0.75rem;
+  --background: #f3f5f8;
+  --foreground: #13213a;
+  --card: #ffffff;
+  --card-foreground: #13213a;
+  --popover: #ffffff;
+  --popover-foreground: #13213a;
+  --primary: #1b365d;
+  --primary-foreground: #ffffff;
+  --secondary: #e7ecf3;
+  --secondary-foreground: #1b365d;
+  --muted: #eef1f5;
+  --muted-foreground: #5a6678;
+  --accent: #e7ecf3;
+  --accent-foreground: #13213a;
+  --destructive: #c62828;
+  --border: #e1e6ed;
+  --input: #cfd7e2;
+  --ring: #1b365d;
+  --positive: #15803d;
+  --positive-soft: #e6f4ea;
+  --warning: #c2410c;
+  --warning-soft: #fdefe6;
+  --info-soft: #e8eef7;
+  /* チャート */
+  --chart-surface: #ffffff;
+  --chart-grid: #e7e9ee;
+  --chart-axis: #c2c8d2;
+  --chart-text: #5f6b7c;
+  --chart-main: #1b365d;
+  --chart-plan: #9aa5b5;
+  --chart-wash: rgba(27, 54, 93, 0.1);
+}
+
+.dark {
+  --background: #0a1120;
+  --foreground: #e6ebf3;
+  --card: #111a2c;
+  --card-foreground: #e6ebf3;
+  --popover: #131d31;
+  --popover-foreground: #e6ebf3;
+  --primary: #8db4ec;
+  --primary-foreground: #0a1120;
+  --secondary: #1b2740;
+  --secondary-foreground: #dbe5f5;
+  --muted: #172238;
+  --muted-foreground: #9aa5b8;
+  --accent: #1d2a44;
+  --accent-foreground: #e6ebf3;
+  --destructive: #f87171;
+  --border: #233149;
+  --input: #2d3d59;
+  --ring: #8db4ec;
+  --positive: #4ade80;
+  --positive-soft: rgba(74, 222, 128, 0.12);
+  --warning: #fb923c;
+  --warning-soft: rgba(251, 146, 60, 0.13);
+  --info-soft: rgba(141, 180, 236, 0.12);
+  --chart-surface: #111a2c;
+  --chart-grid: #222e44;
+  --chart-axis: #3a4862;
+  --chart-text: #9aa5b8;
+  --chart-main: #8db4ec;
+  --chart-plan: #5d6a80;
+  --chart-wash: rgba(141, 180, 236, 0.12);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", "Noto Sans JP Variable", "Hiragino Sans", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info-soft: var(--info-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "palt" 1;
+  }
+  /* 数字の入力でスピンボタンを出さない */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

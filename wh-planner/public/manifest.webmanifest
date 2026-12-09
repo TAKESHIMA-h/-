@@ -1,0 +1,21 @@
+{
+  "name": "ワーホリ資金プランナー",
+  "short_name": "ワーホリ資金",
+  "description": "目標から逆算してお金の使い方と働き方を管理する個人用アプリ",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f8",
+  "theme_color": "#1b365d",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "支出を登録", "url": "/add/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "月間予算", "url": "/budget/" }
+  ]
+}
