@@ -2,7 +2,8 @@
  * ダッシュボードなど複数の画面で使う計算結果をまとめて作る。
  * すべて登録データ（AppData）と「今日」から計算し、外部APIは使わない。
  */
-import type { AppData, ISODate, Transaction } from "../types";
+import type { AppData, DailyBudgetKey, ISODate, Transaction } from "../types";
+import { dailyBudgetStatuses, type DailyBudgetStatus } from "./daily-budget";
 import { diffDays, firstDayOf, monthOf, yearOf } from "./dates";
 import { assetSummary, type AssetSummary } from "./ledger";
 import { budgetStatus, earningsNeeded, type BudgetStatus, type EarningsNeeded } from "./budget";
@@ -23,6 +24,8 @@ export interface Snapshot {
   month: string;
   assets: AssetSummary;
   budget: BudgetStatus;
+  /** 食費・交際費の日次予算（繰り越しあり） */
+  daily: Record<DailyBudgetKey, DailyBudgetStatus>;
   goal: GoalProgress;
   earnings: EarningsNeeded;
   pace: Pace;
@@ -55,6 +58,7 @@ export function computeSnapshot(data: AppData, today: ISODate): Snapshot {
     month: monthOf(today),
     assets,
     budget,
+    daily: dailyBudgetStatuses(settings, txs, today),
     goal,
     earnings,
     pace,

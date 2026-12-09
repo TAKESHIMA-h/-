@@ -3,7 +3,8 @@
  * 節約を強制したり不安をあおったりせず、「あといくら」「このままなら」を示す。
  */
 import type { AppData } from "../types";
-import { EXPENSE_CATEGORY_LABELS, INCOME_SOURCE_LABELS, WORK_SOURCES } from "../constants";
+import { DAILY_BUDGET_KEYS } from "../types";
+import { DAILY_BUDGET_LABELS, EXPENSE_CATEGORY_LABELS, INCOME_SOURCE_LABELS, WORK_SOURCES } from "../constants";
 import { formatDateJa, formatMonthJa } from "./dates";
 import { manYen, pct, yen } from "../format";
 import { effectiveHourly, summarizeMonth } from "./ledger";
@@ -98,7 +99,53 @@ export function buildAdvice(data: AppData, snap: Snapshot): Advice[] {
       id: "pace-over",
       level: "warning",
       text: `現在の支出ペースでは、月末に生活予算を約${yen(over)}超える可能性があります。`,
-      detail: `残り${b.daysLeft}日を1日あたり${yen(b.dailyAllowance)}以内にすると予算内に収まります。`,
+      detail: `今月あと自由に使えるお金は${yen(b.freeToSpend)}（残り${b.daysLeft}日）です。`,
+      href: "/budget/",
+    });
+  }
+
+  // 3b. 食費・交際費の日次予算
+  for (const k of DAILY_BUDGET_KEYS) {
+    const d = snap.daily[k];
+    const label = DAILY_BUDGET_LABELS[k];
+    if (d.monthBudget <= 0) continue;
+    if (d.monthRemaining < 0) {
+      out.push({
+        id: `daily-month-over-${k}`,
+        level: "warning",
+        text: `今月の${label}が月間予算（${yen(d.monthBudget)}）を${yen(-d.monthRemaining)}超えています。`,
+        detail: "超えた分は来月の日次予算には持ち越しませんが、今月の貯金額はその分少なくなります。",
+        href: "/budget/",
+      });
+    } else if (d.todayRemaining < 0) {
+      out.push({
+        id: `daily-today-over-${k}`,
+        level: "warning",
+        text: `${label}が今日の予算を${yen(-d.todayRemaining)}超えています。`,
+        detail:
+          d.tomorrowBase !== null
+            ? `超えた分は明日の予算から差し引かれます（明日使える金額は${yen(d.todayRemaining + d.tomorrowBase)}）。`
+            : "今日は月末なので、明日（1日）から予算はリセットされます。超えた分は今月の貯金額に反映されます。",
+        href: "/budget/",
+      });
+    } else if (d.carryIn < 0) {
+      out.push({
+        id: `daily-carry-minus-${k}`,
+        level: "info",
+        text: `${label}は前日までに${yen(-d.carryIn)}使いすぎたため、今日使える金額は${yen(d.available)}です。`,
+        detail: `基本予算${yen(d.base)}から差し引いています。月が変わるとリセットされます。`,
+        href: "/budget/",
+      });
+    }
+  }
+
+  // 3c. 予算の合計が生活予算を超えていないか
+  if (b.plannedTotal > b.livingBudget) {
+    out.push({
+      id: "planned-over-living",
+      level: "info",
+      text: `固定費などの予算と食費・交際費の日次予算の合計（${yen(b.plannedTotal)}）が、生活予算（${yen(b.livingBudget)}）を${yen(b.plannedTotal - b.livingBudget)}上回っています。`,
+      detail: "日次予算どおりに使うと、その分はアルバイト収入などでまかなうことになります。月間予算の画面で生活予算か日次予算を見直せます。",
       href: "/budget/",
     });
   }
@@ -232,7 +279,7 @@ export function buildAdvice(data: AppData, snap: Snapshot): Advice[] {
       id: "budget-room",
       level: "positive",
       text: `今月は予算に余裕があります（月末の見込みで約${yen(b.livingBudget - b.projectedLivingSpend)}残ります）。`,
-      detail: "余った分は貯金に回すか、交際費などに使うかを選べます。",
+      detail: "余った分は翌月に繰り越さず、そのまま今月の貯金額になります。",
     });
   }
 

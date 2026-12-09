@@ -44,10 +44,10 @@ describe("dates", () => {
     expect(diffDays("2026-12-09", "2028-04-01")).toBe(479);
   });
 
-  it("uses the local calendar date, not UTC", () => {
-    // 2027-01-01 00:30 in local time must still be January 1st
-    expect(todayISO(new Date(2027, 0, 1, 0, 30))).toBe("2027-01-01");
-    expect(todayISO(new Date(2026, 11, 31, 23, 59))).toBe("2026-12-31");
+  it("uses the Japan calendar date, not UTC or the device's time zone", () => {
+    // 日本時間 2027-01-01 00:30 は 1月1日
+    expect(todayISO(new Date("2027-01-01T00:30:00+09:00"))).toBe("2027-01-01");
+    expect(todayISO(new Date("2026-12-31T23:59:00+09:00"))).toBe("2026-12-31");
     expect(isValidISODate("2027-02-29")).toBe(false);
     expect(isValidISODate("2028-02-29")).toBe(true);
   });

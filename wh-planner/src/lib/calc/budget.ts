@@ -8,11 +8,14 @@
  * - 自由に使える額を、今日を含む残り日数で割ったものが「1日あたりの使用可能額」。
  *   今日使った分（固定費の支払いを除く）を足し戻してから割るので、1日の中で目安額が変わらない。
  * - 貯金は「仕送りで生活費、アルバイト収入を貯金へ」という方針で、収入目標側で確保する。
+ * - 食費・交際費などのカテゴリーは日次予算（daily-budget.ts）で管理するので、カテゴリー別の予算行には含めない。
  */
 import type { ExpenseCategory, ISODate, Settings, Transaction } from "../types";
 import { EXPENSE_CATEGORIES } from "../types";
 import { daysInMonth, daysLeftInMonth, dayOf, monthOf } from "./dates";
 import { isLivingExpense, summarizeMonth, type MonthSummary } from "./ledger";
+import { dailyBudgetKeyOf, dailyBudgetsOf, monthlyAllotment } from "./daily-budget";
+import { DAILY_BUDGET_KEYS } from "../types";
 
 export interface CategoryBudgetLine {
   category: ExpenseCategory;
@@ -54,8 +57,10 @@ export interface BudgetStatus {
   /** 今日あと使える額（マイナスは今日の目安を超過） */
   todayRemaining: number;
   categories: CategoryBudgetLine[];
-  /** 予算を設定していないカテゴリー向けの自由枠 */
+  /** 予算を設定していないカテゴリー向けの自由枠（日次予算のカテゴリーを除く） */
   unbudgeted: { allocated: number; spent: number; remaining: number };
+  /** カテゴリー予算と日次予算（この月の分）の合計。生活予算を超えていれば見直しが必要 */
+  plannedTotal: number;
   /** 確定済み＋未払い固定費が予算を超えた額 */
   overBudget: number;
   /** 今のペースが続いた場合の月末の生活費（月の初めは null） */
@@ -69,7 +74,7 @@ export interface BudgetStatus {
 export const PACE_MIN_DAY = 7;
 
 export function budgetStatus(
-  settings: Pick<Settings, "livingBudget" | "categoryBudgets" | "excludedFromLivingBudget">,
+  settings: Pick<Settings, "livingBudget" | "categoryBudgets" | "excludedFromLivingBudget"> & Partial<Pick<Settings, "dailyBudgets">>,
   txs: Transaction[],
   today: ISODate,
 ): BudgetStatus {
@@ -113,6 +118,8 @@ export function budgetStatus(
   let unbudgetedSpent = 0;
   for (const c of EXPENSE_CATEGORIES) {
     if (settings.excludedFromLivingBudget.includes(c)) continue;
+    // 日次予算で管理するカテゴリーは別に集計する
+    if (dailyBudgetKeyOf(settings, c)) continue;
     const budget = settings.categoryBudgets[c] ?? 0;
     const spent = spentByCat[c] ?? 0;
     const planned = plannedByCat[c] ?? 0;
@@ -130,7 +137,10 @@ export function budgetStatus(
       unbudgetedSpent += spent + planned;
     }
   }
-  const unbudgetedAllocated = Math.max(0, settings.livingBudget - budgetedTotal);
+  const dailyCfg = dailyBudgetsOf(settings);
+  const dailyTotal = DAILY_BUDGET_KEYS.reduce((s, k) => s + monthlyAllotment(dailyCfg[k], month), 0);
+  const plannedTotal = budgetedTotal + dailyTotal;
+  const unbudgetedAllocated = Math.max(0, settings.livingBudget - plannedTotal);
 
   const day = dayOf(today);
   const projectedLivingSpend =
@@ -158,6 +168,7 @@ export function budgetStatus(
       spent: unbudgetedSpent,
       remaining: unbudgetedAllocated - unbudgetedSpent,
     },
+    plannedTotal,
     overBudget: Math.max(0, livingSpent + unpaidFixed - settings.livingBudget),
     projectedLivingSpend,
     outsideBudgetSpent: summary.businessExpense + summary.excludedExpense,

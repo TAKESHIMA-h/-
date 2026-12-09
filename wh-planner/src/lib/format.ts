@@ -2,9 +2,10 @@
 
 const yenFmt = new Intl.NumberFormat("ja-JP");
 
-/** 12,345円 */
+/** 12,345円（マイナスは −12,345円） */
 export function yen(n: number): string {
-  return `${yenFmt.format(Math.round(n))}円`;
+  const r = Math.round(n);
+  return r < 0 ? `−${yenFmt.format(-r)}円` : `${yenFmt.format(r)}円`;
 }
 
 /** 符号付き（+12,345円 / −12,345円） */

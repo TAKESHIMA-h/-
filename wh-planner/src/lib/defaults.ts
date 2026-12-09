@@ -1,7 +1,8 @@
-import type { Account, AccountKind, Fund, ISODate, Settings, Timestamp, Transaction } from "./types";
-import { FUND_KEYS } from "./types";
+import type { Account, AccountKind, DailyBudgetConfig, DailyBudgetKey, Fund, ISODate, Settings, Timestamp, Transaction } from "./types";
+import { DAILY_BUDGET_KEYS, FUND_KEYS } from "./types";
 import {
   DEFAULT_CATEGORY_BUDGETS,
+  DEFAULT_DAILY_BUDGETS,
   DEFAULT_THRESHOLD_AMOUNT,
   FUND_LABELS,
 } from "./constants";
@@ -37,6 +38,7 @@ export function createDefaultSettings(now: Timestamp = nowTs()): Settings {
     monthlyAllowance,
     livingBudget,
     categoryBudgets: { ...DEFAULT_CATEGORY_BUDGETS },
+    dailyBudgets: cloneDailyBudgets(DEFAULT_DAILY_BUDGETS),
     excludedFromLivingBudget: ["wh_prep"],
     incomeThresholds: [
       {
@@ -59,6 +61,27 @@ export function createDefaultSettings(now: Timestamp = nowTs()): Settings {
     defaultIncomeAccount: {},
     defaultExpenseAccountId: null,
   };
+}
+
+export function cloneDailyBudgets(src: Record<DailyBudgetKey, DailyBudgetConfig>): Record<DailyBudgetKey, DailyBudgetConfig> {
+  return Object.fromEntries(DAILY_BUDGET_KEYS.map((k) => [k, { ...src[k], categories: [...src[k].categories] }])) as Record<
+    DailyBudgetKey,
+    DailyBudgetConfig
+  >;
+}
+
+/**
+ * 古い設定（日次予算の項目がない）を新しい形にする。記録や他の設定は変えない。
+ * 食費・交際費などは日次予算で管理するようになるため、それらのカテゴリー予算は日次予算に置き換える。
+ */
+export function migrateSettings<T extends Partial<Settings>>(s: T): T {
+  if (s.dailyBudgets) return s;
+  const dailyBudgets = cloneDailyBudgets(DEFAULT_DAILY_BUDGETS);
+  const managed = new Set(DAILY_BUDGET_KEYS.flatMap((k) => dailyBudgets[k].categories));
+  const categoryBudgets = Object.fromEntries(
+    Object.entries(s.categoryBudgets ?? {}).filter(([c]) => !managed.has(c as never)),
+  ) as Settings["categoryBudgets"];
+  return { ...s, dailyBudgets, categoryBudgets };
 }
 
 export function makeAccount(

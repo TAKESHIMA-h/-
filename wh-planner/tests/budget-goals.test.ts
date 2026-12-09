@@ -29,8 +29,9 @@ describe("budget", () => {
     expect(b.freeToSpend).toBe(79000 - 34500);
     expect(b.daysLeft).toBe(22);
     expect(b.dailyAllowance).toBe(Math.floor(44500 / 22));
-    const food = b.categories.find((c) => c.category === "food")!;
-    expect(food.remaining).toBe(26000);
+    // 食費・交際費は日次予算で管理するので、カテゴリー別の予算行には出さない
+    expect(b.categories.find((c) => c.category === "food")).toBeUndefined();
+    expect(b.plannedTotal).toBe(34500 + 30000 + 35000);
     const rent = b.categories.find((c) => c.category === "rent")!;
     expect(rent.planned).toBe(26000);
     expect(rent.remaining).toBe(0);

@@ -4,9 +4,11 @@
  */
 import Dexie, { type EntityTable } from "dexie";
 import type { Account, FixedCost, Fund, Settings, Transaction } from "../types";
+import { migrateSettings } from "../defaults";
 
 export const DB_NAME = "wh-planner";
-export const SCHEMA_VERSION = 1;
+/** 1: 初版 / 2: 食費・交際費の日次予算（設定に dailyBudgets を追加） */
+export const SCHEMA_VERSION = 2;
 
 export interface MetaRow {
   key: string;
@@ -23,7 +25,7 @@ export class AppDB extends Dexie {
 
   constructor(name = DB_NAME) {
     super(name);
-    this.version(SCHEMA_VERSION).stores({
+    this.version(1).stores({
       settings: "id",
       accounts: "id, updatedAt",
       transactions: "id, date, type, status, fixedCostId, updatedAt",
@@ -31,6 +33,19 @@ export class AppDB extends Dexie {
       funds: "id, updatedAt",
       meta: "key",
     });
+    // 既存の記録はそのまま。設定に日次予算を加える
+    this.version(2)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table("settings")
+          .toCollection()
+          .modify((s: Settings) => {
+            const next = migrateSettings(s);
+            s.dailyBudgets = next.dailyBudgets;
+            s.categoryBudgets = next.categoryBudgets;
+          }),
+      );
   }
 }
 

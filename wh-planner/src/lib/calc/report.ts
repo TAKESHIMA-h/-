@@ -3,7 +3,9 @@
  */
 import type { AppData, ISODate, MonthKey } from "../types";
 import { EXPENSE_CATEGORIES } from "../types";
-import { EXPENSE_CATEGORY_LABELS, INCOME_SOURCE_LABELS, WORK_SOURCES } from "../constants";
+import { DAILY_BUDGET_LABELS, EXPENSE_CATEGORY_LABELS, INCOME_SOURCE_LABELS, WORK_SOURCES } from "../constants";
+import { DAILY_BUDGET_KEYS } from "../types";
+import { dailyBudgetStatus } from "./daily-budget";
 import { addMonths, firstDayOf, lastDayOf, monthNumber, monthOf, yearOf } from "./dates";
 import { manYen, yen } from "../format";
 import { effectiveHourly, summarizeMonth, type MonthSummary } from "./ledger";
@@ -83,6 +85,35 @@ export function monthlyReport(data: AppData, month: MonthKey, today: ISODate): M
       text: `${label}の固定費のうち${budget.unpaidFixedItems.length}件（${yen(budget.unpaidFixed)}）が未確定のため、この金額には含まれていません。支払済みなら確定してください。`,
     });
   }
+  // 食費・交際費の日次予算（余りも超過も翌月には持ち越さず、貯金額にそのまま表れる）
+  for (const k of DAILY_BUDGET_KEYS) {
+    const d = dailyBudgetStatus(settings, txs, asOf, k);
+    if (d.monthBudget <= 0) continue;
+    const name = DAILY_BUDGET_LABELS[k];
+    if (inProgress) {
+      lines.push({
+        key: `daily-${k}`,
+        tone: d.monthRemaining < 0 ? "warning" : "neutral",
+        text:
+          d.monthRemaining >= 0
+            ? `${name}はここまでに${yen(d.monthSpent)}使い、今月の残りは${yen(d.monthRemaining)}です（今日あと使える金額は${yen(d.todayRemaining)}）。`
+            : `${name}はここまでに${yen(d.monthSpent)}使い、月間予算${yen(d.monthBudget)}を${yen(-d.monthRemaining)}超えています。`,
+      });
+    } else if (d.monthRemaining >= 0) {
+      lines.push({
+        key: `daily-${k}`,
+        tone: "positive",
+        text: `${name}は${yen(d.monthSpent)}で、予算${yen(d.monthBudget)}に対して${yen(d.monthRemaining)}余りました。余った分は翌月に繰り越さず、この月の貯金額に含まれています。`,
+      });
+    } else {
+      lines.push({
+        key: `daily-${k}`,
+        tone: "warning",
+        text: `${name}は${yen(d.monthSpent)}で、予算${yen(d.monthBudget)}を${yen(-d.monthRemaining)}超えました。翌月の予算には持ち越しませんが、この月の貯金額はその分少なくなっています。`,
+      });
+    }
+  }
+
   const outside = summary.businessExpense + summary.excludedExpense;
   if (outside > 0) {
     lines.push({

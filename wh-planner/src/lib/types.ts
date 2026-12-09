@@ -184,6 +184,24 @@ export interface AnnualIncomeAdjustment {
   contractExpenses: number;
 }
 
+// ---- 日次予算（食費・交際費） ----
+
+export const DAILY_BUDGET_KEYS = ["food", "social"] as const;
+export type DailyBudgetKey = (typeof DAILY_BUDGET_KEYS)[number];
+
+/**
+ * 1日ごとに予算を付与し、使わなかった分（使いすぎた分）を翌日に繰り越す予算。
+ * 毎月1日に繰越を0に戻す。
+ */
+export interface DailyBudgetConfig {
+  /** 1日あたりの基本予算。0 なら月間予算をその月の日数で割る */
+  dailyAmount: number;
+  /** 月間予算。1日ごとの予算の合計はこの額を超えない */
+  monthlyAmount: number;
+  /** この予算で管理する支出カテゴリー（ほかの日次予算と重複しない） */
+  categories: ExpenseCategory[];
+}
+
 // ---- シミュレーション ----
 
 export type ScenarioKey = "optimistic" | "standard" | "pessimistic";
@@ -264,8 +282,10 @@ export interface Settings extends SyncMeta {
   monthlyAllowance: number;
   /** 月の生活予算 */
   livingBudget: number;
-  /** カテゴリーごとの予算（未設定・0 のカテゴリーは「その他の自由枠」から使う） */
+  /** カテゴリーごとの予算（未設定・0 のカテゴリーは「その他の自由枠」から使う）。日次予算のカテゴリーは除く */
   categoryBudgets: Partial<Record<ExpenseCategory, number>>;
+  /** 食費・交際費の日次予算（繰り越しあり） */
+  dailyBudgets: Record<DailyBudgetKey, DailyBudgetConfig>;
   /** 生活予算の対象外とするカテゴリー（貯金から支払う想定のもの） */
   excludedFromLivingBudget: ExpenseCategory[];
   incomeThresholds: IncomeThreshold[];

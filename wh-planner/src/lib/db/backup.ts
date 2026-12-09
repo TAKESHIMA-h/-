@@ -12,7 +12,7 @@ import {
   INCOME_SOURCE_LABELS,
 } from "../constants";
 import { isValidISODate } from "../calc/dates";
-import { createDefaultSettings } from "../defaults";
+import { createDefaultSettings, migrateSettings } from "../defaults";
 
 export const BACKUP_APP_ID = "wh-planner";
 
@@ -81,7 +81,8 @@ export function parseBackup(text: string): BackupFile {
     }
   }
   // 古いバックアップに無い設定項目は初期値で補う
-  const settings = (data.settings as Settings[]).map((s) => ({ ...createDefaultSettings(s.createdAt), ...s }));
+  // 古い形式の設定は先に新しい形にしてから、足りない項目を初期値で補う
+  const settings = (data.settings as Settings[]).map((s) => ({ ...createDefaultSettings(s.createdAt), ...migrateSettings(s) }));
   return { ...(json as unknown as BackupFile), data: { ...(json.data as BackupFile["data"]), settings } };
 }
 

@@ -18,9 +18,10 @@ import {
   INCOME_KIND_LABELS,
   INCOME_SOURCE_LABELS,
   ACCOUNT_KIND_LABELS,
+  DAILY_BUDGET_SHORT_LABELS,
 } from "@/lib/constants";
 import { CATEGORY_ICONS, QUICK_CATEGORY_ORDER, SOURCE_ICONS } from "@/lib/icons";
-import { INCOME_KINDS, INCOME_SOURCES, type ExpenseCategory, type IncomeKind, type IncomeSource, type Transaction, type TransactionType } from "@/lib/types";
+import { DAILY_BUDGET_KEYS, INCOME_KINDS, INCOME_SOURCES, type ExpenseCategory, type IncomeKind, type IncomeSource, type Transaction, type TransactionType } from "@/lib/types";
 import { addTransaction, confirmPlanned, updateTransaction, ValidationError, type TransactionInput } from "@/lib/db/repo";
 import { findMatchingPlanned } from "@/lib/calc/fixedCosts";
 import { computeSnapshot, type Snapshot } from "@/lib/calc/snapshot";
@@ -43,11 +44,14 @@ export interface ImpactRow {
 export function TransactionForm({
   initial,
   defaultType = "expense",
+  defaultCategory = null,
   onSaved,
   autoFocusAmount = false,
 }: {
   initial?: Transaction;
   defaultType?: FormType;
+  /** 新規登録で最初に選んでおくカテゴリー（ホームの「＋記録」から） */
+  defaultCategory?: ExpenseCategory | null;
   onSaved?: (result: { tx: Transaction | null; impact: ImpactRow[] }) => void;
   autoFocusAmount?: boolean;
 }) {
@@ -56,7 +60,7 @@ export function TransactionForm({
   const [type, setType] = React.useState<FormType>((initial?.type as FormType) ?? defaultType);
   const [amount, setAmount] = React.useState<number | null>(initial?.amount ?? null);
   const [date, setDate] = React.useState<string>(initial?.date ?? ctx?.today ?? "");
-  const [category, setCategory] = React.useState<ExpenseCategory | null>(initial?.category ?? null);
+  const [category, setCategory] = React.useState<ExpenseCategory | null>(initial?.category ?? defaultCategory);
   const [source, setSource] = React.useState<IncomeSource | null>(initial?.incomeSource ?? null);
   const [kind, setKind] = React.useState<IncomeKind | null>(initial?.incomeKind ?? null);
   // 口座は選ばれていなければ種類ごとの既定の口座を使う（下で導出）
@@ -149,8 +153,12 @@ export function TransactionForm({
     const rows: ImpactRow[] = [];
     const curMonth = monthOf(today);
     if (monthOf(input.date) === curMonth) {
-      if (input.date === today) rows.push({ label: "今日あと使える", before: before.budget.todayRemaining, after: after.budget.todayRemaining, higherIsBetter: true });
-      else rows.push({ label: "1日あたりの目安", before: before.budget.dailyAllowance, after: after.budget.dailyAllowance, higherIsBetter: true });
+      for (const k of DAILY_BUDGET_KEYS) {
+        const label = DAILY_BUDGET_SHORT_LABELS[k];
+        rows.push({ label: `${label}：今日あと使える`, before: before.daily[k].todayRemaining, after: after.daily[k].todayRemaining, higherIsBetter: true });
+        if (input.date !== today)
+          rows.push({ label: `今月の残り${label}`, before: before.daily[k].monthRemaining, after: after.daily[k].monthRemaining, higherIsBetter: true });
+      }
       rows.push({ label: "今月の自由に使えるお金", before: before.budget.freeToSpend, after: after.budget.freeToSpend, higherIsBetter: true });
       rows.push({ label: "今月の貯金額", before: before.budget.summary.net, after: after.budget.summary.net, higherIsBetter: true });
       rows.push({ label: "今月あと稼ぐ必要がある額", before: before.earnings.remaining, after: after.earnings.remaining, higherIsBetter: false });

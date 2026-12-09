@@ -126,7 +126,8 @@ describe("monthly report and advice", () => {
     const snap = computeSnapshot(data, "2027-02-05");
     const advice = buildAdvice(data, snap);
     const texts = advice.map((a) => a.text);
-    expect(texts.some((t) => t.includes("交際費が予算"))).toBe(true);
+    // 2月は3日に交際費10,000円 → 5日までの日次予算 floor(35,000×5/28)=6,250円 を超えている
+    expect(texts).toContain("交際費・その他が今日の予算を3,750円超えています。");
     expect(texts.some((t) => t.includes("あと") && t.includes("稼ぐと"))).toBe(true);
     // 警告が先に並ぶ
     const levels = advice.map((a) => a.level);

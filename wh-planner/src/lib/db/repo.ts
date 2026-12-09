@@ -6,6 +6,8 @@
 import type {
   Account,
   AccountKind,
+  DailyBudgetConfig,
+  DailyBudgetKey,
   ExpenseCategory,
   FixedCost,
   Fund,
@@ -14,8 +16,10 @@ import type {
   Settings,
   Transaction,
 } from "../types";
+import { DAILY_BUDGET_KEYS } from "../types";
 import { getDB, type AppDB } from "./db";
 import {
+  cloneDailyBudgets,
   createDefaultSettings,
   makeAccount,
   makeDefaultFunds,
@@ -33,7 +37,7 @@ import {
 import { validateAllocation } from "../calc/funds";
 import { assetSummary } from "../calc/ledger";
 import { defaultSimulation } from "../calc/simulation";
-import { DEFAULT_KIND_BY_SOURCE } from "../constants";
+import { DEFAULT_DAILY_BUDGETS, DEFAULT_KIND_BY_SOURCE } from "../constants";
 
 export class ValidationError extends Error {
   constructor(message: string) {
@@ -55,6 +59,58 @@ export async function updateSettings(patch: Partial<Omit<Settings, "id">>, d: Ap
   await d.settings.put({ ...cur, ...patch, id: "settings", updatedAt: nowTs() });
 }
 
+// ---------------------------------------------------------------- 日次予算
+
+/** 日次予算を検証し、日次予算で管理するカテゴリーをカテゴリー予算から外した設定項目を返す */
+function dailyBudgetFields(
+  cfg: Record<DailyBudgetKey, DailyBudgetConfig>,
+  categoryBudgets: Partial<Record<ExpenseCategory, number>>,
+): Pick<Settings, "dailyBudgets" | "categoryBudgets"> {
+  const seen = new Set<ExpenseCategory>();
+  for (const k of DAILY_BUDGET_KEYS) {
+    const c = cfg[k];
+    assertAmount(c.dailyAmount, "1日あたりの予算", true);
+    assertAmount(c.monthlyAmount, "月間予算", true);
+    for (const cat of c.categories) {
+      if (seen.has(cat)) throw new ValidationError("同じカテゴリーを食費と交際費の両方に入れることはできません");
+      seen.add(cat);
+    }
+  }
+  const dailyBudgets = cloneDailyBudgets(cfg);
+  const rest = Object.fromEntries(Object.entries(categoryBudgets).filter(([c]) => !seen.has(c as ExpenseCategory)));
+  return { dailyBudgets, categoryBudgets: rest };
+}
+
+/** 日次予算の設定を保存する（記録はそのままで、繰越額は記録から計算し直される） */
+export async function saveDailyBudgets(cfg: Record<DailyBudgetKey, DailyBudgetConfig>, d: AppDB = db()) {
+  const cur = (await loadSettings(d)) ?? createDefaultSettings();
+  await updateSettings(dailyBudgetFields(cfg, cur.categoryBudgets), d);
+}
+
+export interface BudgetSettingsInput {
+  livingBudget: number;
+  monthlyAllowance: number;
+  categoryBudgets: Partial<Record<ExpenseCategory, number>>;
+  excludedFromLivingBudget: ExpenseCategory[];
+  dailyBudgets: Record<DailyBudgetKey, DailyBudgetConfig>;
+}
+
+/** 月間予算の画面の「予算を保存」：生活予算・カテゴリー予算・日次予算をまとめて保存する */
+export async function saveBudgetSettings(input: BudgetSettingsInput, d: AppDB = db()) {
+  assertAmount(input.livingBudget, "生活予算", true);
+  assertAmount(input.monthlyAllowance, "仕送り", true);
+  for (const v of Object.values(input.categoryBudgets)) assertAmount(v ?? 0, "カテゴリーの予算", true);
+  await updateSettings(
+    {
+      livingBudget: input.livingBudget,
+      monthlyAllowance: input.monthlyAllowance,
+      excludedFromLivingBudget: [...input.excludedFromLivingBudget],
+      ...dailyBudgetFields(input.dailyBudgets, input.categoryBudgets),
+    },
+    d,
+  );
+}
+
 // ---------------------------------------------------------------- 初期設定
 
 export interface SetupInput {
@@ -68,6 +124,8 @@ export interface SetupInput {
   monthlyAllowance: number;
   livingBudget: number;
   categoryBudgets: Partial<Record<ExpenseCategory, number>>;
+  /** 食費・交際費の日次予算（省略時は初期値） */
+  dailyBudgets?: Record<DailyBudgetKey, DailyBudgetConfig>;
   incomeThreshold: number;
   accounts: { name: string; kind: AccountKind; balance: number; isSavings: boolean }[];
   fixedCosts: {
@@ -127,7 +185,7 @@ export async function completeSetup(input: SetupInput, d: AppDB = db()) {
     preDepartureTotalGoal: input.preDepartureTotalGoal,
     monthlyAllowance: input.monthlyAllowance,
     livingBudget: input.livingBudget,
-    categoryBudgets: input.categoryBudgets,
+    ...dailyBudgetFields(input.dailyBudgets ?? DEFAULT_DAILY_BUDGETS, input.categoryBudgets),
     incomeThresholds: base.incomeThresholds.map((t) => ({ ...t, amount: input.incomeThreshold })),
     simulation: defaultSimulation({
       monthlyAllowance: input.monthlyAllowance,

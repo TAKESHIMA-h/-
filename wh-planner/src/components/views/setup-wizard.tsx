@@ -18,9 +18,10 @@ import { MonthPicker } from "@/components/common/month-picker";
 import { Row } from "@/components/common/stat";
 import { completeSetup, ValidationError, type SetupInput } from "@/lib/db/repo";
 import { parseBackup, restoreBackup } from "@/lib/db/backup";
-import { DEFAULT_CATEGORY_BUDGETS, DEFAULT_FIXED_COSTS, DEFAULT_THRESHOLD_AMOUNT, EXPENSE_CATEGORY_LABELS, INCOME_SOURCE_LABELS, WORK_SOURCES } from "@/lib/constants";
+import { DEFAULT_DAILY_BUDGETS, DEFAULT_FIXED_COSTS, DEFAULT_THRESHOLD_AMOUNT, EXPENSE_CATEGORY_LABELS, INCOME_SOURCE_LABELS, WORK_SOURCES } from "@/lib/constants";
 import { dayOf, diffMonths, formatDateJa, isValidISODate, monthOf, yearOf } from "@/lib/calc/dates";
 import { yen } from "@/lib/format";
+import { monthlyAllotment } from "@/lib/calc/daily-budget";
 import type { ExpenseCategory, IncomeSource } from "@/lib/types";
 
 const STEPS = ["目標", "現在のお金", "毎月のお金", "今月のこれまで", "確認"] as const;
@@ -55,8 +56,9 @@ export function SetupWizard() {
   // 3. 毎月のお金
   const [allowance, setAllowance] = React.useState<number | null>(86000);
   const [livingBudget, setLivingBudget] = React.useState<number | null>(86000);
-  const [foodBudget, setFoodBudget] = React.useState<number | null>(DEFAULT_CATEGORY_BUDGETS.food ?? 30000);
-  const [socialBudget, setSocialBudget] = React.useState<number | null>(DEFAULT_CATEGORY_BUDGETS.social ?? 10000);
+  const [foodDaily, setFoodDaily] = React.useState<number | null>(DEFAULT_DAILY_BUDGETS.food.dailyAmount);
+  const [foodMonthly, setFoodMonthly] = React.useState<number | null>(DEFAULT_DAILY_BUDGETS.food.monthlyAmount);
+  const [socialMonthly, setSocialMonthly] = React.useState<number | null>(DEFAULT_DAILY_BUDGETS.social.monthlyAmount);
   const [threshold, setThreshold] = React.useState<number | null>(DEFAULT_THRESHOLD_AMOUNT);
   const [fixed, setFixed] = React.useState<FixedRow[]>(
     DEFAULT_FIXED_COSTS.map((f) => ({ ...f, amount: f.amount, dayOfMonth: 25, paidThisMonth: false })),
@@ -69,6 +71,13 @@ export function SetupWizard() {
 
   const canBackfill = today ? dayOf(today) > 1 : false;
   const fixedTotal = fixed.reduce((s, f) => s + (f.amount ?? 0), 0);
+  const dailyBudgets = {
+    food: { ...DEFAULT_DAILY_BUDGETS.food, dailyAmount: foodDaily ?? 0, monthlyAmount: foodMonthly ?? 0 },
+    social: { ...DEFAULT_DAILY_BUDGETS.social, monthlyAmount: socialMonthly ?? 0 },
+  };
+  // 31日ある月を基準にした、食費・交際費の月の予算
+  const dailyMonthly = monthlyAllotment(dailyBudgets.food, "2027-01") + monthlyAllotment(dailyBudgets.social, "2027-01");
+  const plannedTotal = fixedTotal + dailyMonthly;
   const thisYear = today ? yearOf(today) : 2026;
 
   if (!loaded || !today) return null;
@@ -134,11 +143,8 @@ export function SetupWizard() {
         preDepartureTotalGoal: preDepartureGoal && preDepartureGoal > 0 ? preDepartureGoal : null,
         monthlyAllowance: allowance ?? 0,
         livingBudget: livingBudget ?? 0,
-        categoryBudgets: {
-          ...Object.fromEntries(fixed.filter((f) => (f.amount ?? 0) > 0).map((f) => [f.category, f.amount ?? 0])),
-          food: foodBudget ?? 0,
-          social: socialBudget ?? 0,
-        },
+        categoryBudgets: Object.fromEntries(fixed.filter((f) => (f.amount ?? 0) > 0).map((f) => [f.category, f.amount ?? 0])),
+        dailyBudgets,
         incomeThreshold: threshold ?? DEFAULT_THRESHOLD_AMOUNT,
         accounts: [
           { name: "貯金用口座", kind: "bank_savings", balance: savings ?? 0, isSavings: true },
@@ -319,20 +325,48 @@ export function SetupWizard() {
                 合計 {yen(fixedTotal)}。電気・ガスなど金額が変わるものは、支払ったときに実際の額で確定できます（二重には計上されません）。
               </p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="食費の予算" htmlFor="fb">
-                <AmountInput id="fb" value={foodBudget} onChange={setFoodBudget} />
-              </Field>
-              <Field label="交際費の予算" htmlFor="sb">
-                <AmountInput id="sb" value={socialBudget} onChange={setSocialBudget} />
-              </Field>
+            <div className="space-y-3 rounded-lg border p-3">
+              <div>
+                <p className="text-sm font-medium">食費・交際費の日次予算</p>
+                <p className="text-muted-foreground text-xs">
+                  毎日予算が付与され、使わなかった分は翌日に繰り越されます（使いすぎた分は翌日から差し引き）。毎月1日にリセットされます。
+                </p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
+                <Field label="食費：1日あたり" htmlFor="fd">
+                  <AmountInput id="fd" value={foodDaily} onChange={setFoodDaily} />
+                </Field>
+                <Field label="食費：月の上限" htmlFor="fm" hint="31日の月も上限まで">
+                  <AmountInput id="fm" value={foodMonthly} onChange={setFoodMonthly} />
+                </Field>
+                <Field label="交際費・その他：月間予算" htmlFor="sm" hint="月の日数で割って毎日付与">
+                  <AmountInput id="sm" value={socialMonthly} onChange={setSocialMonthly} />
+                </Field>
+              </div>
+              <p className="text-muted-foreground text-xs">
+                食費には外食、交際費・その他には交通費・ガソリン代・日用品・趣味・その他も含めます。振り分けは「月間予算」画面で変更できます。
+              </p>
             </div>
             {livingBudget !== null && (
-              <p className="text-muted-foreground text-xs">
-                その他（日用品・交通費・趣味など）に使える自由枠：
-                <span className="num font-medium text-foreground">{yen(livingBudget - fixedTotal - (foodBudget ?? 0) - (socialBudget ?? 0))}</span>
-                。カテゴリーごとの配分は「月間予算」画面で変更できます。
-              </p>
+              <div className="bg-muted/60 rounded-lg p-3 text-xs">
+                <p className="text-muted-foreground">
+                  固定費 {yen(fixedTotal)} ＋ 食費・交際費 最大{yen(dailyMonthly)} ＝ <span className="num font-medium text-foreground">{yen(plannedTotal)}</span>
+                </p>
+                {plannedTotal > livingBudget ? (
+                  <div className="mt-1.5 space-y-2">
+                    <p className="text-warning">
+                      生活予算（{yen(livingBudget)}）を{yen(plannedTotal - livingBudget)}上回っています。超えた分はアルバイト収入でまかなう想定になります。
+                    </p>
+                    <Button size="sm" variant="outline" type="button" onClick={() => setLivingBudget(plannedTotal)}>
+                      生活予算を{yen(plannedTotal)}にする
+                    </Button>
+                  </div>
+                ) : (
+                  <p className="text-muted-foreground mt-1">
+                    残り <span className="num font-medium text-foreground">{yen(livingBudget - plannedTotal)}</span> は、予算を決めていないカテゴリー（通信費など）に使える枠です。
+                  </p>
+                )}
+              </div>
             )}
             <Field label="意識している年間収入の基準" htmlFor="th" hint="税金や扶養の条件で基準は変わります。年間収入・扶養の画面で計算方法も含めて変更できます。">
               <AmountInput id="th" value={threshold} onChange={setThreshold} />
@@ -409,6 +443,8 @@ export function SetupWizard() {
             <Row label="生活用のお金" value={yen((cash ?? 0) + (mainBank ?? 0) + (cashless ?? 0))} />
             <Row label="仕送り / 生活予算" value={`${yen(allowance ?? 0)} / ${yen(livingBudget ?? 0)}`} />
             <Row label="固定費" value={fixed.filter((f) => (f.amount ?? 0) > 0).map((f) => EXPENSE_CATEGORY_LABELS[f.category]).join("・") + `（${yen(fixedTotal)}）`} />
+            <Row label="食費の日次予算" value={`1日${yen(foodDaily ?? 0)}・月${yen(foodMonthly ?? 0)}まで`} />
+            <Row label="交際費・その他の予算" value={`月${yen(socialMonthly ?? 0)}（日割り）`} />
             <Row label="年間収入の基準" value={yen(threshold ?? 0)} />
           </CardContent>
         </Card>

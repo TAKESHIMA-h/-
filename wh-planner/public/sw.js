@@ -3,7 +3,7 @@
  * - アプリ本体（HTML/JS/CSS/フォント）をキャッシュしてオフラインでも起動できるようにする
  * - 家計データは IndexedDB にあり、ここでは扱わない。外部への送信もしない
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `wh-planner-${VERSION}`;
 const PAGES = [
   "/",

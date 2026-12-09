@@ -9,12 +9,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { TransactionForm, ImpactPreview, type ImpactRow } from "@/components/forms/transaction-form";
 import { TransactionList } from "@/components/views/transaction-list";
 import { yen } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { DAILY_BUDGET_SHORT_LABELS } from "@/lib/constants";
+import { DAILY_BUDGET_KEYS, EXPENSE_CATEGORIES, type ExpenseCategory } from "@/lib/types";
 
 export function AddView() {
   const ctx = useReadyData();
   const params = useSearchParams();
   const t = params.get("type");
   const defaultType = t === "income" || t === "transfer" ? t : "expense";
+  const c = params.get("category");
+  const defaultCategory = defaultType === "expense" && c && (EXPENSE_CATEGORIES as readonly string[]).includes(c) ? (c as ExpenseCategory) : null;
   const [last, setLast] = React.useState<ImpactRow[] | null>(null);
   if (!ctx) return null;
   const { snapshot } = ctx;
@@ -28,15 +33,28 @@ export function AddView() {
       <PageHeader
         title="収入・支出の登録"
         description={
-          <>
-            今日あと使える額 <span className="num text-foreground font-semibold">{yen(snapshot.budget.todayRemaining)}</span>
-            ・今月の残り生活予算 <span className="num text-foreground font-semibold">{yen(snapshot.budget.remainingLiving)}</span>
-          </>
+          <span className="flex flex-wrap gap-x-3 gap-y-0.5">
+            {DAILY_BUDGET_KEYS.map((k) => (
+              <span key={k}>
+                {DAILY_BUDGET_SHORT_LABELS[k]}：今日あと{" "}
+                <span className={cn("num font-semibold", snapshot.daily[k].todayRemaining < 0 ? "text-warning" : "text-positive")}>
+                  {yen(snapshot.daily[k].todayRemaining)}
+                </span>
+              </span>
+            ))}
+            <span>
+              今月の残り生活予算 <span className="num text-foreground font-semibold">{yen(snapshot.budget.remainingLiving)}</span>
+            </span>
+          </span>
         }
       />
       <Card>
         <CardContent>
-          <TransactionForm key={defaultType} defaultType={defaultType} autoFocusAmount onSaved={({ impact }) => setLast(impact)} />
+          <TransactionForm
+            key={`${defaultType}-${defaultCategory ?? ""}`}
+            defaultType={defaultType}
+            defaultCategory={defaultCategory}
+            autoFocusAmount onSaved={({ impact }) => setLast(impact)} />
         </CardContent>
       </Card>
       {last && last.length > 0 && (

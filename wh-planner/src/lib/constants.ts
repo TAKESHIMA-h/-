@@ -1,5 +1,7 @@
 import type {
   AccountKind,
+  DailyBudgetConfig,
+  DailyBudgetKey,
   ExpenseCategory,
   FundKey,
   IncomeKind,
@@ -109,13 +111,34 @@ export const DEFAULT_FIXED_COSTS: { name: string; category: ExpenseCategory; amo
 ];
 
 /** カテゴリー予算の初期値（設定画面・初期設定で変更可能） */
+/** カテゴリーごとの予算の初期値（食費・交際費は日次予算で管理するので含めない） */
 export const DEFAULT_CATEGORY_BUDGETS: Partial<Record<ExpenseCategory, number>> = {
   rent: 26000,
   electricity: 3600,
   water: 1700,
   gas: 3200,
-  food: 30000,
-  social: 10000,
+};
+
+export const DAILY_BUDGET_LABELS: Record<DailyBudgetKey, string> = {
+  food: "食費",
+  social: "交際費・その他",
+};
+
+/** 「今月使った◯◯」などに使う短い名前 */
+export const DAILY_BUDGET_SHORT_LABELS: Record<DailyBudgetKey, string> = {
+  food: "食費",
+  social: "交際費",
+};
+
+/**
+ * 日次予算の初期値。
+ * - 食費：1日1,000円。月30,000円を超えては付与しない（31日の月は31日目が0円）。
+ * - 交際費・その他：月35,000円をその月の日数で割る（端数は累計で調整し、月の合計は必ず35,000円）。
+ * 家賃・光熱費・通信費などの固定費、就職活動費、ワーホリ準備費は日次予算に含めない。
+ */
+export const DEFAULT_DAILY_BUDGETS: Record<DailyBudgetKey, DailyBudgetConfig> = {
+  food: { dailyAmount: 1000, monthlyAmount: 30000, categories: ["food", "dining"] },
+  social: { dailyAmount: 0, monthlyAmount: 35000, categories: ["social", "transport", "fuel", "daily", "hobby", "other"] },
 };
 
 export const DEFAULT_THRESHOLD_AMOUNT = 1360000;

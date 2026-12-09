@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { StatTile, Row } from "@/components/common/stat";
 import { AdviceList } from "@/components/common/advice-list";
 import { BackupBanner } from "@/components/common/backup-banner";
+import { DailyBudgetCards } from "@/components/common/daily-budget-cards";
 import { SavingsChart, buildSavingsSeries } from "@/components/charts/savings-chart";
 import { TransactionList } from "@/components/views/transaction-list";
 import { buildAdvice } from "@/lib/calc/advice";
@@ -34,11 +35,9 @@ export function DashboardView() {
   const series = buildSavingsSeries(g, s.pace, currentMonthExpected(settings, data.transactions, today, s.pace.monthly));
   const unpaid = b.unpaidFixedItems;
   const pastUnpaid = s.pastUnpaid;
-  const overToday = b.todayRemaining < 0;
 
   return (
     <div className="space-y-5">
-      <BackupBanner />
 
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
@@ -56,39 +55,43 @@ export function DashboardView() {
         </div>
       </div>
 
-      {/* 今日いくら使えるか（ヒーロー） */}
+      {/* 今日いくら使えるか（ヒーロー）：食費・交際費の日次予算 */}
+      <section aria-label="今日あと使える金額">
+        <DailyBudgetCards daily={s.daily} />
+      </section>
+
+      {/* バックアップの案内は、今日の金額が最初の画面に収まるよう日次予算の下に出す */}
+      <BackupBanner />
+
+      {/* 今月のお金と記録ボタン */}
       <Card className="overflow-hidden py-0">
-        <div className="grid gap-0 md:grid-cols-[1.2fr_1fr]">
-          <div className="p-5">
-            <p className="text-muted-foreground text-sm font-medium">今日あと使っても大丈夫な金額</p>
-            <p className={cn("num mt-1 text-5xl font-bold tracking-tight", overToday ? "text-warning" : "text-foreground")} data-testid="today-remaining">
-              {yen(b.todayRemaining)}
-            </p>
-            <p className="text-muted-foreground mt-2 text-sm">
-              1日の目安 <span className="num text-foreground font-medium">{yen(b.dailyAllowance)}</span>
-              ・今日の支出 <span className="num text-foreground font-medium">{yen(b.todayVariableSpent)}</span>
-              ・月末まで{b.daysLeft}日
-            </p>
-            {overToday && <p className="text-warning mt-1 text-xs">今日の目安を{yen(-b.todayRemaining)}超えています。明日以降の目安が少し下がります。</p>}
-            <div className="mt-4 flex gap-2">
-              <Button asChild size="lg" className="flex-1 sm:flex-none">
-                <Link href="/add/">
-                  <Minus aria-hidden />
-                  支出を記録
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="flex-1 sm:flex-none">
-                <Link href="/add/?type=income">
-                  <Plus aria-hidden />
-                  収入を記録
-                </Link>
-              </Button>
-            </div>
+        <div className="grid gap-0 md:grid-cols-[1fr_1.3fr]">
+          <div className="flex flex-col justify-center gap-2 p-4 sm:p-5">
+            <Button asChild size="lg">
+              <Link href="/add/">
+                <Minus aria-hidden />
+                支出を記録
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/add/?type=income">
+                <Plus aria-hidden />
+                収入を記録
+              </Link>
+            </Button>
           </div>
-          <div className="bg-muted/50 border-t p-5 md:border-t-0 md:border-l">
-            <p className="text-muted-foreground mb-1 text-xs font-medium">今月（{monthNumber(s.month)}月）</p>
+          <div className="bg-muted/50 border-t p-4 sm:p-5 md:border-t-0 md:border-l">
+            <p className="text-muted-foreground mb-1 text-xs font-medium">
+              今月（{monthNumber(s.month)}月）・月末まで{b.daysLeft}日
+            </p>
             <div className="divide-y">
-              <Row label="今月あと使える（自由に使えるお金）" value={yen(b.freeToSpend)} tone={b.freeToSpend < 0 ? "warning" : "default"} strong />
+              <Row
+                label="今月あと自由に使えるお金"
+                value={<span data-testid="month-free">{yen(b.freeToSpend)}</span>}
+                hint="生活予算から未払いの固定費を確保した残り"
+                tone={b.freeToSpend < 0 ? "warning" : "default"}
+                strong
+              />
               <Row label="今月の残り生活予算" value={yen(b.remainingLiving)} hint={`未払いの固定費 ${yen(b.unpaidFixed)} を含む`} />
               <Row label="今月あと稼ぐ必要がある額" value={s.earnings.remaining > 0 ? yen(s.earnings.remaining) : "達成見込み"} tone={s.earnings.remaining > 0 ? "default" : "positive"} hint={`今月の貯金目標 ${yen(s.earnings.target)}`} />
             </div>

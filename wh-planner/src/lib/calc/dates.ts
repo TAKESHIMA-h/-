@@ -8,8 +8,13 @@ import type { ISODate, MonthKey } from "../types";
 const pad = (n: number, w = 2) => String(n).padStart(w, "0");
 
 /** 端末のローカル日付で今日を返す */
+/** 日付と月の切り替えは日本時間（UTC+9、夏時間なし）で判定する */
+export const APP_UTC_OFFSET_HOURS = 9;
+
+/** 日本時間での日付（端末のタイムゾーン設定に左右されない） */
 export function todayISO(now: Date = new Date()): ISODate {
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const jst = new Date(now.getTime() + APP_UTC_OFFSET_HOURS * 3600 * 1000);
+  return `${jst.getUTCFullYear()}-${pad(jst.getUTCMonth() + 1)}-${pad(jst.getUTCDate())}`;
 }
 
 export function parseISO(date: ISODate): { y: number; m: number; d: number } {
