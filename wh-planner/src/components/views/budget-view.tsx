@@ -1,41 +1,38 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { toast } from "sonner";
-import { AlertTriangle, Pencil, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, Pencil } from "lucide-react";
 import { useReadyData } from "@/components/app-data";
 import { PageHeader, SectionTitle } from "@/components/common/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StatTile, Row } from "@/components/common/stat";
 import { AmountInput } from "@/components/common/amount-input";
 import { Field } from "@/components/common/field";
-import { MonthPicker } from "@/components/common/month-picker";
 import { MeterList } from "@/components/charts/meter-list";
 import { DailyBudgetCards } from "@/components/common/daily-budget-cards";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { TransactionList } from "@/components/views/transaction-list";
 import { DAILY_BUDGET_LABELS, DAILY_BUDGET_SHORT_LABELS, EXPENSE_CATEGORY_LABELS } from "@/lib/constants";
-import { DAILY_BUDGET_KEYS, EXPENSE_CATEGORIES, type DailyBudgetConfig, type DailyBudgetKey, type ExpenseCategory, type FixedCost } from "@/lib/types";
-import { addMonths, daysInMonth, formatDateJa, monthNumber, todayISO, weekdayJa, yearOf } from "@/lib/calc/dates";
+import { DAILY_BUDGET_KEYS, EXPENSE_CATEGORIES, type DailyBudgetConfig, type DailyBudgetKey, type ExpenseCategory } from "@/lib/types";
+import { addMonths, daysInMonth, monthNumber, weekdayJa, yearOf } from "@/lib/calc/dates";
 import { dailyBudgetsOf, monthlyAllotment, type DailyBudgetStatus } from "@/lib/calc/daily-budget";
 import { isFixedCostActiveIn } from "@/lib/calc/fixedCosts";
+import { recurrenceText } from "@/lib/calc/schedule";
 import { pct, signedYen, yen } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { addFixedCost, deleteFixedCost, saveBudgetSettings, updateFixedCost, ValidationError, type FixedCostInput } from "@/lib/db/repo";
+import { saveBudgetSettings, ValidationError } from "@/lib/db/repo";
 
 export function BudgetView() {
   const ctx = useReadyData();
-  const [editFixed, setEditFixed] = React.useState<FixedCost | "new" | null>(null);
   if (!ctx) return null;
-  const { data, snapshot: s, today } = ctx;
+  const { data, snapshot: s } = ctx;
   const { settings } = data;
   const b = s.budget;
   const g = s.goal;
@@ -44,9 +41,14 @@ export function BudgetView() {
   const monthsAfter = g.status === "active" ? g.remainingMonthsInclCurrent - 1 : 0;
   const projectedOver = b.projectedLivingSpend !== null ? b.projectedLivingSpend - settings.livingBudget : 0;
   const nextMonth = addMonths(s.month, 1);
-  const fixedList = data.fixedCosts.filter((f) => f.deletedAt === null).sort((a, b2) => a.dayOfMonth - b2.dayOfMonth);
+  const fixedList = data.fixedCosts
+    .filter((f) => f.deletedAt === null && (f.type ?? "expense") === "expense")
+    .sort((a, b2) => Number(b2.active) - Number(a.active) || a.dayOfMonth - b2.dayOfMonth);
   const fixedCats = new Set(fixedList.filter((f) => isFixedCostActiveIn(f, s.month)).map((f) => f.category));
-  const nextFixed = fixedList.filter((f) => isFixedCostActiveIn(f, nextMonth)).reduce((sum, f) => sum + f.amount, 0);
+  // 来月の予定支出（固定費・サブスク・カレンダー）
+  const nextPlanned = data.transactions
+    .filter((t) => t.deletedAt === null && t.status === "planned" && t.type === "expense" && t.date.startsWith(nextMonth))
+    .reduce((sum, t) => sum + t.amount, 0);
 
   return (
     <div>
@@ -55,7 +57,7 @@ export function BudgetView() {
       <DailyBudgetCards daily={s.daily} />
 
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <StatTile label="今月あと自由に使える" value={yen(b.freeToSpend)} sub="未払い固定費を確保した後" tone={b.freeToSpend < 0 ? "warning" : "default"} testId="budget-free" />
+        <StatTile label="今月あと自由に使える" value={yen(b.freeToSpend)} sub="未払いの予定支出を確保した後" tone={b.freeToSpend < 0 ? "warning" : "default"} testId="budget-free" />
         <StatTile label="今月の残り生活予算" value={yen(b.remainingLiving)} sub={`生活予算 ${yen(settings.livingBudget)}`} tone={b.remainingLiving < 0 ? "warning" : "default"} />
       </div>
 
@@ -66,12 +68,12 @@ export function BudgetView() {
         </CardHeader>
         <CardContent>
           <Progress value={usedRatio * 100} tone={usedRatio > 1 ? "destructive" : usedRatio >= 0.9 ? "warning" : "primary"} aria-label="生活予算の使用率" />
-          <p className="text-muted-foreground mt-1.5 text-xs">確定済み＋未払い固定費で予算の{pct(usedRatio)}</p>
+          <p className="text-muted-foreground mt-1.5 text-xs">確定済み＋未払いの予定支出で予算の{pct(usedRatio)}</p>
           <div className="mt-3 divide-y">
             <Row label="生活予算" value={yen(settings.livingBudget)} />
             <Row label="確定済みの生活費" value={b.livingSpent ? `−${yen(b.livingSpent)}` : yen(0)} hint={`固定費 ${yen(b.fixedPaid)}・変動費 ${yen(b.variableSpent)}`} />
             <Row label="今月の残り生活予算" value={yen(b.remainingLiving)} strong />
-            <Row label="未払いの固定費（確保）" value={b.unpaidFixed ? `−${yen(b.unpaidFixed)}` : yen(0)} />
+            <Row label="未払いの予定支出（確保）" value={b.unpaidFixed ? `−${yen(b.unpaidFixed)}` : yen(0)} />
             <Row label="自由に使えるお金" value={yen(b.freeToSpend)} strong tone={b.freeToSpend < 0 ? "warning" : "default"} />
             {b.outsideBudgetSpent > 0 && <Row label="生活予算の対象外（必要経費・ワーホリ準備費など）" value={yen(b.outsideBudgetSpent)} />}
           </div>
@@ -84,7 +86,7 @@ export function BudgetView() {
           <div className="space-y-1">
             {b.overBudget > 0 ? (
               <p>
-                生活予算を<span className="num font-semibold">{yen(b.overBudget)}</span>超えています（未払いの固定費を含む）。
+                生活予算を<span className="num font-semibold">{yen(b.overBudget)}</span>超えています（未払いの予定支出を含む）。
               </p>
             ) : (
               <p>
@@ -144,10 +146,10 @@ export function BudgetView() {
           </Card>
         </div>
         <div>
-          <SectionTitle>未払いの固定費</SectionTitle>
-          <TransactionList items={b.unpaidFixedItems} compact emptyText="今月の固定費はすべて確定済みです。" />
+          <SectionTitle>未払いの予定支出</SectionTitle>
+          <TransactionList items={b.unpaidFixedItems} compact emptyText="今月の予定支出はすべて確定済みです。" />
           <p className="text-muted-foreground mt-2 text-xs">
-            来月（{monthNumber(nextMonth)}月）の固定費の予定：<span className="num">{yen(nextFixed)}</span>。月が変わると自動で予定支出に登録されます。
+            固定費・サブスク・カレンダーの予定から自動で登録しています。来月（{monthNumber(nextMonth)}月）の予定支出：<span className="num">{yen(nextPlanned)}</span>
           </p>
         </div>
       </div>
@@ -157,13 +159,15 @@ export function BudgetView() {
 
       <SectionTitle
         aside={
-          <Button size="sm" variant="outline" onClick={() => setEditFixed("new")}>
-            <Plus aria-hidden />
-            追加
+          <Button size="sm" variant="outline" asChild>
+            <Link href="/recurring/">
+              <Pencil aria-hidden />
+              固定収支で編集
+            </Link>
           </Button>
         }
       >
-        固定費（毎月の予定支出）
+        固定費（くり返しの予定支出）
       </SectionTitle>
       <Card className="py-2">
         <CardContent className="divide-y px-3">
@@ -174,30 +178,31 @@ export function BudgetView() {
                 <div className="flex items-center gap-2 text-sm font-medium">
                   {f.name}
                   {!f.active && <Badge variant="secondary">停止中</Badge>}
+                  {f.variable && <Badge variant="outline">変動</Badge>}
                 </div>
                 <div className="text-muted-foreground text-xs">
-                  {EXPENSE_CATEGORY_LABELS[f.category]}・毎月{f.dayOfMonth}日
-                  {f.endMonth ? `・${f.endMonth.replace("-", "年")}月まで` : ""}
+                  {EXPENSE_CATEGORY_LABELS[f.category]}・{recurrenceText(f)}
                 </div>
               </div>
               <span className="num text-sm font-semibold">{yen(f.amount)}</span>
-              <Button variant="ghost" size="icon-sm" onClick={() => setEditFixed(f)} aria-label={`${f.name}を編集`}>
-                <Pencil aria-hidden />
-              </Button>
             </div>
           ))}
         </CardContent>
       </Card>
+      <p className="text-muted-foreground mt-2 text-xs">
+        仕送りなどの固定収入、サブスクは
+        <Link href="/recurring/" className="text-primary mx-0.5 hover:underline">
+          固定収支
+        </Link>
+        ・
+        <Link href="/subscriptions/" className="text-primary mx-0.5 hover:underline">
+          サブスク
+        </Link>
+        の画面で管理します。
+      </p>
 
       <BudgetSettings key={settings.updatedAt} />
 
-      <FixedCostDialog
-        key={editFixed === null ? "closed" : editFixed === "new" ? "new" : editFixed.id}
-        open={editFixed !== null}
-        fixed={editFixed === "new" ? null : editFixed}
-        today={today}
-        onClose={() => setEditFixed(null)}
-      />
     </div>
   );
 }
@@ -456,127 +461,3 @@ function BudgetSettings() {
 
 /** 固定費として管理するのが普通のカテゴリー（日次予算の候補には出さない） */
 const FIXED_LIKE = new Set<ExpenseCategory>(["rent", "electricity", "water", "gas", "telecom"]);
-
-function FixedCostDialog({ open, fixed, today, onClose }: { open: boolean; fixed: FixedCost | null; today: string; onClose: () => void }) {
-  const ctx = useReadyData()!;
-  const accounts = ctx.data.accounts.filter((a) => a.deletedAt === null && !a.archived);
-  const empty: FixedCostInput = {
-    name: "",
-    category: "telecom",
-    amount: 0,
-    dayOfMonth: 25,
-    accountId: accounts.find((a) => a.kind === "bank_main")?.id ?? accounts[0]?.id ?? "",
-    startMonth: today.slice(0, 7),
-    endMonth: null,
-    active: true,
-  };
-  const [form, setForm] = React.useState<FixedCostInput>(fixed ?? empty);
-  const [error, setError] = React.useState<string | null>(null);
-  const y = Number(today.slice(0, 4));
-
-  const save = async () => {
-    try {
-      if (fixed) await updateFixedCost(fixed.id, form, today);
-      else await addFixedCost(form, today);
-      toast.success(fixed ? "固定費を更新しました（未払いの予定支出にも反映）" : "固定費を追加しました");
-      onClose();
-    } catch (e) {
-      setError(e instanceof ValidationError ? e.message : "保存できませんでした");
-    }
-  };
-
-  return (
-    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{fixed ? "固定費を編集" : "固定費を追加"}</DialogTitle>
-          <DialogDescription>毎月、予定支出として自動登録されます。支払ったら実際の金額で確定してください。</DialogDescription>
-        </DialogHeader>
-        <div className="grid gap-3">
-          <Field label="名前" htmlFor="fc-name">
-            <Input id="fc-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="例：スマホ代" />
-          </Field>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="金額（予定）" htmlFor="fc-amount">
-              <AmountInput id="fc-amount" value={form.amount || null} onChange={(v) => setForm({ ...form, amount: v ?? 0 })} />
-            </Field>
-            <Field label="支払日" htmlFor="fc-day">
-              <Input id="fc-day" type="number" min={1} max={31} inputMode="numeric" value={form.dayOfMonth} onChange={(e) => setForm({ ...form, dayOfMonth: Number(e.target.value) })} />
-            </Field>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="カテゴリー" htmlFor="fc-cat">
-              <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v as ExpenseCategory })}>
-                <SelectTrigger id="fc-cat">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {EXPENSE_CATEGORIES.map((c) => (
-                    <SelectItem key={c} value={c}>
-                      {EXPENSE_CATEGORY_LABELS[c]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            <Field label="支払口座" htmlFor="fc-acc">
-              <Select value={form.accountId} onValueChange={(v) => setForm({ ...form, accountId: v })}>
-                <SelectTrigger id="fc-acc">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {accounts.map((a) => (
-                    <SelectItem key={a.id} value={a.id}>
-                      {a.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-          </div>
-          <Field label="開始月" htmlFor="fc-start">
-            <MonthPicker id="fc-start" value={form.startMonth} onChange={(m) => setForm({ ...form, startMonth: m })} fromYear={y - 1} toYear={y + 3} />
-          </Field>
-          <label className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm">
-            <span>終了月を設定する（例：渡航前に解約）</span>
-            <Switch
-              checked={form.endMonth !== null}
-              onCheckedChange={(on) => setForm({ ...form, endMonth: on ? "2028-03" : null })}
-              aria-label="終了月を設定"
-            />
-          </label>
-          {form.endMonth && <MonthPicker value={form.endMonth} onChange={(m) => setForm({ ...form, endMonth: m })} fromYear={y} toYear={y + 3} />}
-          <label className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm">
-            <span>有効（オフにすると今月以降の予定支出を作りません）</span>
-            <Switch checked={form.active} onCheckedChange={(on) => setForm({ ...form, active: on })} aria-label="有効" />
-          </label>
-          {fixed && <p className="text-muted-foreground text-xs">変更は今月以降の未払いの予定支出に反映されます。確定済みの支払いは変わりません。作成日：{formatDateJa(todayISO(new Date(fixed.createdAt)), true)}</p>}
-          {error && (
-            <p className="text-destructive text-sm" role="alert">
-              {error}
-            </p>
-          )}
-        </div>
-        <DialogFooter className="sm:justify-between">
-          {fixed ? (
-            <Button
-              variant="ghost"
-              className="text-destructive"
-              onClick={async () => {
-                await deleteFixedCost(fixed.id, today);
-                toast("固定費を削除しました（今月以降の未払い分も取り消し）");
-                onClose();
-              }}
-            >
-              <Trash2 aria-hidden />
-              削除
-            </Button>
-          ) : (
-            <span />
-          )}
-          <Button onClick={save}>保存</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}

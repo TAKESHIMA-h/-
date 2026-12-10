@@ -36,12 +36,18 @@ export function TransactionsView() {
 
   if (!ctx) return null;
   const { today, data } = ctx;
-  const months = Array.from(new Set([monthOf(today), ...all.map((t) => monthOf(t.date))])).sort().reverse();
-  const selMonth = month === "current" ? monthOf(today) : month;
+  const cur = monthOf(today);
+  const allMonths = Array.from(new Set([cur, ...all.map((t) => monthOf(t.date))]));
+  const pastMonths = allMonths.filter((m) => m < cur).sort().reverse();
+  // 先の月は予定だけ（近い順）
+  const futureMonths = allMonths.filter((m) => m > cur).sort();
+  const selMonth = month === "current" ? cur : month;
   const query = q.trim().toLowerCase();
 
   const filtered = all.filter((t) => {
     if (selMonth !== "all" && monthOf(t.date) !== selMonth) return false;
+    // 「すべての期間」には来月以降の予定を含めない（月を選ぶと表示）
+    if (selMonth === "all" && monthOf(t.date) > cur) return false;
     if (type !== "all" && t.type !== type) return false;
     if (status !== "all" && t.status !== status) return false;
     if (cat !== "all") {
@@ -62,7 +68,7 @@ export function TransactionsView() {
     <div>
       <PageHeader
         title="取引履歴"
-        description="行をタップすると編集・削除できます。予定支出は実際の金額で確定できます。"
+        description="行をタップすると編集・削除できます。予定の収入・支出は実際の金額で確定できます。"
         actions={
           <>
             <Button variant="outline" size="sm" onClick={() => downloadText(`wh-planner-transactions-${today}.csv`, transactionsToCsv(data), "text/csv;charset=utf-8")}>
@@ -90,8 +96,13 @@ export function TransactionsView() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="current">今月（{formatMonthJa(monthOf(today))}）</SelectItem>
-            <SelectItem value="all">すべての期間</SelectItem>
-            {months.filter((m) => m !== monthOf(today)).map((m) => (
+            <SelectItem value="all">今月までのすべて</SelectItem>
+            {futureMonths.slice(0, 18).map((m) => (
+              <SelectItem key={m} value={m}>
+                {formatMonthJa(m)}（予定）
+              </SelectItem>
+            ))}
+            {pastMonths.map((m) => (
               <SelectItem key={m} value={m}>
                 {formatMonthJa(m)}
               </SelectItem>
@@ -135,7 +146,7 @@ export function TransactionsView() {
           <SelectContent>
             <SelectItem value="all">確定・予定</SelectItem>
             <SelectItem value="confirmed">確定のみ</SelectItem>
-            <SelectItem value="planned">予定（未払い）のみ</SelectItem>
+            <SelectItem value="planned">予定（未確定）のみ</SelectItem>
           </SelectContent>
         </Select>
       </div>

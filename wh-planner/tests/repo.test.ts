@@ -365,11 +365,11 @@ describe("crossing a month with unconfirmed fixed costs", () => {
     expect(snap.budget.unpaidFixed).toBe(26000 + 3600);
     const advice = buildAdvice(d, snap);
     expect(advice[0].id).toBe("past-unpaid-fixed");
-    expect(advice[0].text).toBe("2026年12月の固定費2件（29,600円）が未確定のままです。");
+    expect(advice[0].text).toBe("2026年12月の予定支出2件（29,600円）が未確定のままです。");
     // 確定した月のレポートでも未確定分を知らせる
     const report = monthlyReport(d, "2026-12", "2027-01-05")!;
     expect(report.lines.find((l) => l.key === "unpaid-past")?.text).toBe(
-      "12月の固定費のうち2件（29,600円）が未確定のため、この金額には含まれていません。支払済みなら確定してください。",
+      "12月の予定支出のうち2件（29,600円）が未確定のため、この金額には含まれていません。支払済みなら確定してください。",
     );
 
     // 後から先月分を確定すると、先月の支出に入り、一覧から消える（二重計上しない）

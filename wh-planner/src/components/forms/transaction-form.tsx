@@ -23,7 +23,7 @@ import {
 import { CATEGORY_ICONS, QUICK_CATEGORY_ORDER, SOURCE_ICONS } from "@/lib/icons";
 import { DAILY_BUDGET_KEYS, INCOME_KINDS, INCOME_SOURCES, type ExpenseCategory, type IncomeKind, type IncomeSource, type Transaction, type TransactionType } from "@/lib/types";
 import { addTransaction, confirmPlanned, updateTransaction, ValidationError, type TransactionInput } from "@/lib/db/repo";
-import { findPlannedMatch } from "@/lib/calc/match";
+import { findAutoConfirmedMatch, findPlannedMatch } from "@/lib/calc/match";
 import { computeSnapshot, goalPeriodLabel, type Snapshot } from "@/lib/calc/snapshot";
 import { formatDateJa, isValidISODate, monthNumber, monthOf } from "@/lib/calc/dates";
 import { summarizeMonth } from "@/lib/calc/ledger";
@@ -119,6 +119,13 @@ export function TransactionForm({
     if (type === "income" && source) return findPlannedMatch(ctx.data.transactions, { type, incomeSource: source, date, amount });
     return null;
   }, [editing, type, ctx, category, source, date, amount]);
+  // 予定日に自動で確定済みの同じ収入・支出（もう一度入力すると二重計上になる）
+  const autoDone = React.useMemo(() => {
+    if (editing || matched || !ctx || !isValidISODate(date)) return null;
+    if (type === "expense" && category) return findAutoConfirmedMatch(ctx.data.transactions, { type, category, date });
+    if (type === "income" && source) return findAutoConfirmedMatch(ctx.data.transactions, { type, incomeSource: source, date });
+    return null;
+  }, [editing, matched, type, ctx, category, source, date]);
   const matchedLabel = matched ? matched.memo || (matched.type === "income" ? INCOME_SOURCE_LABELS[matched.incomeSource ?? "other"] : EXPENSE_CATEGORY_LABELS[matched.category ?? "other"]) : "";
 
   const buildInput = (): TransactionInput | null => {
@@ -373,6 +380,13 @@ export function TransactionForm({
           </span>
           <Switch checked={linkPlanned} onCheckedChange={setLinkPlanned} aria-label="予定の実績として記録" />
         </label>
+      )}
+
+      {autoDone && (
+        <p className="bg-warning-soft rounded-lg p-3 text-sm" role="status">
+          「{autoDone.memo || (autoDone.type === "income" ? INCOME_SOURCE_LABELS[autoDone.incomeSource ?? "other"] : EXPENSE_CATEGORY_LABELS[autoDone.category ?? "other"])}」
+          {yen(autoDone.amount)}は{formatDateJa(autoDone.date)}に予定額で自動確定済みです。同じものなら新しく登録せず、取引履歴でその記録の金額を直してください。
+        </p>
       )}
 
       {/* 日付・口座 */}

@@ -103,12 +103,38 @@ export async function saveBudgetSettings(input: BudgetSettingsInput, d: AppDB = 
   assertAmount(input.livingBudget, "生活予算", true);
   assertAmount(input.monthlyAllowance, "仕送り", true);
   for (const v of Object.values(input.categoryBudgets)) assertAmount(v ?? 0, "カテゴリーの予算", true);
+  const cur = (await loadSettings(d)) ?? createDefaultSettings();
   await updateSettings(
     {
       livingBudget: input.livingBudget,
       monthlyAllowance: input.monthlyAllowance,
+      incomePlan: { ...cur.incomePlan, allowance: input.monthlyAllowance },
       excludedFromLivingBudget: [...input.excludedFromLivingBudget],
       ...dailyBudgetFields(input.dailyBudgets, input.categoryBudgets),
+    },
+    d,
+  );
+}
+
+/** 収入目標（収入源ごとの月額）と「予定がない月は目標額で見込む」を保存する。仕送りの目標は monthlyAllowance にも入れる */
+export async function saveIncomePlan(
+  plan: Record<IncomeSource, number>,
+  fallback: Record<IncomeSource, boolean>,
+  idealGoalAmount: number | null,
+  d: AppDB = db(),
+) {
+  for (const v of Object.values(plan)) assertAmount(v, "収入目標", true);
+  const cur = (await loadSettings(d)) ?? createDefaultSettings();
+  if (idealGoalAmount !== null) {
+    assertAmount(idealGoalAmount, "理想の目標額", true);
+    if (idealGoalAmount > 0 && idealGoalAmount < cur.goal.amount) throw new ValidationError("理想の目標額は最低目標以上にしてください");
+  }
+  await updateSettings(
+    {
+      incomePlan: { ...plan },
+      incomePlanFallback: { ...fallback },
+      monthlyAllowance: plan.allowance,
+      goal: { ...cur.goal, idealAmount: idealGoalAmount && idealGoalAmount > 0 ? idealGoalAmount : cur.goal.amount },
     },
     d,
   );
@@ -1001,3 +1027,104 @@ export async function setMonthlyTargetOverride(month: string, amount: number | n
 }
 
 export { plannedId };
+
+// ---------------------------------------------------------------- 銀行 CSV の取り込み
+
+export interface BankImportRow {
+  key: string;
+  date: ISODate;
+  /** 入金は正、出金は負 */
+  amount: number;
+  description: string;
+  type: "income" | "expense" | "transfer";
+  category: ExpenseCategory | null;
+  incomeSource: IncomeSource | null;
+  action: { kind: "new" } | { kind: "confirm"; plannedId: string } | { kind: "link"; txId: string };
+  /** 分類を学習して次回から使う */
+  learn?: { memoryKey: string };
+}
+
+export interface BankImportResult {
+  added: number;
+  confirmed: number;
+  linked: number;
+  skipped: number;
+}
+
+/**
+ * 銀行の明細を取り込む（1回のトランザクションで全部、または何もしない）。
+ * 予定と一致した明細は予定を確定し、手入力済みの記録と一致した明細はその記録に識別キーをつけるだけにする。
+ */
+export async function importBankRows(
+  accountId: string,
+  rows: BankImportRow[],
+  opts: { cashAccountId: string | null; today: ISODate },
+  d: AppDB = db(),
+): Promise<BankImportResult> {
+  const acc = await d.accounts.get(accountId);
+  if (!acc || acc.deletedAt) throw new ValidationError("取り込む口座を選択してください");
+  const now = nowTs();
+  const result: BankImportResult = { added: 0, confirmed: 0, linked: 0, skipped: 0 };
+  await d.transaction("rw", [d.transactions, d.settings], async () => {
+    const memory: Settings["importMemory"] = {};
+    for (const r of rows) {
+      if (!isValidISODate(r.date) || !Number.isInteger(r.amount) || r.amount === 0) throw new ValidationError(`${r.date} の明細の金額・日付が正しくありません`);
+      if ((await d.transactions.where("importKey").equals(r.key).count()) > 0) {
+        result.skipped++;
+        continue;
+      }
+      // 分類を手で直した明細は、次回から同じ摘要に同じ分類を使う
+      if (r.learn) memory[r.learn.memoryKey] = { type: r.type, category: r.type === "expense" ? r.category : null, incomeSource: r.type === "income" ? r.incomeSource : null };
+      const amount = Math.abs(r.amount);
+      const memo = r.description.slice(0, 200);
+      if (r.action.kind === "confirm") {
+        const p = await d.transactions.get(r.action.plannedId);
+        if (p && p.deletedAt === null && p.status === "planned") {
+          await d.transactions.put({
+            ...p,
+            status: "confirmed",
+            amount,
+            date: r.date,
+            accountId,
+            memo: memo && memo !== p.memo ? `${p.memo}／${memo}` : p.memo,
+            importKey: r.key,
+            plannedAmount: p.plannedAmount ?? p.amount,
+            plannedDate: p.plannedDate ?? p.date,
+            autoConfirmed: false,
+            updatedAt: now,
+          });
+          result.confirmed++;
+          continue;
+        }
+      }
+      if (r.action.kind === "link") {
+        const t = await d.transactions.get(r.action.txId);
+        if (t && t.deletedAt === null && !t.importKey) {
+          await d.transactions.put({ ...t, importKey: r.key, updatedAt: now });
+          result.linked++;
+          continue;
+        }
+      }
+      let tx: Transaction;
+      if (r.type === "transfer" && opts.cashAccountId && opts.cashAccountId !== accountId) {
+        tx = makeTransaction({ type: "transfer", date: r.date, amount, accountId, toAccountId: opts.cashAccountId, memo, importKey: r.key }, now);
+      } else if (r.amount > 0) {
+        const src = r.incomeSource ?? "other";
+        tx = makeTransaction(
+          { type: "income", date: r.date, amount, accountId, incomeSource: src, incomeKind: DEFAULT_KIND_BY_SOURCE[src], memo, importKey: r.key },
+          now,
+        );
+      } else {
+        tx = makeTransaction({ type: "expense", date: r.date, amount, accountId, category: r.category ?? "other", memo, importKey: r.key }, now);
+      }
+      await d.transactions.add(tx);
+      result.added++;
+    }
+    if (Object.keys(memory).length) {
+      const cur = (await d.settings.get("settings"))!;
+      await d.settings.put({ ...cur, importMemory: { ...(cur.importMemory ?? {}), ...memory }, updatedAt: now });
+    }
+  });
+  await syncSchedule(opts.today, d);
+  return result;
+}

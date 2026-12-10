@@ -18,7 +18,7 @@ import { MonthPicker } from "@/components/common/month-picker";
 import { Row } from "@/components/common/stat";
 import { completeSetup, ValidationError, type SetupInput } from "@/lib/db/repo";
 import { parseBackup, restoreBackup } from "@/lib/db/backup";
-import { DEFAULT_DAILY_BUDGETS, DEFAULT_FIXED_COSTS, DEFAULT_THRESHOLD_AMOUNT, EXPENSE_CATEGORY_LABELS, INCOME_SOURCE_LABELS, WORK_SOURCES } from "@/lib/constants";
+import { DEFAULT_DAILY_BUDGETS, DEFAULT_FIXED_COSTS, DEFAULT_IDEAL_GOAL, DEFAULT_INCOME_PLAN, DEFAULT_THRESHOLD_AMOUNT, EXPENSE_CATEGORY_LABELS, INCOME_SOURCE_LABELS, WORK_SOURCES } from "@/lib/constants";
 import { dayOf, diffMonths, formatDateJa, isValidISODate, monthOf, yearOf } from "@/lib/calc/dates";
 import { yen } from "@/lib/format";
 import { monthlyAllotment } from "@/lib/calc/daily-budget";
@@ -40,6 +40,12 @@ export function SetupWizard() {
   const [step, setStep] = React.useState(0);
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  // 保存が終わったら、読み込み直した設定に反映されてからホームへ移る
+  // （すぐに移ると、まだ「初期設定前」と判定されて初期設定画面に戻されることがある）
+  const [done, setDone] = React.useState(false);
+  React.useEffect(() => {
+    if (done && ready) router.replace("/");
+  }, [done, ready, router]);
 
   // 1. 目標
   const [departureDate, setDepartureDate] = React.useState("2028-04-01");
@@ -48,6 +54,7 @@ export function SetupWizard() {
   const [goalEnd, setGoalEnd] = React.useState("2027-12");
   const [postReturnFund, setPostReturnFund] = React.useState<number | null>(1000000);
   const [preDepartureGoal, setPreDepartureGoal] = React.useState<number | null>(null);
+  const [idealGoal, setIdealGoal] = React.useState<number | null>(DEFAULT_IDEAL_GOAL);
   // 2. 現在のお金（未確定の情報は本人が入力する。初期値は空）
   const [savings, setSavings] = React.useState<number | null>(null);
   const [cash, setCash] = React.useState<number | null>(null);
@@ -55,6 +62,12 @@ export function SetupWizard() {
   const [cashless, setCashless] = React.useState<number | null>(null);
   // 3. 毎月のお金
   const [allowance, setAllowance] = React.useState<number | null>(86000);
+  const [allowanceDay, setAllowanceDay] = React.useState(1);
+  const [plan, setPlan] = React.useState<Record<"lalacoop" | "uber_eats" | "fishing_port", number | null>>({
+    lalacoop: DEFAULT_INCOME_PLAN.lalacoop,
+    uber_eats: DEFAULT_INCOME_PLAN.uber_eats,
+    fishing_port: DEFAULT_INCOME_PLAN.fishing_port,
+  });
   const [livingBudget, setLivingBudget] = React.useState<number | null>(86000);
   const [foodDaily, setFoodDaily] = React.useState<number | null>(DEFAULT_DAILY_BUDGETS.food.dailyAmount);
   const [foodMonthly, setFoodMonthly] = React.useState<number | null>(DEFAULT_DAILY_BUDGETS.food.monthlyAmount);
@@ -80,7 +93,7 @@ export function SetupWizard() {
   const plannedTotal = fixedTotal + dailyMonthly;
   const thisYear = today ? yearOf(today) : 2026;
 
-  if (!loaded || !today) return null;
+  if (!loaded || !today || done) return null;
   if (ready) {
     return (
       <Card>
@@ -104,10 +117,12 @@ export function SetupWizard() {
       if (!goalAmount || goalAmount <= 0) return "追加貯金の目標額を入力してください";
       if (diffMonths(goalStart, goalEnd) < 0) return "目標期間の終了月は開始月以降にしてください";
       if (postReturnFund === null) return "帰国後の就活資金を入力してください（不要なら0）";
+      if (idealGoal && idealGoal < goalAmount) return "理想の目標額は最低目標以上にしてください（不要なら空欄）";
     }
     if (s === 1 && savings === null) return "現在の貯金額を入力してください（0円でも可）";
     if (s === 2) {
       if (allowance === null || livingBudget === null) return "仕送りと生活予算を入力してください";
+      if (!Number.isInteger(allowanceDay) || allowanceDay < 1 || allowanceDay > 31) return "仕送りの入金日は1〜31で入力してください";
       if (fixedTotal > livingBudget) return "固定費の合計が生活予算を超えています";
     }
     return null;
@@ -142,6 +157,9 @@ export function SetupWizard() {
         postReturnFund: postReturnFund ?? 0,
         preDepartureTotalGoal: preDepartureGoal && preDepartureGoal > 0 ? preDepartureGoal : null,
         monthlyAllowance: allowance ?? 0,
+        allowanceDay,
+        incomePlan: { lalacoop: plan.lalacoop ?? 0, uber_eats: plan.uber_eats ?? 0, fishing_port: plan.fishing_port ?? 0 },
+        idealGoalAmount: idealGoal && idealGoal > 0 ? idealGoal : null,
         livingBudget: livingBudget ?? 0,
         categoryBudgets: Object.fromEntries(fixed.filter((f) => (f.amount ?? 0) > 0).map((f) => [f.category, f.amount ?? 0])),
         dailyBudgets,
@@ -162,7 +180,7 @@ export function SetupWizard() {
       };
       await completeSetup(input);
       toast.success("初期設定が完了しました");
-      router.replace("/");
+      setDone(true);
     } catch (e) {
       setError(e instanceof ValidationError ? e.message : "保存に失敗しました。もう一度お試しください");
       console.error(e);
@@ -176,7 +194,7 @@ export function SetupWizard() {
       const parsed = parseBackup(await file.text());
       await restoreBackup(parsed);
       toast.success("バックアップから復元しました");
-      router.replace("/");
+      setDone(true);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "復元に失敗しました");
     }
@@ -213,9 +231,14 @@ export function SetupWizard() {
             <Field label="ワーホリ出発予定日" htmlFor="dep">
               <Input id="dep" type="date" value={departureDate} onChange={(e) => setDepartureDate(e.target.value)} />
             </Field>
-            <Field label="追加貯金の目標額" htmlFor="goal" hint="100万円を12か月で貯める場合、月平均は約83,333円です。">
-              <AmountInput id="goal" value={goalAmount} onChange={setGoalAmount} />
-            </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="追加貯金の目標額（最低）" htmlFor="goal" hint="100万円を12か月で貯める場合、月平均は約83,333円です。">
+                <AmountInput id="goal" value={goalAmount} onChange={setGoalAmount} />
+              </Field>
+              <Field label="理想の目標額（任意）" htmlFor="goal-ideal" hint="見込みと比べて表示します">
+                <AmountInput id="goal-ideal" value={idealGoal} onChange={setIdealGoal} placeholder="未設定" />
+              </Field>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="目標期間（開始）" htmlFor="gs">
                 <MonthPicker id="gs" value={goalStart} onChange={setGoalStart} fromYear={thisYear} toYear={thisYear + 2} />
@@ -288,9 +311,23 @@ export function SetupWizard() {
               <Field label="毎月の仕送り" htmlFor="al">
                 <AmountInput id="al" value={allowance} onChange={setAllowance} />
               </Field>
+              <Field label="仕送りの入金日" htmlFor="al-day" hint="毎月この日に予定の収入として登録します">
+                <Input id="al-day" type="number" min={1} max={31} inputMode="numeric" value={allowanceDay} onChange={(e) => setAllowanceDay(Number(e.target.value))} />
+              </Field>
               <Field label="月の生活予算" htmlFor="lb" hint="初期値は仕送りと同じ額です">
                 <AmountInput id="lb" value={livingBudget} onChange={setLivingBudget} />
               </Field>
+            </div>
+            <div>
+              <p className="mb-1 text-sm font-medium">アルバイトの収入目標（月）</p>
+              <p className="text-muted-foreground mb-2 text-xs">実際の収入ではなく目標です。勤務の予定や実績が入るまで、貯金の見込みに使います。</p>
+              <div className="grid grid-cols-3 gap-2">
+                {(["lalacoop", "uber_eats", "fishing_port"] as const).map((k) => (
+                  <Field key={k} label={INCOME_SOURCE_LABELS[k]} htmlFor={`plan-${k}`} hint={k === "uber_eats" ? "経費を引いた額" : undefined}>
+                    <AmountInput id={`plan-${k}`} value={plan[k]} onChange={(v) => setPlan({ ...plan, [k]: v })} placeholder="0" />
+                  </Field>
+                ))}
+              </div>
             </div>
             <div>
               <p className="mb-2 text-sm font-medium">固定費（毎月、予定支出として自動登録）</p>
@@ -437,11 +474,17 @@ export function SetupWizard() {
           <CardContent className="divide-y">
             <Row label="出発予定日" value={formatDateJa(departureDate, true)} />
             <Row label="追加貯金の目標" value={`${yen(goalAmount ?? 0)}（${goalStart.replace("-", "年")}月〜${goalEnd.replace("-", "年")}月）`} />
+            <Row label="理想の目標" value={idealGoal ? yen(idealGoal) : "未設定"} />
             <Row label="帰国後の就活資金" value={yen(postReturnFund ?? 0)} />
             <Row label="渡航前の総貯金目標" value={preDepartureGoal ? yen(preDepartureGoal) : "未設定"} />
             <Row label="現在の貯金額" value={yen(savings ?? 0)} />
             <Row label="生活用のお金" value={yen((cash ?? 0) + (mainBank ?? 0) + (cashless ?? 0))} />
-            <Row label="仕送り / 生活予算" value={`${yen(allowance ?? 0)} / ${yen(livingBudget ?? 0)}`} />
+            <Row label="仕送り / 生活予算" value={`${yen(allowance ?? 0)}（毎月${allowanceDay}日） / ${yen(livingBudget ?? 0)}`} />
+            <Row
+              label="アルバイトの収入目標（月）"
+              value={yen((plan.lalacoop ?? 0) + (plan.uber_eats ?? 0) + (plan.fishing_port ?? 0))}
+              hint={`ララコープ ${yen(plan.lalacoop ?? 0)}・Uber Eats ${yen(plan.uber_eats ?? 0)}・漁港 ${yen(plan.fishing_port ?? 0)}`}
+            />
             <Row label="固定費" value={fixed.filter((f) => (f.amount ?? 0) > 0).map((f) => EXPENSE_CATEGORY_LABELS[f.category]).join("・") + `（${yen(fixedTotal)}）`} />
             <Row label="食費の日次予算" value={`1日${yen(foodDaily ?? 0)}・月${yen(foodMonthly ?? 0)}まで`} />
             <Row label="交際費・その他の予算" value={`月${yen(socialMonthly ?? 0)}（日割り）`} />

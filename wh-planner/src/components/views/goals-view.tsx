@@ -16,6 +16,7 @@ import { AmountInput } from "@/components/common/amount-input";
 import { Field } from "@/components/common/field";
 import { MonthPicker } from "@/components/common/month-picker";
 import { SavingsChart, buildSavingsSeries } from "@/components/charts/savings-chart";
+import { ForecastCard, ForecastTable, IncomePlanSettings, PlanCard } from "@/components/views/forecast-section";
 import { currentMonthExpected } from "@/lib/calc/projection";
 import { goalPeriodLabel } from "@/lib/calc/snapshot";
 import { diffMonths, formatDateJa, formatMonthJa, isValidISODate, monthNumber } from "@/lib/calc/dates";
@@ -41,7 +42,18 @@ export function GoalsView() {
         <StatTile label={`${period}の追加貯金`} value={yen(g.status === "before" ? 0 : g.achievedToDate)} sub={`目標 ${yen(settings.goal.amount)}`} />
         <StatTile label="達成率" value={pct(Math.max(0, g.rate))} sub={g.status === "before" ? `${formatMonthJa(settings.goal.startMonth)}開始` : `残り ${yen(Math.max(0, settings.goal.amount - g.achievedToDate))}`} tone={g.rate >= 1 ? "positive" : "default"} />
         <StatTile label="今月の貯金目標" value={yen(g.currentTarget)} sub={g.status === "active" ? `当初計画 ${yen(g.plan[g.currentMonth] ?? 0)}` : "目標期間外の月"} />
-        <StatTile label="期間末の見込み" value={manYen(s.goalEndProjection)} sub={s.pace.basis === "actual" ? `ペース 月${yen(s.pace.monthly)}` : "計画値で計算"} tone={s.goalEndProjection >= settings.goal.amount ? "positive" : "default"} />
+        <StatTile
+          label="期間の貯金見込み"
+          value={manYen(s.forecast.total)}
+          sub={`予定と収入目標から・今のペースなら${manYen(s.goalEndProjection)}`}
+          tone={s.forecast.total >= settings.goal.amount ? "positive" : "warning"}
+          testId="goal-forecast"
+        />
+      </div>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <ForecastCard />
+        <PlanCard />
       </div>
 
       <Card className="mt-5">
@@ -67,7 +79,8 @@ export function GoalsView() {
           </CardHeader>
           <CardContent className="divide-y">
             <Row label="現在の総資産" value={yen(s.assets.total)} />
-            <Row label={s.pace.basis === "actual" ? `今のペース（月${yen(s.pace.monthly)}）の場合` : `計画（月${yen(s.pace.monthly)}）の場合`} value={yen(s.departure.byPace)} strong />
+            <Row label="予定と収入目標から見込んだ場合" value={yen(s.departureByForecast)} strong />
+            <Row label={s.pace.basis === "actual" ? `今のペース（月${yen(s.pace.monthly)}）の場合` : `計画（月${yen(s.pace.monthly)}）の場合`} value={yen(s.departure.byPace)} />
             <Row label="毎月の目標どおりに貯めた場合" value={yen(s.departure.byPlan)} />
             {pre ? (
               <Row label={`渡航前の総貯金目標（${yen(pre)}）との差`} value={signedYen(s.departure.byPace - pre)} tone={s.departure.byPace >= pre ? "positive" : "warning"} />
@@ -79,6 +92,9 @@ export function GoalsView() {
         </Card>
         <GoalSettings key={settings.updatedAt} />
       </div>
+
+      <SectionTitle>月ごとの貯金見込み</SectionTitle>
+      <ForecastTable />
 
       <SectionTitle>月ごとの目標と実績</SectionTitle>
       <Card className="py-2">
@@ -120,6 +136,10 @@ export function GoalsView() {
           )}
         </CardContent>
       </Card>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <IncomePlanSettings key={settings.updatedAt} />
+      </div>
     </div>
   );
 }
@@ -213,7 +233,7 @@ function GoalSettings() {
     if (diffMonths(start, end) < 0) return toast.error("終了月は開始月以降にしてください");
     if (!isValidISODate(dep)) return toast.error("出発予定日を入力してください");
     await updateSettings({
-      goal: { amount, startMonth: start, endMonth: end },
+      goal: { ...settings.goal, amount, startMonth: start, endMonth: end, idealAmount: Math.max(settings.goal.idealAmount ?? amount, amount) },
       departureDate: dep,
       postReturnFund: post ?? 0,
       preDepartureTotalGoal: pre && pre > 0 ? pre : null,
@@ -228,7 +248,7 @@ function GoalSettings() {
         <CardDescription>変更するとすべての計算に反映されます</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3">
-        <Field label="追加貯金の目標額" htmlFor="g-amount">
+        <Field label="追加貯金の目標額（最低目標）" htmlFor="g-amount">
           <AmountInput id="g-amount" value={amount} onChange={setAmount} />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">

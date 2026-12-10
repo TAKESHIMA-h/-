@@ -4,6 +4,7 @@
  * 収入（収入源ごと）
  * - 過ぎた月：実績だけ。
  * - 今月以降：実績 ＋ 予定。予定は実績と別のレコードなので二重に数えない（確定すると予定から実績に変わる）。
+ *   今月の予定のうち、同じものらしい実績を別に入力済み（まだまとめていない）予定は数えない。
  *   「予定がない月は目標額で見込む」がオンの収入源は、予定＋実績が目標に届かない月を目標額で見込む。
  *   ただし固定収支（仕送りなど）で登録した収入源は、その金額を使う。カレンダー連携中の今月は予定＋実績だけを使う。
  * - Uber Eats など必要経費がある収入源は「売上 − 経費」（純利益）で数え、経費は支出に入れない。
@@ -16,11 +17,12 @@
  *
  * 税金・社会保険料・不定期の支出は、記録や予定として入れない限り含まれない。
  */
-import type { AppData, DailyBudgetKey, ExpenseCategory, IncomeSource, ISODate, MonthKey, Settings, Transaction } from "../types";
+import type { AppData, DailyBudgetKey, ExpenseCategory, IncomeSource, ISODate, MonthKey, Settings } from "../types";
 import { DAILY_BUDGET_KEYS, EXPENSE_CATEGORIES, INCOME_SOURCES } from "../types";
 import { firstDayOf, monthOf, monthRange, monthsBetween } from "./dates";
 import { assetSummary, isLivingExpense, netFlow, summarizeMonth } from "./ledger";
 import { dailyBudgetsOf, monthlyAllotment, txDailyBudgetKey } from "./daily-budget";
+import { plannedCoveredByActual } from "./match";
 
 export type IncomeBasis = "actual" | "schedule" | "target" | "none";
 
@@ -93,7 +95,10 @@ export function forecastMonth(data: ForecastData, month: MonthKey, today: ISODat
   const current = monthOf(today);
   const kind: MonthForecast["kind"] = month < current ? "past" : month === current ? "current" : "future";
   const s = summarizeMonth(data.transactions, month, settings);
-  const planned = data.transactions.filter((t) => t.deletedAt === null && t.status === "planned" && monthOf(t.date) === month);
+  const monthPlanned = data.transactions.filter((t) => t.deletedAt === null && t.status === "planned" && monthOf(t.date) === month);
+  // 今月：実績を別に手入力した予定（まだまとめていないもの）は数えない
+  const covered = kind === "current" ? plannedCoveredByActual(data.transactions, monthPlanned) : new Set<string>();
+  const planned = covered.size ? monthPlanned.filter((t) => !covered.has(t.id)) : monthPlanned;
 
   // ---- 収入
   const plannedIncome = zero(INCOME_SOURCES, () => 0);
@@ -138,7 +143,7 @@ export function forecastMonth(data: ForecastData, month: MonthKey, today: ISODat
     const envelopeUsed = zero(DAILY_BUDGET_KEYS, () => 0);
     const catUsed: Partial<Record<ExpenseCategory, number>> = {};
     for (const t of data.transactions) {
-      if (t.deletedAt !== null || t.type !== "expense" || monthOf(t.date) !== month || t.businessSource) continue;
+      if (t.deletedAt !== null || t.type !== "expense" || monthOf(t.date) !== month || t.businessSource || covered.has(t.id)) continue;
       if (!isLivingExpense(t, settings)) {
         outsideLiving += t.amount;
         continue;

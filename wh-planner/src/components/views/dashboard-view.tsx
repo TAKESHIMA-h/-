@@ -14,12 +14,13 @@ import { BackupBanner } from "@/components/common/backup-banner";
 import { DailyBudgetCards } from "@/components/common/daily-budget-cards";
 import { SavingsChart, buildSavingsSeries } from "@/components/charts/savings-chart";
 import { TransactionList } from "@/components/views/transaction-list";
+import { CalendarSyncStatus } from "@/components/google-sync";
 import { buildAdvice } from "@/lib/calc/advice";
 import { monthlyReport } from "@/lib/calc/report";
 import { currentMonthExpected } from "@/lib/calc/projection";
 import { goalPeriodLabel } from "@/lib/calc/snapshot";
-import { formatDateJa, formatMonthJa, monthNumber, weekdayJa } from "@/lib/calc/dates";
-import { manYen, pct, yen } from "@/lib/format";
+import { addDays, formatDateJa, formatMonthJa, monthNumber, weekdayJa } from "@/lib/calc/dates";
+import { manYen, pct, signedYen, yen } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export function DashboardView() {
@@ -33,8 +34,14 @@ export function DashboardView() {
   const g = s.goal;
   const period = goalPeriodLabel(settings);
   const series = buildSavingsSeries(g, s.pace, currentMonthExpected(settings, data.transactions, today, s.pace.monthly));
-  const unpaid = b.unpaidFixedItems;
-  const pastUnpaid = s.pastUnpaid;
+  const pending = s.pending;
+  const f = s.forecast;
+  // これからの予定（2週間）：収入・支出とも
+  const soon = data.transactions
+    .filter((t) => t.deletedAt === null && t.status === "planned" && t.date > today && t.date <= addDays(today, 14))
+    .sort((a, b2) => a.date.localeCompare(b2.date));
+  const soonIncome = soon.filter((t) => t.type === "income").reduce((x, t) => x + t.amount, 0);
+  const soonExpense = soon.filter((t) => t.type === "expense").reduce((x, t) => x + t.amount, 0);
 
   return (
     <div className="space-y-5">
@@ -62,6 +69,7 @@ export function DashboardView() {
 
       {/* バックアップの案内は、今日の金額が最初の画面に収まるよう日次予算の下に出す */}
       <BackupBanner />
+      <CalendarSyncStatus />
 
       {/* 今月のお金と記録ボタン */}
       <Card className="overflow-hidden py-0">
@@ -88,11 +96,11 @@ export function DashboardView() {
               <Row
                 label="今月あと自由に使えるお金"
                 value={<span data-testid="month-free">{yen(b.freeToSpend)}</span>}
-                hint="生活予算から未払いの固定費を確保した残り"
+                hint="生活予算から未払いの予定支出を確保した残り"
                 tone={b.freeToSpend < 0 ? "warning" : "default"}
                 strong
               />
-              <Row label="今月の残り生活予算" value={yen(b.remainingLiving)} hint={`未払いの固定費 ${yen(b.unpaidFixed)} を含む`} />
+              <Row label="今月の残り生活予算" value={yen(b.remainingLiving)} hint={`未払いの予定支出 ${yen(b.unpaidFixed)} を含む`} />
               <Row label="今月あと稼ぐ必要がある額" value={s.earnings.remaining > 0 ? yen(s.earnings.remaining) : "達成見込み"} tone={s.earnings.remaining > 0 ? "default" : "positive"} hint={`今月の貯金目標 ${yen(s.earnings.target)}`} />
             </div>
           </div>
@@ -128,8 +136,8 @@ export function DashboardView() {
           testId="stat-departure"
           icon={<CalendarClock className="size-3.5" aria-hidden />}
           label="渡航時点の予想貯金額"
-          value={manYen(s.departure.byPace)}
-          sub={s.pace.basis === "actual" ? `直近${s.pace.monthsUsed.length}か月の平均（月${yen(s.pace.monthly)}）で計算` : `計画（月${yen(s.pace.monthly)}）で計算`}
+          value={manYen(s.departureByForecast)}
+          sub={`予定と収入目標から計算・今のペースなら${manYen(s.departure.byPace)}`}
         />
       </div>
 
@@ -164,8 +172,21 @@ export function DashboardView() {
               <div className="text-muted-foreground mt-1.5 flex justify-between text-xs">
                 <span>達成率 {pct(Math.max(0, g.rate))}</span>
                 <span>
-                  期間末の見込み <span className="num text-foreground font-medium">{manYen(s.goalEndProjection)}</span>
+                  期間の見込み{" "}
+                  <span className="num text-foreground font-medium" data-testid="dashboard-forecast">
+                    {manYen(f.total)}
+                  </span>
                 </span>
+              </div>
+              <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                <div className="rounded-lg border px-2.5 py-1.5">
+                  <span className="text-muted-foreground block">最低目標 {manYen(f.minGoal)} と比べて</span>
+                  <span className={cn("num font-semibold", f.vsMin >= 0 ? "text-positive" : "text-warning")}>{signedYen(f.vsMin)}</span>
+                </div>
+                <div className="rounded-lg border px-2.5 py-1.5">
+                  <span className="text-muted-foreground block">理想 {manYen(f.idealGoal)} と比べて</span>
+                  <span className={cn("num font-semibold", f.vsIdeal >= 0 ? "text-positive" : "text-warning")}>{signedYen(f.vsIdeal)}</span>
+                </div>
               </div>
             </div>
             <SavingsChart data={series} target={settings.goal.amount} height={200} />
@@ -185,32 +206,59 @@ export function DashboardView() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        {/* 前の月以前の未確定の固定費（月をまたいだもの） */}
-        {pastUnpaid.length > 0 && (
+        {/* 予定日を過ぎた未確定の予定（確認待ち） */}
+        {pending.length > 0 && (
           <Card id="past-unpaid" className="border-warning/50 scroll-mt-20">
             <CardHeader>
-              <CardTitle className="text-warning">前の月の未確定の固定費</CardTitle>
+              <CardTitle className="text-warning">確認待ちの予定 {pending.length}件</CardTitle>
               <CardDescription>
-                支払った場合はタップして実際の金額で確定、支払わなかった場合は取り消してください。確定するまでその月の支出に含まれません。
+                予定日を過ぎた収入・支出です。実際の金額で確定するか、受け取らなかった・支払わなかった場合は取り消してください。確定するまで実績（貯金額）には入りません。
               </CardDescription>
+              <CardAction>
+                <Button variant="ghost" size="sm" asChild>
+                  <Link href="/reconcile/">
+                    照合
+                    <ChevronRight aria-hidden />
+                  </Link>
+                </Button>
+              </CardAction>
             </CardHeader>
             <CardContent>
-              <TransactionList items={pastUnpaid} compact />
+              <TransactionList items={pending.slice(0, 6)} compact />
+              {pending.length > 6 && (
+                <p className="text-muted-foreground mt-2 text-xs">
+                  ほか{pending.length - 6}件は
+                  <Link href="/reconcile/" className="text-primary mx-0.5 hover:underline">
+                    予定と実績の照合
+                  </Link>
+                  で確認できます。
+                </p>
+              )}
             </CardContent>
           </Card>
         )}
 
-        {/* 未払いの固定費 */}
-        <Card>
+        {/* これからの予定 */}
+        <Card data-testid="upcoming-card">
           <CardHeader>
-            <CardTitle>今月の未払い固定費</CardTitle>
+            <CardTitle>これからの予定（2週間）</CardTitle>
             <CardDescription>
-              {unpaid.length ? `${unpaid.length}件・合計${yen(b.unpaidFixed)}を予算から確保しています。タップして支払済みにできます。` : "今月の固定費はすべて確定済みです。"}
+              {soon.length
+                ? `収入 ${yen(soonIncome)}・支出 ${yen(soonExpense)}。固定収支・サブスク・カレンダーから自動で登録しています。`
+                : "2週間以内の予定はありません。"}
             </CardDescription>
+            <CardAction>
+              <Button variant="ghost" size="sm" asChild>
+                <Link href="/recurring/">
+                  固定収支
+                  <ChevronRight aria-hidden />
+                </Link>
+              </Button>
+            </CardAction>
           </CardHeader>
-          {unpaid.length > 0 && (
+          {soon.length > 0 && (
             <CardContent>
-              <TransactionList items={unpaid} compact />
+              <TransactionList items={soon.slice(0, 8)} compact />
             </CardContent>
           )}
         </Card>

@@ -9,6 +9,7 @@ import { NAV_GROUP_LABELS, NAV_ITEMS, isActive, type NavGroup } from "@/lib/nav"
 import { useAppData } from "@/components/app-data";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
+import { GoogleAutoSync } from "@/components/google-sync";
 
 const BOTTOM = ["/", "/transactions/", "/add/", "/budget/"];
 
@@ -48,6 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-dvh">
+      <GoogleAutoSync />
       {/* PC: サイドバー */}
       <aside className="bg-card sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r lg:flex">
         <div className="px-5 py-5">
@@ -80,7 +82,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <p className="text-muted-foreground px-5 pb-5 text-[11px] leading-relaxed">
-          データはこの端末のブラウザ内にだけ保存されます。
+          データはこの端末のブラウザ内にだけ保存されます。Google カレンダー連携は予定を読むだけで、家計のデータは送りません。
         </p>
       </aside>
 

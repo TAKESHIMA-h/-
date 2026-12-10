@@ -82,7 +82,7 @@ export function monthlyReport(data: AppData, month: MonthKey, today: ISODate): M
     lines.push({
       key: "unpaid-past",
       tone: "warning",
-      text: `${label}の固定費のうち${budget.unpaidFixedItems.length}件（${yen(budget.unpaidFixed)}）が未確定のため、この金額には含まれていません。支払済みなら確定してください。`,
+      text: `${label}の予定支出のうち${budget.unpaidFixedItems.length}件（${yen(budget.unpaidFixed)}）が未確定のため、この金額には含まれていません。支払済みなら確定してください。`,
     });
   }
   // 食費・交際費の日次予算（余りも超過も翌月には持ち越さず、貯金額にそのまま表れる）

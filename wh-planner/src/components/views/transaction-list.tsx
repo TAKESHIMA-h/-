@@ -92,7 +92,7 @@ export function TransactionList({
     await deleteTransaction(t.id);
     setConfirmDelete(null);
     setEditing(null);
-    toast(t.status === "planned" ? "今月の予定支出をスキップしました" : "削除しました", {
+    toast(t.status === "planned" ? "予定を取り消しました" : "削除しました", {
       action: { label: "元に戻す", onClick: () => restoreTransaction(t.id) },
     });
   };
@@ -130,14 +130,17 @@ export function TransactionList({
                         <span className="truncate text-sm font-medium">{txTitle(t, accounts)}</span>
                         {t.status === "planned" && <Badge variant="warning">予定</Badge>}
                         {t.businessSource && <Badge variant="secondary">必要経費</Badge>}
-                        {t.fixedCostId && t.status === "confirmed" && <Badge variant="outline">固定費</Badge>}
+                        {t.status === "confirmed" && t.fixedCostId && <Badge variant="outline">{t.type === "income" ? "固定収入" : "固定費"}</Badge>}
+                        {t.status === "confirmed" && t.subscriptionId && <Badge variant="outline">サブスク</Badge>}
+                        {t.status === "confirmed" && t.calendarRuleId && <Badge variant="outline">カレンダー</Badge>}
+                        {t.status === "confirmed" && t.importKey && <Badge variant="outline">CSV</Badge>}
                       </div>
                       <div className="text-muted-foreground truncate text-xs">
                         {!groupByDate && `${formatDateJa(t.date)}・`}
                         {t.type !== "transfer" && accName(t.accountId)}
                         {t.type === "income" && t.incomeKind && `・${INCOME_KIND_LABELS[t.incomeKind]}`}
                         {t.hours ? `・${t.hours}時間` : ""}
-                        {t.memo && !compact ? `・${t.memo}` : ""}
+                        {t.memo && (!compact || (t.memo !== txTitle(t, accounts) && (t.subscriptionId || t.calendarRuleId || t.fixedCostId))) ? `・${t.memo}` : ""}
                       </div>
                     </div>
                     <span
@@ -160,33 +163,35 @@ export function TransactionList({
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{editing?.status === "planned" ? "予定支出を確定" : "取引を編集"}</DialogTitle>
+            <DialogTitle>{editing?.status === "planned" ? (editing.type === "income" ? "予定収入を確定" : "予定支出を確定") : "取引を編集"}</DialogTitle>
             <DialogDescription>
               {editing?.status === "planned"
-                ? "実際に支払った金額・日付で確定してください。同じ記録を更新するため二重には計上されません。"
-                : "内容を変更すると、すべての集計に反映されます。"}
+                ? `実際に${editing.type === "income" ? "受け取った" : "支払った"}金額・日付で確定してください。同じ記録を更新するため二重には計上されません。`
+                : editing?.plannedAmount != null
+                  ? `予定額は${yen(editing.plannedAmount)}でした。内容を変更すると、すべての集計に反映されます。`
+                  : "内容を変更すると、すべての集計に反映されます。"}
             </DialogDescription>
           </DialogHeader>
           {editing && <TransactionForm key={editing.id} initial={editing} onSaved={() => setEditing(null)} />}
           {editing && (
             <div className="flex flex-wrap gap-2 border-t pt-4">
-              {editing.fixedCostId && editing.status === "confirmed" && (
+              {(editing.fixedCostId || editing.subscriptionId || editing.calendarRuleId) && editing.status === "confirmed" && (
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={async () => {
                     await revertToPlanned(editing.id);
                     setEditing(null);
-                    toast("未払いの予定に戻しました");
+                    toast("未確定の予定に戻しました");
                   }}
                 >
                   <Undo2 aria-hidden />
-                  未払いに戻す
+                  予定に戻す
                 </Button>
               )}
               <Button variant="ghost" size="sm" className="text-destructive" onClick={() => setConfirmDelete(editing)}>
                 {editing.status === "planned" ? <SkipForward aria-hidden /> : <Trash2 aria-hidden />}
-                {editing.status === "planned" ? "今月はスキップ" : "削除"}
+                {editing.status === "planned" ? "この予定を取り消す" : "削除"}
               </Button>
             </div>
           )}
@@ -196,16 +201,16 @@ export function TransactionList({
       <AlertDialog open={!!confirmDelete} onOpenChange={(o) => !o && setConfirmDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{confirmDelete?.status === "planned" ? "今月の予定支出をスキップしますか？" : "この記録を削除しますか？"}</AlertDialogTitle>
+            <AlertDialogTitle>{confirmDelete?.status === "planned" ? "この予定を取り消しますか？" : "この記録を削除しますか？"}</AlertDialogTitle>
             <AlertDialogDescription>
               {confirmDelete && `${formatDateJa(confirmDelete.date, true)} ${txTitle(confirmDelete, accounts)} ${yen(Math.abs(confirmDelete.amount))}`}
-              {confirmDelete?.status === "planned" && "。この月の分は再作成されません。"}
+              {confirmDelete?.status === "planned" && "。取り消した予定は再作成されません（ほかの日・月の予定はそのまま）。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>キャンセル</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={() => confirmDelete && doDelete(confirmDelete)}>
-              {confirmDelete?.status === "planned" ? "スキップ" : "削除"}
+              {confirmDelete?.status === "planned" ? "取り消す" : "削除"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

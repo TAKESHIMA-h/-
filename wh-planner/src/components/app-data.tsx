@@ -104,6 +104,7 @@ function scheduleSignature(raw: Awaited<ReturnType<typeof loadAppData>>): string
   return [
     s.setupDate,
     s.goal.endMonth,
+    s.departureDate,
     s.google.calendars.filter((c) => c.selected).map((c) => c.id).join(","),
     raw.fixedCosts.length,
     latest(raw.fixedCosts),

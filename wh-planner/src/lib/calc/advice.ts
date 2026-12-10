@@ -59,9 +59,9 @@ export function buildAdvice(data: AppData, snap: Snapshot): Advice[] {
     out.push({
       id: "past-unpaid-fixed",
       level: "warning",
-      text: `${months.join("・")}の固定費${snap.pastUnpaid.length}件（${yen(total)}）が未確定のままです。`,
-      detail: "支払った場合は実際の金額で確定、支払わなかった場合は「今月は支払わない」で取り消してください。確定するまでその月の支出・貯金額には含まれません。",
-      href: "/#past-unpaid",
+      text: `${months.join("・")}の予定支出${snap.pastUnpaid.length}件（${yen(total)}）が未確定のままです。`,
+      detail: "支払った場合は実際の金額で確定、支払わなかった場合は「支払わなかった」で取り消してください。確定するまでその月の支出・貯金額には含まれません。",
+      href: "/reconcile/",
     });
   }
 
@@ -72,9 +72,22 @@ export function buildAdvice(data: AppData, snap: Snapshot): Advice[] {
     out.push({
       id: "overdue-fixed",
       level: "info",
-      text: `支払日を過ぎた未確定の固定費が${overdue.length}件あります（${first.memo || EXPENSE_CATEGORY_LABELS[first.category ?? "other"]} ${yen(first.amount)}・${formatDateJa(first.date)}）。`,
+      text: `支払日を過ぎた未確定の予定支出が${overdue.length}件あります（${first.memo || EXPENSE_CATEGORY_LABELS[first.category ?? "other"]} ${yen(first.amount)}・${formatDateJa(first.date)}）。`,
       detail: "支払済みなら実際の金額で確定してください。予定額のまま確保しているので、二重には計上されません。",
-      href: "/budget/",
+      href: "/reconcile/",
+    });
+  }
+
+  // 1b. 入金日を過ぎた未確定の予定収入（給料・仕送りなど）
+  const incomeDue = snap.pending.filter((t) => t.type === "income");
+  if (incomeDue.length) {
+    const total = incomeDue.reduce((s, t) => s + t.amount, 0);
+    out.push({
+      id: "pending-income",
+      level: "info",
+      text: `入金日を過ぎた未確定の予定収入が${incomeDue.length}件（${yen(total)}）あります。`,
+      detail: "受け取った額で確定すると、実績（貯金額）に入ります。受け取らなかった場合は取り消してください。",
+      href: "/reconcile/",
     });
   }
 
@@ -85,7 +98,7 @@ export function buildAdvice(data: AppData, snap: Snapshot): Advice[] {
     out.push({
       id: "over-budget",
       level: "warning",
-      text: `今月の生活費（未払いの固定費を含む）が生活予算を${yen(b.overBudget)}超えています。`,
+      text: `今月の生活費（未払いの予定支出を含む）が生活予算を${yen(b.overBudget)}超えています。`,
       detail:
         perMonth > 0
           ? `収入で補えない場合、今月の貯金が${yen(b.overBudget)}減り、来月以降の必要貯金額が月あたり約${yen(perMonth)}増えます。`

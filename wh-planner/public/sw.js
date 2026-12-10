@@ -2,8 +2,9 @@
  * ワーホリ資金プランナー サービスワーカー
  * - アプリ本体（HTML/JS/CSS/フォント）をキャッシュしてオフラインでも起動できるようにする
  * - 家計データは IndexedDB にあり、ここでは扱わない。外部への送信もしない
+ * - Google カレンダー連携（別のサイトへのアクセス）はキャッシュせず、そのまま通す
  */
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `wh-planner-${VERSION}`;
 const PAGES = [
   "/",
@@ -17,6 +18,11 @@ const PAGES = [
   "/simulation/",
   "/settings/",
   "/setup/",
+  "/reconcile/",
+  "/recurring/",
+  "/subscriptions/",
+  "/calendar/",
+  "/import/",
   "/manifest.webmanifest",
   "/favicon.svg",
 ];
