@@ -14,7 +14,7 @@ import type { ExpenseCategory, ISODate, Settings, Transaction } from "../types";
 import { EXPENSE_CATEGORIES } from "../types";
 import { daysInMonth, daysLeftInMonth, dayOf, monthOf } from "./dates";
 import { isLivingExpense, summarizeMonth, type MonthSummary } from "./ledger";
-import { dailyBudgetKeyOf, dailyBudgetsOf, monthlyAllotment } from "./daily-budget";
+import { dailyBudgetKeyOf, dailyBudgetsOf, monthlyAllotment, txDailyBudgetKey } from "./daily-budget";
 import { DAILY_BUDGET_KEYS } from "../types";
 
 export interface CategoryBudgetLine {
@@ -93,7 +93,8 @@ export function budgetStatus(
   for (const t of txs) {
     if (t.deletedAt !== null || t.type !== "expense" || monthOf(t.date) !== month) continue;
     if (!isLivingExpense(t, settings)) continue;
-    const cat = t.category ?? "other";
+    // 日次予算に入る支出（カテゴリーで決まるもの・サブスクを交際費に含めたもの）はカテゴリー別の集計に入れない
+    const cat = txDailyBudgetKey(t, settings) ? "__daily" : (t.category ?? "other");
     if (t.status === "planned") {
       unpaidFixed += t.amount;
       unpaidFixedItems.push(t);

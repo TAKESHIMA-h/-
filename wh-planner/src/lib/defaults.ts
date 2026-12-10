@@ -1,8 +1,25 @@
-import type { Account, AccountKind, DailyBudgetConfig, DailyBudgetKey, Fund, ISODate, Settings, Timestamp, Transaction } from "./types";
+import type {
+  Account,
+  AccountKind,
+  CalendarRule,
+  DailyBudgetConfig,
+  DailyBudgetKey,
+  FixedCost,
+  Fund,
+  GoogleCalendarSettings,
+  ISODate,
+  Settings,
+  Timestamp,
+  Transaction,
+} from "./types";
 import { DAILY_BUDGET_KEYS, FUND_KEYS } from "./types";
 import {
+  DEFAULT_CALENDAR_RULES,
   DEFAULT_CATEGORY_BUDGETS,
   DEFAULT_DAILY_BUDGETS,
+  DEFAULT_IDEAL_GOAL,
+  DEFAULT_INCOME_PLAN,
+  DEFAULT_INCOME_PLAN_FALLBACK,
   DEFAULT_THRESHOLD_AMOUNT,
   FUND_LABELS,
 } from "./constants";
@@ -31,7 +48,7 @@ export function createDefaultSettings(now: Timestamp = nowTs()): Settings {
     setupCompleted: false,
     setupDate: null,
     departureDate: DEFAULT_DEPARTURE,
-    goal: { amount: DEFAULT_GOAL_AMOUNT, startMonth: "2027-01", endMonth: "2027-12" },
+    goal: { amount: DEFAULT_GOAL_AMOUNT, idealAmount: DEFAULT_IDEAL_GOAL, startMonth: "2027-01", endMonth: "2027-12" },
     monthlyTargetOverrides: {},
     postReturnFund: 1000000,
     preDepartureTotalGoal: null,
@@ -60,7 +77,15 @@ export function createDefaultSettings(now: Timestamp = nowTs()): Settings {
     backupReminderDays: 14,
     defaultIncomeAccount: {},
     defaultExpenseAccountId: null,
+    incomePlan: { ...DEFAULT_INCOME_PLAN, allowance: monthlyAllowance },
+    incomePlanFallback: { ...DEFAULT_INCOME_PLAN_FALLBACK },
+    google: defaultGoogleSettings(),
+    importMemory: {},
   };
+}
+
+export function defaultGoogleSettings(): GoogleCalendarSettings {
+  return { clientId: "", connected: false, calendars: [], lastSyncAt: null, lastError: null, syncIntervalMinutes: 15 };
 }
 
 export function cloneDailyBudgets(src: Record<DailyBudgetKey, DailyBudgetConfig>): Record<DailyBudgetKey, DailyBudgetConfig> {
@@ -71,17 +96,66 @@ export function cloneDailyBudgets(src: Record<DailyBudgetKey, DailyBudgetConfig>
 }
 
 /**
- * 古い設定（日次予算の項目がない）を新しい形にする。記録や他の設定は変えない。
- * 食費・交際費などは日次予算で管理するようになるため、それらのカテゴリー予算は日次予算に置き換える。
+ * 古い設定を新しい形にする。記録や他の設定は変えない。足りない項目だけ初期値で補う。
+ * - v2: 食費・交際費などは日次予算で管理するようになるため、それらのカテゴリー予算は日次予算に置き換える。
+ * - v3: 収入目標・理想の貯金目標・カレンダー連携・CSV 取り込みの設定を追加。
  */
 export function migrateSettings<T extends Partial<Settings>>(s: T): T {
-  if (s.dailyBudgets) return s;
-  const dailyBudgets = cloneDailyBudgets(DEFAULT_DAILY_BUDGETS);
-  const managed = new Set(DAILY_BUDGET_KEYS.flatMap((k) => dailyBudgets[k].categories));
-  const categoryBudgets = Object.fromEntries(
-    Object.entries(s.categoryBudgets ?? {}).filter(([c]) => !managed.has(c as never)),
-  ) as Settings["categoryBudgets"];
-  return { ...s, dailyBudgets, categoryBudgets };
+  let out = s;
+  if (!out.dailyBudgets) {
+    const dailyBudgets = cloneDailyBudgets(DEFAULT_DAILY_BUDGETS);
+    const managed = new Set(DAILY_BUDGET_KEYS.flatMap((k) => dailyBudgets[k].categories));
+    const categoryBudgets = Object.fromEntries(
+      Object.entries(out.categoryBudgets ?? {}).filter(([c]) => !managed.has(c as never)),
+    ) as Settings["categoryBudgets"];
+    out = { ...out, dailyBudgets, categoryBudgets };
+  }
+  if (!out.incomePlan || !out.incomePlanFallback || !out.google || !out.importMemory) {
+    out = {
+      ...out,
+      incomePlan: { ...DEFAULT_INCOME_PLAN, ...(out.incomePlan ?? {}), allowance: out.incomePlan?.allowance ?? out.monthlyAllowance ?? DEFAULT_INCOME_PLAN.allowance },
+      incomePlanFallback: { ...DEFAULT_INCOME_PLAN_FALLBACK, ...(out.incomePlanFallback ?? {}) },
+      google: { ...defaultGoogleSettings(), ...(out.google ?? {}) },
+      importMemory: out.importMemory ?? {},
+    };
+  }
+  if (out.goal && out.goal.idealAmount === undefined) {
+    out = { ...out, goal: { ...out.goal, idealAmount: Math.max(DEFAULT_IDEAL_GOAL, out.goal.amount) } };
+  }
+  return out;
+}
+
+/** 古い固定費（v2 までは毎月の固定支出だけ）を固定収支の形にする */
+export function normalizeRecurring(fc: FixedCost): Required<Pick<FixedCost, "type" | "frequency" | "interval" | "intervalUnit" | "variable" | "autoConfirm">> &
+  FixedCost {
+  return {
+    ...fc,
+    type: fc.type ?? "expense",
+    incomeSource: fc.incomeSource ?? null,
+    incomeKind: fc.incomeKind ?? null,
+    frequency: fc.frequency ?? "monthly",
+    interval: fc.interval && fc.interval > 0 ? fc.interval : 1,
+    intervalUnit: fc.intervalUnit ?? "month",
+    startDate: fc.startDate ?? null,
+    endDate: fc.endDate ?? null,
+    variable: fc.variable ?? ["electricity", "water", "gas"].includes(fc.category),
+    autoConfirm: fc.autoConfirm ?? false,
+    memo: fc.memo ?? "",
+  };
+}
+
+/** カレンダー連携の初期ルール */
+export function makeDefaultCalendarRules(accounts: { cash: string | null; main: string | null }, now: Timestamp = nowTs()): CalendarRule[] {
+  return DEFAULT_CALENDAR_RULES.map((r) => ({
+    ...r,
+    calendarIds: [...r.calendarIds],
+    payday: { ...r.payday },
+    id: newId(),
+    createdAt: now,
+    updatedAt: now,
+    deletedAt: null,
+    accountId: r.type === "income" && r.incomeSource === "fishing_port" ? accounts.cash : accounts.main,
+  }));
 }
 
 export function makeAccount(

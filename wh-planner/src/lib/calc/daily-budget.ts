@@ -38,6 +38,19 @@ export function dailyBudgetKeyOf(
   return null;
 }
 
+/**
+ * 取引がどの日次予算に入るか。取引ごとの指定（サブスクを交際費・その他に含める／含めない）を優先し、
+ * なければカテゴリーで決める。
+ */
+export function txDailyBudgetKey(
+  t: Pick<Transaction, "category" | "dailyBudgetKey">,
+  settings: Partial<Pick<Settings, "dailyBudgets">>,
+): DailyBudgetKey | null {
+  if (t.dailyBudgetKey === "none") return null;
+  if (t.dailyBudgetKey) return t.dailyBudgetKey;
+  return dailyBudgetKeyOf(settings, t.category);
+}
+
 /** その月の1日〜d日に付与する予算の累計（d は 0〜月の日数） */
 export function allottedThrough(cfg: Pick<DailyBudgetConfig, "dailyAmount" | "monthlyAmount">, month: MonthKey, day: number): number {
   const dim = daysInMonth(month);
@@ -65,7 +78,7 @@ export function countsForDailyBudget(t: Transaction, key: DailyBudgetKey, settin
     t.type === "expense" &&
     t.status === "confirmed" &&
     isLivingExpense(t, settings) &&
-    dailyBudgetKeyOf(settings, t.category) === key
+    txDailyBudgetKey(t, settings) === key
   );
 }
 

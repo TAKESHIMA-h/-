@@ -6,7 +6,8 @@
  * - 予定支出を「支払済み」にするときは同じレコードを confirmed に更新する → 二重計上されない。
  * - 予定支出を削除（スキップ）した場合は論理削除の記録が残るため、再生成されない。
  */
-import type { FixedCost, MonthKey, Transaction } from "../types";
+import type { ExpenseCategory, FixedCost, MonthKey, Transaction } from "../types";
+import { findPlannedMatch } from "./match";
 import { dateInMonth, monthRange } from "./dates";
 
 export function plannedId(fixedCostId: string, month: MonthKey): string {
@@ -100,7 +101,8 @@ export function plannedUpdatesForFixedCost(
 }
 
 /**
- * 新しく入力した支出が、同じ月・同じカテゴリーの未払い予定支出に当たるかを探す。
+ * 新しく入力した支出が、未払いの予定支出に当たるかを探す（固定収支は同じ月・同じカテゴリー、
+ * サブスクやカレンダーの予定は日付の近いもの）。
  * 見つかった場合、新規登録ではなく予定支出を確定に切り替えることで二重計上を防ぐ。
  */
 export function findMatchingPlanned(
@@ -109,14 +111,5 @@ export function findMatchingPlanned(
   date: string,
 ): Transaction | null {
   if (!category) return null;
-  const month = date.slice(0, 7);
-  return (
-    txs.find(
-      (t) =>
-        t.deletedAt === null &&
-        t.status === "planned" &&
-        t.category === category &&
-        t.period === month,
-    ) ?? null
-  );
+  return findPlannedMatch(txs, { type: "expense", category: category as ExpenseCategory, date });
 }

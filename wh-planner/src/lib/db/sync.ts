@@ -6,7 +6,7 @@
  *   2. サーバーから受け取った変更を applyChanges で取り込む（updatedAt が新しい方を採用）
  * という差分同期ができる。現時点ではアダプターの実装はなく、外部への送信は一切行わない。
  */
-import type { Account, FixedCost, Fund, Settings, Timestamp, Transaction } from "../types";
+import type { Account, CalendarRule, FixedCost, Fund, Settings, Subscription, Timestamp, Transaction } from "../types";
 import { getDB, type AppDB } from "./db";
 
 export interface ChangeSet {
@@ -15,6 +15,8 @@ export interface ChangeSet {
   transactions: Transaction[];
   fixedCosts: FixedCost[];
   funds: Fund[];
+  subscriptions: Subscription[];
+  calendarRules: CalendarRule[];
 }
 
 /** 同期先の実装が満たすべきインターフェース（例: SupabaseSyncAdapter） */
@@ -32,6 +34,8 @@ export async function collectChanges(since: Timestamp | null, d: AppDB = getDB()
     transactions: await pick(d.transactions.toArray()),
     fixedCosts: await pick(d.fixedCosts.toArray()),
     funds: await pick(d.funds.toArray()),
+    subscriptions: await pick(d.subscriptions.toArray()),
+    calendarRules: await pick(d.calendarRules.toArray()),
   };
 }
 
@@ -47,12 +51,14 @@ export function mergeLww<T extends { id: string; updatedAt: string }>(local: T[]
 }
 
 export async function applyChanges(changes: ChangeSet, d: AppDB = getDB()) {
-  await d.transaction("rw", [d.settings, d.accounts, d.transactions, d.fixedCosts, d.funds], async () => {
+  await d.transaction("rw", [d.settings, d.accounts, d.transactions, d.fixedCosts, d.funds, d.subscriptions, d.calendarRules], async () => {
     await d.settings.bulkPut(mergeLww(await d.settings.toArray(), changes.settings));
     await d.accounts.bulkPut(mergeLww(await d.accounts.toArray(), changes.accounts));
     await d.transactions.bulkPut(mergeLww(await d.transactions.toArray(), changes.transactions));
     await d.fixedCosts.bulkPut(mergeLww(await d.fixedCosts.toArray(), changes.fixedCosts));
     await d.funds.bulkPut(mergeLww(await d.funds.toArray(), changes.funds));
+    await d.subscriptions.bulkPut(mergeLww(await d.subscriptions.toArray(), changes.subscriptions ?? []));
+    await d.calendarRules.bulkPut(mergeLww(await d.calendarRules.toArray(), changes.calendarRules ?? []));
   });
 }
 

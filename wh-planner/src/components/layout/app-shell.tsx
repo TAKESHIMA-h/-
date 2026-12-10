@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Plane } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { NAV_ITEMS, isActive } from "@/lib/nav";
+import { NAV_GROUP_LABELS, NAV_ITEMS, isActive, type NavGroup } from "@/lib/nav";
 import { useAppData } from "@/components/app-data";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -53,24 +53,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="px-5 py-5">
           <Brand />
         </div>
-        <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-6" aria-label="メインメニュー">
-          {NAV_ITEMS.map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
-                  active ? "bg-primary text-primary-foreground font-medium" : "text-muted-foreground hover:bg-accent hover:text-foreground",
-                )}
-              >
-                <item.icon className="size-4" aria-hidden />
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className="flex-1 overflow-y-auto px-3 pb-6" aria-label="メインメニュー">
+          {(Object.keys(NAV_GROUP_LABELS) as NavGroup[]).map((group) => (
+            <div key={group} className="mb-3">
+              <p className="text-muted-foreground px-3 pt-1 pb-1 text-[11px] font-medium">{NAV_GROUP_LABELS[group]}</p>
+              <div className="space-y-0.5">
+                {NAV_ITEMS.filter((i) => i.group === group).map((item) => {
+                  const active = isActive(pathname, item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "flex items-center gap-3 rounded-lg px-3 py-1.5 text-sm transition-colors",
+                        active ? "bg-primary text-primary-foreground font-medium" : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                      )}
+                    >
+                      <item.icon className="size-4" aria-hidden />
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
         <p className="text-muted-foreground px-5 pb-5 text-[11px] leading-relaxed">
           データはこの端末のブラウザ内にだけ保存されます。
@@ -136,19 +143,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <SheetTitle>メニュー</SheetTitle>
             <SheetDescription className="sr-only">ページを選んで移動します</SheetDescription>
           </SheetHeader>
-          <div className="grid grid-cols-3 gap-2 px-4 pb-6">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex flex-col items-center gap-1.5 rounded-xl border p-3 text-center text-xs",
-                  isActive(pathname, item.href) ? "border-primary bg-primary/5 font-medium" : "hover:bg-accent",
-                )}
-              >
-                <item.icon className="text-primary size-5" aria-hidden />
-                {item.short}
-              </Link>
+          <div className="max-h-[70dvh] space-y-3 overflow-y-auto px-4 pb-6">
+            {(Object.keys(NAV_GROUP_LABELS) as NavGroup[]).map((group) => (
+              <div key={group}>
+                <p className="text-muted-foreground mb-1.5 text-xs font-medium">{NAV_GROUP_LABELS[group]}</p>
+                <div className="grid grid-cols-4 gap-2">
+                  {NAV_ITEMS.filter((i) => i.group === group).map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={cn(
+                        "flex flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 text-center text-[11px] leading-tight",
+                        isActive(pathname, item.href) ? "border-primary bg-primary/5 font-medium" : "hover:bg-accent",
+                      )}
+                    >
+                      <item.icon className="text-primary size-5" aria-hidden />
+                      {item.short}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </SheetContent>

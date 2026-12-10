@@ -2,6 +2,8 @@ import {
   Bike,
   Briefcase,
   BriefcaseBusiness,
+  Repeat,
+  SprayCan,
   Coins,
   Droplets,
   Fish,
@@ -35,6 +37,7 @@ export const CATEGORY_ICONS: Record<ExpenseCategory, LucideIcon> = {
   fuel: Fuel,
   daily: Package,
   telecom: Smartphone,
+  subscription: Repeat,
   hobby: Gamepad2,
   job_hunting: Briefcase,
   wh_prep: Plane,
@@ -43,6 +46,7 @@ export const CATEGORY_ICONS: Record<ExpenseCategory, LucideIcon> = {
 
 export const SOURCE_ICONS: Record<IncomeSource, LucideIcon> = {
   fishing_port: Fish,
+  lalacoop: SprayCan,
   uber_eats: Bike,
   other_job: BriefcaseBusiness,
   allowance: HandCoins,
@@ -59,6 +63,7 @@ export const QUICK_CATEGORY_ORDER: ExpenseCategory[] = [
   "fuel",
   "hobby",
   "telecom",
+  "subscription",
   "job_hunting",
   "wh_prep",
   "rent",

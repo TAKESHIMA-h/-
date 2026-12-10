@@ -18,6 +18,7 @@ import {
 } from "./projection";
 import { annualIncome, thresholdStatus, type AnnualIncome, type ThresholdStatus } from "./annual";
 import { fundStatus, type FundStatus } from "./funds";
+import { departureForecast, savingsForecast, type SavingsForecast } from "./forecast";
 
 export interface Snapshot {
   today: ISODate;
@@ -38,6 +39,12 @@ export interface Snapshot {
   funds: FundStatus;
   /** 前の月以前で確定も取り消しもされていない予定支出（固定費）。古い順 */
   pastUnpaid: Transaction[];
+  /** 予定日が来たのに確定していない予定（収入・支出。確認待ち）。古い順 */
+  pending: Transaction[];
+  /** 目標期間の月ごとの貯金見込み（収入目標・予定・実績から） */
+  forecast: SavingsForecast;
+  /** 予定と収入目標から見込んだ渡航時の総資産 */
+  departureByForecast: number;
 }
 
 export function computeSnapshot(data: AppData, today: ISODate): Snapshot {
@@ -69,7 +76,17 @@ export function computeSnapshot(data: AppData, today: ISODate): Snapshot {
     thresholds,
     funds: fundStatus(funds, assets.savings),
     pastUnpaid: pastUnpaidFixed(txs, today),
+    pending: pendingPlanned(txs, today),
+    forecast: savingsForecast(data, today),
+    departureByForecast: departureForecast(data, today),
   };
+}
+
+/** 予定日が来たのに確定していない予定（確認待ち） */
+export function pendingPlanned(txs: Transaction[], today: ISODate): Transaction[] {
+  return txs
+    .filter((t) => t.deletedAt === null && t.status === "planned" && t.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.type.localeCompare(b.type));
 }
 
 /** 前の月以前の未確定の予定支出（月をまたいでも見失わないように） */

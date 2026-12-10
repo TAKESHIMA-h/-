@@ -135,6 +135,11 @@ export function formatDateJa(date: ISODate, withYear = false): string {
   return withYear ? `${y}年${m}月${d}日` : `${m}月${d}日`;
 }
 
+/** 曜日（0=日曜〜6=土曜） */
+export function weekdayOf(date: ISODate): number {
+  return new Date(toUTC(date)).getUTCDay();
+}
+
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 export function weekdayJa(date: ISODate): string {
   return WEEKDAYS[new Date(toUTC(date)).getUTCDay()];

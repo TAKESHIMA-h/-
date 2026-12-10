@@ -2,8 +2,19 @@
  * バックアップ（JSON / CSV の書き出し）と JSON からの復元。
  * ファイルは端末にダウンロードされるだけで、外部には送信しない。
  */
-import type { Account, AppData, FixedCost, Fund, Settings, Transaction } from "../types";
-import { getDB, SCHEMA_VERSION, type AppDB } from "./db";
+import type {
+  Account,
+  AppData,
+  CalendarEvent,
+  CalendarOverride,
+  CalendarRule,
+  FixedCost,
+  Fund,
+  Settings,
+  Subscription,
+  Transaction,
+} from "../types";
+import { getDB, SCHEMA_VERSION, TABLES, type AppDB } from "./db";
 import { nowTs } from "../defaults";
 import {
   ACCOUNT_KIND_LABELS,
@@ -11,8 +22,8 @@ import {
   INCOME_KIND_LABELS,
   INCOME_SOURCE_LABELS,
 } from "../constants";
-import { isValidISODate } from "../calc/dates";
-import { createDefaultSettings, migrateSettings } from "../defaults";
+import { isValidISODate, todayISO } from "../calc/dates";
+import { createDefaultSettings, migrateSettings, normalizeRecurring } from "../defaults";
 
 export const BACKUP_APP_ID = "wh-planner";
 
@@ -26,23 +37,32 @@ export interface BackupFile {
     transactions: Transaction[];
     fixedCosts: FixedCost[];
     funds: Fund[];
+    subscriptions: Subscription[];
+    calendarRules: CalendarRule[];
+    calendarEvents: CalendarEvent[];
+    calendarOverrides: CalendarOverride[];
   };
 }
 
 export async function exportBackup(d: AppDB = getDB()): Promise<BackupFile> {
-  const [settings, accounts, transactions, fixedCosts, funds] = await Promise.all([
-    d.settings.toArray(),
-    d.accounts.toArray(),
-    d.transactions.toArray(),
-    d.fixedCosts.toArray(),
-    d.funds.toArray(),
-  ]);
+  const [settings, accounts, transactions, fixedCosts, funds, subscriptions, calendarRules, calendarEvents, calendarOverrides] =
+    await Promise.all([
+      d.settings.toArray(),
+      d.accounts.toArray(),
+      d.transactions.toArray(),
+      d.fixedCosts.toArray(),
+      d.funds.toArray(),
+      d.subscriptions.toArray(),
+      d.calendarRules.toArray(),
+      d.calendarEvents.toArray(),
+      d.calendarOverrides.toArray(),
+    ]);
   return {
     app: BACKUP_APP_ID,
     schemaVersion: SCHEMA_VERSION,
     exportedAt: nowTs(),
     // 論理削除済みのレコードも含める（同期・復元で削除状態を保つため）
-    data: { settings, accounts, transactions, fixedCosts, funds },
+    data: { settings, accounts, transactions, fixedCosts, funds, subscriptions, calendarRules, calendarEvents, calendarOverrides },
   };
 }
 
@@ -80,21 +100,30 @@ export function parseBackup(text: string): BackupFile {
       throw new BackupFormatError(`取引の ${i + 1} 件目（日付・金額）が正しくありません`);
     }
   }
-  // 古いバックアップに無い設定項目は初期値で補う
+  // v3 で増えた表は、古いバックアップでは空として扱う
+  for (const table of ["subscriptions", "calendarRules", "calendarEvents", "calendarOverrides"] as const) {
+    if (data[table] === undefined) data[table] = [];
+    if (!Array.isArray(data[table])) throw new BackupFormatError(`${table} の形式が正しくありません`);
+    (data[table] as unknown[]).forEach((r, i) => {
+      if (!isObj(r) || typeof r.id !== "string") throw new BackupFormatError(`${table} の ${i + 1} 件目の形式が正しくありません`);
+    });
+  }
   // 古い形式の設定は先に新しい形にしてから、足りない項目を初期値で補う
   const settings = (data.settings as Settings[]).map((s) => ({ ...createDefaultSettings(s.createdAt), ...migrateSettings(s) }));
-  return { ...(json as unknown as BackupFile), data: { ...(json.data as BackupFile["data"]), settings } };
+  const today = todayISO();
+  const fixedCosts = (data.fixedCosts as FixedCost[]).map((f) => {
+    const auto = f.autoConfirm ?? f.category === "rent";
+    return { ...normalizeRecurring(f), autoConfirm: auto, autoConfirmFrom: f.autoConfirmFrom ?? (auto && f.autoConfirm === undefined ? today : null) };
+  });
+  return { ...(json as unknown as BackupFile), data: { ...(json.data as BackupFile["data"]), settings, fixedCosts } };
 }
 
 /** バックアップで全データを置き換える */
 export async function restoreBackup(file: BackupFile, d: AppDB = getDB()) {
-  await d.transaction("rw", [d.settings, d.accounts, d.transactions, d.fixedCosts, d.funds], async () => {
-    await Promise.all([d.settings.clear(), d.accounts.clear(), d.transactions.clear(), d.fixedCosts.clear(), d.funds.clear()]);
-    await d.settings.bulkPut(file.data.settings);
-    await d.accounts.bulkPut(file.data.accounts);
-    await d.transactions.bulkPut(file.data.transactions);
-    await d.fixedCosts.bulkPut(file.data.fixedCosts);
-    await d.funds.bulkPut(file.data.funds);
+  const tables = TABLES.map((t) => d.table(t));
+  await d.transaction("rw", tables, async () => {
+    await Promise.all(tables.map((t) => t.clear()));
+    for (const t of TABLES) await d.table(t).bulkPut(file.data[t] ?? []);
   });
 }
 
@@ -105,8 +134,9 @@ export async function markBackedUp(d: AppDB = getDB()) {
 
 /** すべてのデータを削除する */
 export async function wipeAll(d: AppDB = getDB()) {
-  await d.transaction("rw", [d.settings, d.accounts, d.transactions, d.fixedCosts, d.funds], async () => {
-    await Promise.all([d.settings.clear(), d.accounts.clear(), d.transactions.clear(), d.fixedCosts.clear(), d.funds.clear()]);
+  const tables = TABLES.map((t) => d.table(t));
+  await d.transaction("rw", tables, async () => {
+    await Promise.all(tables.map((t) => t.clear()));
   });
 }
 

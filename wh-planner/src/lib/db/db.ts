@@ -3,12 +3,26 @@
  * データはこの端末のブラウザ内にだけ保存され、外部には送信されない。
  */
 import Dexie, { type EntityTable } from "dexie";
-import type { Account, FixedCost, Fund, Settings, Transaction } from "../types";
+import type {
+  Account,
+  CalendarEvent,
+  CalendarOverride,
+  CalendarRule,
+  FixedCost,
+  Fund,
+  Settings,
+  Subscription,
+  Transaction,
+} from "../types";
 import { migrateSettings } from "../defaults";
+import { upgradeToV3 } from "./migrations";
 
 export const DB_NAME = "wh-planner";
-/** 1: 初版 / 2: 食費・交際費の日次予算（設定に dailyBudgets を追加） */
-export const SCHEMA_VERSION = 2;
+/**
+ * 1: 初版 / 2: 食費・交際費の日次予算（設定に dailyBudgets を追加）
+ * 3: 固定収支（収入・くり返し頻度）、サブスク、Googleカレンダー連携、CSV 取り込み、収入目標
+ */
+export const SCHEMA_VERSION = 3;
 
 export interface MetaRow {
   key: string;
@@ -22,6 +36,10 @@ export class AppDB extends Dexie {
   fixedCosts!: EntityTable<FixedCost, "id">;
   funds!: EntityTable<Fund, "id">;
   meta!: EntityTable<MetaRow, "key">;
+  subscriptions!: EntityTable<Subscription, "id">;
+  calendarRules!: EntityTable<CalendarRule, "id">;
+  calendarEvents!: EntityTable<CalendarEvent, "id">;
+  calendarOverrides!: EntityTable<CalendarOverride, "id">;
 
   constructor(name = DB_NAME) {
     super(name);
@@ -46,6 +64,16 @@ export class AppDB extends Dexie {
             s.categoryBudgets = next.categoryBudgets;
           }),
       );
+    // 既存の記録はそのまま。新しい表を加え、固定費を固定収支の形にする
+    this.version(3)
+      .stores({
+        transactions: "id, date, type, status, fixedCostId, subscriptionId, calendarRuleId, importKey, updatedAt",
+        subscriptions: "id, updatedAt",
+        calendarRules: "id, updatedAt",
+        calendarEvents: "id, calendarId, startDate",
+        calendarOverrides: "id",
+      })
+      .upgrade((tx) => upgradeToV3(tx));
   }
 }
 
@@ -62,5 +90,15 @@ export function setDB(db: AppDB | null) {
   instance = db;
 }
 
-export const TABLES = ["settings", "accounts", "transactions", "fixedCosts", "funds"] as const;
+export const TABLES = [
+  "settings",
+  "accounts",
+  "transactions",
+  "fixedCosts",
+  "funds",
+  "subscriptions",
+  "calendarRules",
+  "calendarEvents",
+  "calendarOverrides",
+] as const;
 export type TableName = (typeof TABLES)[number];

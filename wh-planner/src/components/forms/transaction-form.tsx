@@ -23,8 +23,8 @@ import {
 import { CATEGORY_ICONS, QUICK_CATEGORY_ORDER, SOURCE_ICONS } from "@/lib/icons";
 import { DAILY_BUDGET_KEYS, INCOME_KINDS, INCOME_SOURCES, type ExpenseCategory, type IncomeKind, type IncomeSource, type Transaction, type TransactionType } from "@/lib/types";
 import { addTransaction, confirmPlanned, updateTransaction, ValidationError, type TransactionInput } from "@/lib/db/repo";
-import { findMatchingPlanned } from "@/lib/calc/fixedCosts";
-import { computeSnapshot, type Snapshot } from "@/lib/calc/snapshot";
+import { findPlannedMatch } from "@/lib/calc/match";
+import { computeSnapshot, goalPeriodLabel, type Snapshot } from "@/lib/calc/snapshot";
 import { formatDateJa, isValidISODate, monthNumber, monthOf } from "@/lib/calc/dates";
 import { summarizeMonth } from "@/lib/calc/ledger";
 import { makeTransaction } from "@/lib/defaults";
@@ -112,11 +112,14 @@ export function TransactionForm({
     if (acc && accounts.some((a) => a.id === acc)) setAccountId(acc);
   };
 
-  // 同じ月・カテゴリーの未払い固定費（新規入力時のみ）
+  // 同じものの予定（固定収支・サブスク・カレンダー）があれば、その実績として記録する（新規入力時のみ）
   const matched = React.useMemo(() => {
-    if (editing || type !== "expense" || !ctx || !isValidISODate(date)) return null;
-    return findMatchingPlanned(ctx.data.transactions, category, date);
-  }, [editing, type, ctx, category, date]);
+    if (editing || !ctx || !isValidISODate(date)) return null;
+    if (type === "expense" && category) return findPlannedMatch(ctx.data.transactions, { type, category, date, amount });
+    if (type === "income" && source) return findPlannedMatch(ctx.data.transactions, { type, incomeSource: source, date, amount });
+    return null;
+  }, [editing, type, ctx, category, source, date, amount]);
+  const matchedLabel = matched ? matched.memo || (matched.type === "income" ? INCOME_SOURCE_LABELS[matched.incomeSource ?? "other"] : EXPENSE_CATEGORY_LABELS[matched.category ?? "other"]) : "";
 
   const buildInput = (): TransactionInput | null => {
     if (!amount || amount <= 0 || !isValidISODate(date) || !accountId) return null;
@@ -172,7 +175,7 @@ export function TransactionForm({
       });
     }
     rows.push({ label: "現在の総資産", before: before.assets.total, after: after.assets.total, higherIsBetter: true });
-    rows.push({ label: "渡航時の予想貯金額", before: before.departure.byPace, after: after.departure.byPace, higherIsBetter: true });
+    rows.push({ label: `${goalPeriodLabel(data.settings)}の貯金見込み`, before: before.forecast.total, after: after.forecast.total, higherIsBetter: true });
     if (input.type === "income" && after.thresholds[0]) {
       rows.push({ label: "年間収入（基準の計算方法）", before: before.thresholds[0].current, after: after.thresholds[0].current, higherIsBetter: false });
     }
@@ -210,7 +213,7 @@ export function TransactionForm({
         toast.success("更新しました");
       } else if (linkPlanned && matched) {
         tx = await confirmPlanned(matched.id, inp);
-        toast.success(`予定支出「${matched.memo || EXPENSE_CATEGORY_LABELS[category!]}」を支払済みにしました`);
+        toast.success(matched.type === "income" ? `予定収入「${matchedLabel}」を受け取り済みにしました` : `予定支出「${matchedLabel}」を支払済みにしました`);
       } else {
         tx = await addTransaction(inp);
         toast.success(type === "income" ? "収入を登録しました" : type === "expense" ? "支出を登録しました" : "口座間の移動を登録しました");
@@ -359,15 +362,16 @@ export function TransactionForm({
         </fieldset>
       )}
 
-      {/* 未払い固定費との照合 */}
+      {/* 予定との照合 */}
       {matched && (
         <label className="bg-info-soft flex items-start gap-3 rounded-lg p-3 text-sm">
           <Link2 className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
           <span className="flex-1">
-            今月の予定支出「{matched.memo || EXPENSE_CATEGORY_LABELS[matched.category!]}」（{yen(matched.amount)}）の支払いとして記録する
-            <span className="text-muted-foreground block text-xs">オンにすると予定支出を確定に切り替えるため、二重に計上されません。</span>
+            {formatDateJa(matched.date)}の{matched.type === "income" ? "予定収入" : "予定支出"}「{matchedLabel}」（{yen(matched.amount)}）の
+            {matched.type === "income" ? "受け取り" : "支払い"}として記録する
+            <span className="text-muted-foreground block text-xs">オンにすると予定を実績に切り替えるため、二重に計上されません。</span>
           </span>
-          <Switch checked={linkPlanned} onCheckedChange={setLinkPlanned} aria-label="予定支出の支払いとして記録" />
+          <Switch checked={linkPlanned} onCheckedChange={setLinkPlanned} aria-label="予定の実績として記録" />
         </label>
       )}
 
@@ -474,7 +478,7 @@ export function TransactionForm({
 
       <Button type="submit" size="lg" className="w-full" disabled={saving}>
         <Check aria-hidden />
-        {editing ? (initial?.status === "planned" ? "支払済みにする" : "変更を保存") : "登録する"}
+        {editing ? (initial?.status === "planned" ? (initial.type === "income" ? "受け取り済みにする" : "支払済みにする") : "変更を保存") : "登録する"}
       </Button>
       {date && date !== ctx.today && isValidISODate(date) && (
         <p className="text-muted-foreground -mt-2 text-center text-xs">{formatDateJa(date, true)}の記録として保存します</p>

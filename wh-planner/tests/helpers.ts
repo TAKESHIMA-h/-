@@ -31,5 +31,15 @@ export function expense(date: string, amount: number, accountId: string, patch: 
 }
 
 export function appData(p: Partial<AppData> & { settings: Settings }): AppData {
-  return { accounts: [], transactions: [], fixedCosts: [], funds: [], ...p };
+  return {
+    accounts: [],
+    transactions: [],
+    fixedCosts: [],
+    funds: [],
+    subscriptions: [],
+    calendarRules: [],
+    calendarEvents: [],
+    calendarOverrides: [],
+    ...p,
+  };
 }
