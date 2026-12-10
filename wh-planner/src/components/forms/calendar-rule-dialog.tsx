@@ -20,6 +20,9 @@ import { addCalendarRule, deleteCalendarRule, updateCalendarRule, ValidationErro
 import { yen } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
+/** 長い選択肢を枠内で「…」にする */
+const TRUNCATE = "min-w-0 *:data-[slot=select-value]:block *:data-[slot=select-value]:truncate";
+
 export const WEEKDAYS_JA = ["日", "月", "火", "水", "木", "金", "土"];
 
 /** 予定名ルールの追加・編集 */
@@ -142,7 +145,7 @@ export function CalendarRuleDialog({
             {income ? (
               <Field label="収入源" htmlFor="cr-src">
                 <Select value={form.incomeSource ?? "other"} onValueChange={(v) => set({ incomeSource: v as IncomeSource, incomeKind: DEFAULT_KIND_BY_SOURCE[v as IncomeSource] })}>
-                  <SelectTrigger id="cr-src">
+                  <SelectTrigger id="cr-src" className={TRUNCATE}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -157,7 +160,7 @@ export function CalendarRuleDialog({
             ) : (
               <Field label="カテゴリー" htmlFor="cr-cat">
                 <Select value={form.category ?? "other"} onValueChange={(v) => set({ category: v as ExpenseCategory })}>
-                  <SelectTrigger id="cr-cat">
+                  <SelectTrigger id="cr-cat" className={TRUNCATE}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -234,7 +237,7 @@ export function CalendarRuleDialog({
               <Field label="無給の休憩（分）" htmlFor="cr-break">
                 <Input id="cr-break" type="number" min={0} max={600} inputMode="numeric" value={form.unpaidBreakMinutes} onChange={(e) => set({ unpaidBreakMinutes: Number(e.target.value) })} />
               </Field>
-              <Field label="終日の予定の時間" htmlFor="cr-allday">
+              <Field label="終日予定の時間" htmlFor="cr-allday">
                 <Input id="cr-allday" type="number" min={0} max={24} step={0.5} inputMode="decimal" value={form.allDayHours} onChange={(e) => set({ allDayHours: Number(e.target.value) })} />
               </Field>
             </div>

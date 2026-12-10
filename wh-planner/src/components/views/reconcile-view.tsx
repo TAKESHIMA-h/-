@@ -164,7 +164,7 @@ export function ReconcileView() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>予定日</TableHead>
+              <TableHead className="hidden sm:table-cell">予定日</TableHead>
               <TableHead>内容</TableHead>
               <TableHead className="text-right">予定</TableHead>
               <TableHead className="text-right">実績</TableHead>
@@ -175,7 +175,7 @@ export function ReconcileView() {
           <TableBody>
             {scheduled.length === 0 && (
               <TableRow>
-                <TableCell colSpan={6} className="text-muted-foreground py-6 text-center text-sm">
+                <TableCell colSpan={6} className="text-muted-foreground py-6 text-center text-sm whitespace-normal">
                   この月の予定はありません
                 </TableCell>
               </TableRow>
@@ -187,9 +187,10 @@ export function ReconcileView() {
               const sign = t.type === "income" ? 1 : -1;
               return (
                 <TableRow key={t.id} className={cn(t.deletedAt !== null && "text-muted-foreground")}>
-                  <TableCell className="num text-xs whitespace-nowrap">{formatDateJa(t.plannedDate ?? t.date)}</TableCell>
-                  <TableCell className="max-w-[9rem] truncate text-xs sm:max-w-none sm:text-sm">
-                    {name(t)}
+                  <TableCell className="num hidden text-xs whitespace-nowrap sm:table-cell">{formatDateJa(t.plannedDate ?? t.date)}</TableCell>
+                  <TableCell className="max-w-[8.5rem] text-xs sm:max-w-none sm:text-sm">
+                    <span className="block truncate sm:inline">{name(t)}</span>
+                    <span className="text-muted-foreground num block text-[11px] sm:hidden">{formatDateJa(t.plannedDate ?? t.date)}</span>
                     <span className="text-muted-foreground ml-1 hidden text-[11px] sm:inline">{sourceLabel(t)}</span>
                   </TableCell>
                   <TableCell className={cn("num text-right text-xs sm:text-sm", t.deletedAt !== null && "line-through")}>

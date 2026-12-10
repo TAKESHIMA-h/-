@@ -321,7 +321,7 @@ export function SetupWizard() {
             <div>
               <p className="mb-1 text-sm font-medium">アルバイトの収入目標（月）</p>
               <p className="text-muted-foreground mb-2 text-xs">実際の収入ではなく目標です。勤務の予定や実績が入るまで、貯金の見込みに使います。</p>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid gap-3 sm:grid-cols-3">
                 {(["lalacoop", "uber_eats", "fishing_port"] as const).map((k) => (
                   <Field key={k} label={INCOME_SOURCE_LABELS[k]} htmlFor={`plan-${k}`} hint={k === "uber_eats" ? "経費を引いた額" : undefined}>
                     <AmountInput id={`plan-${k}`} value={plan[k]} onChange={(v) => setPlan({ ...plan, [k]: v })} placeholder="0" />

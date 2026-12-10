@@ -14,7 +14,7 @@ import {
 } from "@/lib/import/bank-csv";
 import { AppDB, setDB } from "@/lib/db/db";
 import { loadAppData } from "@/lib/db/load";
-import { addTransaction, completeSetup, ensurePlannedFixedCosts, importBankRows, type BankImportRow, type SetupInput } from "@/lib/db/repo";
+import { addSubscription, addTransaction, completeSetup, ensurePlannedFixedCosts, importBankRows, type BankImportRow, type SetupInput } from "@/lib/db/repo";
 import { summarizeMonth } from "@/lib/calc/ledger";
 import { DEFAULT_CATEGORY_BUDGETS } from "@/lib/constants";
 
@@ -167,5 +167,22 @@ describe("importing a bank CSV", () => {
     d = await all();
     const plan = planImport(read().statements, bank.id, d);
     expect(plan.slice(5).map((r) => r.action.kind)).toEqual(["link", "new"]);
+  });
+
+  it("only confirms a subscription when the amount is the same", async () => {
+    let d = await all();
+    const bank = d.accounts.find((a) => a.kind === "bank_main")!;
+    const sub = (name: string, price: number, next: string) =>
+      addSubscription(
+        { name, price, billing: "monthly", startDate: "2026-11-01", nextRenewalDate: next, accountId: bank.id, category: "subscription", autoRenew: true, budgetMode: "fixed", autoConfirm: false, memo: "" },
+        "2026-12-01",
+      );
+    // 12月28日の 990円 2件のうち、近い 1,080円の予定（12/24）には当てず、990円の予定（12/22）だけを確定する
+    await sub("音楽配信", 1080, "2026-12-24");
+    const video = await sub("動画配信", 990, "2026-12-22");
+    d = await all();
+    const plan = planImport(read().statements, bank.id, d);
+    const videoPlan = d.transactions.find((t) => t.subscriptionId === video.id && t.date === "2026-12-22")!;
+    expect(plan.slice(5).map((r) => r.action)).toEqual([{ kind: "confirm", plannedId: videoPlan.id }, { kind: "new" }]);
   });
 });

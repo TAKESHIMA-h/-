@@ -90,10 +90,10 @@ export function RecurringView() {
         }
       />
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatTile label="固定収入（月あたり）" value={yen(inc)} tone="positive" />
         <StatTile label="固定支出（月あたり）" value={yen(exp)} />
-        <StatTile label="差額" value={signedYen(inc - exp)} tone={inc - exp < 0 ? "warning" : "default"} />
+        <StatTile label="差額" value={signedYen(inc - exp)} tone={inc - exp < 0 ? "warning" : "default"} className="col-span-2 sm:col-span-1" />
       </div>
 
       <div className="bg-info-soft mt-4 flex gap-3 rounded-xl p-4 text-sm">

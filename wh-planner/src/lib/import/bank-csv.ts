@@ -350,12 +350,15 @@ export function decideAction(
 ): { action: ImportAction; include: boolean } {
   const amount = Math.abs(s.amount);
   if (c.type !== "transfer") {
+    // サブスクは毎回同じ金額なので、金額が違えば別のサービスとみなす（値上げなどは「予定と実績の照合」でまとめる）
     const planned = plannedCandidates(txs, { type: c.type, date: s.date, category: c.category, incomeSource: c.incomeSource, amount }).filter(
-      (p) => !usedPlanned.has(p.id),
+      (p) => !usedPlanned.has(p.id) && (!p.subscriptionId || p.amount === amount),
     );
-    if (planned[0]) {
-      usedPlanned.add(planned[0].id);
-      return { action: { kind: "confirm", plannedId: planned[0].id }, include: true };
+    // 同じ金額の予定があれば、日付が少し遠くてもそちらを優先
+    const pick = planned.find((p) => p.amount === amount) ?? planned[0];
+    if (pick) {
+      usedPlanned.add(pick.id);
+      return { action: { kind: "confirm", plannedId: pick.id }, include: true };
     }
   }
   const type = c.type === "transfer" ? "transfer" : c.type;
