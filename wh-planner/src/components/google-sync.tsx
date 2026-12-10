@@ -108,7 +108,7 @@ export function CalendarSyncStatus() {
       )}
       data-testid="calendar-sync-status"
     >
-      <CalendarSync className="text-primary size-4 shrink-0" aria-hidden />
+      <CalendarSync className="text-ink size-4 shrink-0" aria-hidden />
       <div className="min-w-0 flex-1">
         <Link href="/calendar/" className="font-medium hover:underline">
           Google カレンダー

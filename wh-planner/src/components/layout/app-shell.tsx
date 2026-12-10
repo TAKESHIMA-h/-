@@ -121,7 +121,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={cn("flex flex-col items-center justify-center gap-0.5 py-2 text-[11px]", active ? "text-primary font-semibold" : "text-muted-foreground")}
+                className={cn("-mt-px flex flex-col items-center justify-center gap-0.5 border-t-[3px] py-2 text-[11px]", active ? "border-primary text-foreground font-semibold" : "border-transparent text-muted-foreground")}
               >
                 <item.icon className="size-5" aria-hidden />
                 {item.short}
@@ -131,7 +131,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="text-muted-foreground flex flex-col items-center justify-center gap-0.5 py-2 text-[11px]"
+            className="text-muted-foreground -mt-px flex flex-col items-center justify-center gap-0.5 border-t-[3px] border-transparent py-2 text-[11px]"
           >
             <Menu className="size-5" aria-hidden />
             メニュー
@@ -156,10 +156,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       className={cn(
                         "flex flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 text-center text-[11px] leading-tight",
-                        isActive(pathname, item.href) ? "border-primary bg-primary/5 font-medium" : "hover:bg-accent",
+                        isActive(pathname, item.href) ? "border-primary bg-accent font-medium" : "hover:bg-accent",
                       )}
                     >
-                      <item.icon className="text-primary size-5" aria-hidden />
+                      <item.icon className="text-ink size-5" aria-hidden />
                       {item.short}
                     </Link>
                   ))}

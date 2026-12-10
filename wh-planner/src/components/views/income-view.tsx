@@ -140,8 +140,8 @@ export function IncomeView() {
         }
       />
 
-      <div className="bg-info-soft text-foreground mb-5 flex gap-2.5 rounded-lg border p-3 text-xs leading-relaxed" role="note">
-        <Info className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
+      <div className="bg-info-soft text-foreground border-primary mb-5 flex gap-2.5 border-l-4 p-3 text-xs leading-relaxed" role="note">
+        <Info className="text-ink mt-0.5 size-4 shrink-0" aria-hidden />
         <p>{DISCLAIMER_DEPENDENT}</p>
       </div>
 
@@ -175,7 +175,7 @@ export function IncomeView() {
         </div>
       )}
 
-      <SectionTitle aside={<Link href="/analysis/" className="text-primary text-sm hover:underline">収入源ごとの分析</Link>}>
+      <SectionTitle aside={<Link href="/analysis/" className="link text-sm">収入源ごとの分析</Link>}>
         {y}年の月別収入
       </SectionTitle>
       <Card className="py-2">

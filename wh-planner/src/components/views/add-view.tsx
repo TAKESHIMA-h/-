@@ -65,7 +65,7 @@ export function AddView() {
       <div className="mt-6">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-sm font-semibold">最近の登録</h2>
-          <Link href="/transactions/" className="text-primary text-xs hover:underline">
+          <Link href="/transactions/" className="link text-xs">
             すべて見る
           </Link>
         </div>

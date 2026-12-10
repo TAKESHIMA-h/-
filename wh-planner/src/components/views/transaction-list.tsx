@@ -53,7 +53,7 @@ function TxIcon({ t }: { t: Transaction }) {
     <span
       className={cn(
         "flex size-9 shrink-0 items-center justify-center rounded-full",
-        t.type === "income" ? "bg-positive-soft text-positive" : t.type === "expense" ? "bg-secondary text-primary" : "bg-muted text-muted-foreground",
+        t.type === "income" ? "bg-positive-soft text-positive" : t.type === "expense" ? "bg-secondary text-foreground" : "bg-muted text-muted-foreground",
       )}
     >
       <Icon className="size-4" aria-hidden />

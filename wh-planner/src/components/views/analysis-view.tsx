@@ -157,7 +157,7 @@ export function AnalysisView() {
                 {report?.lines.map((l) => (
                   <li key={l.key} className="flex gap-2.5 text-sm leading-relaxed">
                     <span
-                      className={cn("mt-2 size-1.5 shrink-0 rounded-full", l.tone === "positive" ? "bg-positive" : l.tone === "warning" ? "bg-warning" : "bg-primary/50")}
+                      className={cn("mt-2 size-1.5 shrink-0", l.tone === "positive" ? "bg-positive" : l.tone === "warning" ? "bg-warning" : "bg-primary")}
                       aria-hidden
                     />
                     <span>{l.text}</span>

@@ -30,7 +30,7 @@ export function StatTile({
   testId?: string;
 }) {
   return (
-    <div className={cn("bg-card rounded-xl border p-4 shadow-xs", className)} data-testid={testId}>
+    <div className={cn("bg-card rounded-xl border p-4", className)} data-testid={testId}>
       <div className="text-muted-foreground flex items-center gap-1.5 text-xs font-medium">
         {icon}
         {label}

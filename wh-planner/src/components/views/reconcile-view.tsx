@@ -111,7 +111,7 @@ export function ReconcileView() {
                   </div>
                   {cands.map((a) => (
                     <div key={a.id} className="bg-info-soft mt-2 flex flex-wrap items-center gap-2 rounded-lg px-3 py-2 text-xs">
-                      <Link2 className="text-primary size-3.5" aria-hidden />
+                      <Link2 className="text-ink size-3.5" aria-hidden />
                       <span className="flex-1">
                         {formatDateJa(a.date)}に{a.importKey ? "取り込んだ" : "記録した"}「{a.memo || txTitle(a, data.accounts)}」{yen(a.amount)}と同じものですか？
                       </span>
@@ -142,7 +142,10 @@ export function ReconcileView() {
       </Card>
 
       <div className="mt-8 mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-base font-semibold">月ごとの予定と実績</h2>
+        <h2 className="flex items-center gap-2 text-base font-bold">
+          <span className="bg-primary h-4 w-1.5 shrink-0" aria-hidden />
+          月ごとの予定と実績
+        </h2>
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon-sm" onClick={() => setMonth(addMonths(m, -1))} aria-label="前の月">
             <ChevronLeft aria-hidden />
@@ -233,15 +236,15 @@ export function ReconcileView() {
       <TransactionList items={upcoming} emptyText="2週間以内の予定はありません。" />
       <p className="text-muted-foreground mt-2 text-xs">
         予定は
-        <Link className="text-primary hover:underline" href="/recurring/">
+        <Link className="link" href="/recurring/">
           固定収支
         </Link>
         ・
-        <Link className="text-primary hover:underline" href="/subscriptions/">
+        <Link className="link" href="/subscriptions/">
           サブスク
         </Link>
         ・
-        <Link className="text-primary hover:underline" href="/calendar/">
+        <Link className="link" href="/calendar/">
           Googleカレンダー
         </Link>
         から自動で作られます。

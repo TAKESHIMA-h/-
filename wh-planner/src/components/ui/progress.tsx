@@ -17,7 +17,7 @@ function Progress({
     destructive: "bg-destructive",
   }[tone];
   const track = {
-    primary: "bg-primary/15",
+    primary: "bg-muted",
     positive: "bg-positive/15",
     warning: "bg-warning/15",
     destructive: "bg-destructive/15",
@@ -26,13 +26,13 @@ function Progress({
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
-      className={cn("relative h-2 w-full overflow-hidden rounded-full", track, className)}
+      className={cn("relative h-2 w-full overflow-hidden", track, className)}
       value={v}
       {...props}
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
-        className={cn("h-full w-full flex-1 rounded-full transition-all", fill)}
+        className={cn("h-full w-full flex-1 transition-all", fill)}
         style={{ transform: `translateX(-${100 - v}%)` }}
       />
     </ProgressPrimitive.Root>

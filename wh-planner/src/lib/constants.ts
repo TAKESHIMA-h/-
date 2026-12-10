@@ -105,11 +105,11 @@ export const INCOME_SOURCE_COLORS: Record<IncomeSource, { light: string; dark: s
   other: { light: "#ee7fac", dark: "#e24d8b" },
 };
 
-/** シナリオは順序のあるカテゴリーなので青の単色ランプ（悲観ほど濃い） */
+/** シナリオは順序のあるカテゴリーなのでグレーの単色ランプ（悲観ほど目立つ：ライトは濃く、ダークは明るく） */
 export const SCENARIO_COLORS: Record<ScenarioKey, { light: string; dark: string }> = {
-  optimistic: { light: "#6aabf1", dark: "#84b9f3" },
-  standard: { light: "#2370cd", dark: "#338ced" },
-  pessimistic: { light: "#0e3d7e", dark: "#1757ac" },
+  optimistic: { light: "#8c8c8c", dark: "#6f6f6f" },
+  standard: { light: "#525252", dark: "#a8a8a8" },
+  pessimistic: { light: "#1a1a1a", dark: "#eeeeee" },
 };
 
 /** 収入源ごとの月間収入目標の初期値（Uber Eats は必要経費を引いた後の額） */

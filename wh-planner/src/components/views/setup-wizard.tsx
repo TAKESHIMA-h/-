@@ -256,7 +256,7 @@ export function SetupWizard() {
             <div className="bg-muted/60 rounded-lg p-3 text-sm">
               <p className="font-medium">以前のデータがある場合</p>
               <p className="text-muted-foreground mt-1 text-xs">バックアップ（JSON）から復元すると、この設定は不要です。</p>
-              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-sm text-primary hover:underline">
+              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-sm link">
                 <Upload className="size-4" aria-hidden />
                 バックアップから復元
                 <input

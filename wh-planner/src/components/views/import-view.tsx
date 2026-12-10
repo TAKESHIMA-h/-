@@ -173,8 +173,8 @@ export function ImportView() {
     <div>
       <PageHeader title="銀行CSVの取り込み" description="ゆうちょ銀行などの入出金明細（CSV）を読み込み、収入・支出としてまとめて登録します。" />
 
-      <div className="bg-info-soft mb-4 flex gap-3 rounded-xl p-4 text-sm">
-        <Lock className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
+      <div className="bg-info-soft border-primary mb-4 flex gap-3 border-l-4 p-4 text-sm">
+        <Lock className="text-ink mt-0.5 size-4 shrink-0" aria-hidden />
         <p>
           CSV はこの端末のブラウザの中だけで読み込み、外部には送信しません。ゆうちょダイレクトの「入出金明細」からダウンロードした CSV
           をそのまま選んでください（ほかの銀行の CSV も、列を選べば取り込めます）。
@@ -388,7 +388,7 @@ export function ImportView() {
               </div>
             )}
             <p>
-              <Link href="/reconcile/" className="text-primary font-medium hover:underline">
+              <Link href="/reconcile/" className="link">
                 予定と実績の照合
               </Link>
               で、残っている確認待ちの予定を確認できます。

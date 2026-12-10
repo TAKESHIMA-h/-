@@ -38,7 +38,7 @@ export function AmountInput({
         inputMode={allowNegative ? "text" : "numeric"}
         autoComplete="off"
         className={cn(
-          "border-input bg-card placeholder:text-muted-foreground num w-full rounded-md border pr-9 pl-3 text-right shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/30 focus-visible:ring-[3px] aria-invalid:border-destructive",
+          "border-input bg-card placeholder:text-muted-foreground num w-full rounded-md border pr-9 pl-3 text-right outline-none focus-visible:border-ring focus-visible:ring-ring/30 focus-visible:ring-[3px] aria-invalid:border-destructive",
           size === "lg" ? "h-16 text-3xl font-semibold tracking-tight" : "h-10 text-base md:text-sm",
         )}
         value={text}

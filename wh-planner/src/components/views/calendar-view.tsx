@@ -153,8 +153,8 @@ export function CalendarView() {
         actions={g.connected ? <SyncButton /> : undefined}
       />
 
-      <div className="bg-info-soft mb-4 flex gap-3 rounded-xl p-4 text-sm">
-        <ShieldCheck className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
+      <div className="bg-info-soft border-primary mb-4 flex gap-3 border-l-4 p-4 text-sm">
+        <ShieldCheck className="text-ink mt-0.5 size-4 shrink-0" aria-hidden />
         <p>
           カレンダーは<strong>読み取りだけ</strong>で、予定を書き換える権限は使いません（カレンダー一覧・予定の閲覧のみ）。Google
           とのやりとりはこの端末のブラウザから直接行い、家計のデータは送りません。
@@ -191,7 +191,7 @@ export function CalendarView() {
               <ol className="mt-2 list-decimal space-y-1.5 pl-5 leading-relaxed">
                 <li>
                   パソコンで{" "}
-                  <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer" className="text-primary inline-flex items-center gap-0.5 hover:underline">
+                  <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer" className="link inline-flex items-center gap-0.5">
                     Google Cloud コンソール
                     <ExternalLink className="size-3" aria-hidden />
                   </a>{" "}
@@ -287,7 +287,7 @@ export function CalendarView() {
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <StatTile label="今月の予定から見込む収入" value={yen(monthIncome)} tone="positive" sub="給料日が今月のもの" />
           <StatTile label="今月の予定から見込む支出" value={yen(monthExpense)} sub="飲み会・デートなど" />
-          <div className="bg-card rounded-xl border p-4 text-sm shadow-xs">
+          <div className="bg-card rounded-xl border p-4 text-sm">
             <p className="text-muted-foreground text-xs font-medium">収入源ごと（今月・目標）</p>
             {bySource.size === 0 ? (
               <p className="text-muted-foreground mt-2 text-xs">今月の勤務の予定はまだありません</p>
@@ -412,7 +412,7 @@ export function CalendarView() {
           </Card>
           <p className="text-muted-foreground mt-2 text-xs">
             予定をタップすると、その回だけ金額を変えたり、数えないようにしたりできます。実際に受け取った額は
-            <Link href="/reconcile/" className="text-primary mx-0.5 hover:underline">
+            <Link href="/reconcile/" className="link mx-0.5">
               予定と実績の照合
             </Link>
             で確定してください。

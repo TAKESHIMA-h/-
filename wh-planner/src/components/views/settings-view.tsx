@@ -117,7 +117,7 @@ export function SettingsView() {
                   onClick={() => changeTheme(t.value)}
                   className={cn(
                     "flex flex-col items-center gap-1.5 rounded-lg border p-3 text-xs font-medium transition-colors",
-                    active ? "border-primary bg-primary/5 text-foreground" : "text-muted-foreground hover:bg-muted",
+                    active ? "border-primary bg-accent text-foreground" : "text-muted-foreground hover:bg-muted",
                   )}
                 >
                   <t.icon className="size-5" />

@@ -35,9 +35,9 @@ export function MeterList({ items, emptyText = "記録がありません" }: { i
                 {hasLimit && <span className="text-muted-foreground text-xs"> / {yen(i.limit!)}</span>}
               </span>
             </div>
-            <div className={cn("mt-1 h-2 w-full overflow-hidden rounded-full", over ? "bg-destructive/15" : near ? "bg-warning/15" : "bg-primary/12")}>
+            <div className={cn("mt-1 h-2 w-full overflow-hidden", over ? "bg-destructive/15" : near ? "bg-warning/15" : "bg-muted")}>
               <div
-                className={cn("h-full rounded-full", over ? "bg-destructive" : near ? "bg-warning" : "bg-primary")}
+                className={cn("h-full", over ? "bg-destructive" : near ? "bg-warning" : "bg-primary")}
                 style={{ width: `${Math.min(100, Math.max(ratio > 0 ? 2 : 0, ratio * 100))}%` }}
               />
             </div>

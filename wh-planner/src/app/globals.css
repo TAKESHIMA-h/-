@@ -5,75 +5,85 @@
 
 /*
  * デザイントークン
- * メイン: ネイビー / ポジティブ: グリーン / 警告: オレンジ / 背景: ライトグレー
+ * メイン: イエロー（塗り・帯・ボタン。上の文字は黒）／ 文字・線: チャコール ／ 背景: ライトグレー
+ * 角は丸めず（四角）、影は使わない。黄色の文字は白地で読みにくいので、文字色には使わない（--ink を使う）。
+ * 収入（グリーン）・注意（オレンジ）・超過（レッド）は意味を表す色なので残す。
  * ダークモードは自動反転ではなく、暗い背景で読みやすい値を個別に選んでいる。
  */
 :root {
-  --radius: 0.75rem;
-  --background: #f3f5f8;
-  --foreground: #13213a;
+  --radius: 0px;
+  --background: #f2f2f2;
+  --foreground: #1f1f1f;
   --card: #ffffff;
-  --card-foreground: #13213a;
+  --card-foreground: #1f1f1f;
   --popover: #ffffff;
-  --popover-foreground: #13213a;
-  --primary: #1b365d;
-  --primary-foreground: #ffffff;
-  --secondary: #e7ecf3;
-  --secondary-foreground: #1b365d;
-  --muted: #eef1f5;
-  --muted-foreground: #5a6678;
-  --accent: #e7ecf3;
-  --accent-foreground: #13213a;
+  --popover-foreground: #1f1f1f;
+  --primary: #f5b400;
+  --primary-foreground: #1a1a1a;
+  /* リンク・アイコンなど、文字として使うアクセント（白地では黒、暗い背景では黄色） */
+  --ink: #1f1f1f;
+  --secondary: #ebebeb;
+  --secondary-foreground: #1f1f1f;
+  --muted: #efefef;
+  --muted-foreground: #5f5f5f;
+  --accent: #fff3cc;
+  --accent-foreground: #1f1f1f;
   --destructive: #c62828;
-  --border: #e1e6ed;
-  --input: #cfd7e2;
-  --ring: #1b365d;
+  --border: #e0e0e0;
+  --input: #bdbdbd;
+  --ring: #1f1f1f;
   --positive: #15803d;
-  --positive-soft: #e6f4ea;
+  --positive-soft: #e7f3ea;
   --warning: #c2410c;
-  --warning-soft: #fdefe6;
-  --info-soft: #e8eef7;
+  --warning-soft: #fdeee4;
+  --info-soft: #fff6da;
+  /* 黒い面（見出しの帯など） */
+  --solid: #262626;
+  --solid-foreground: #ffffff;
   /* チャート */
   --chart-surface: #ffffff;
-  --chart-grid: #e7e9ee;
-  --chart-axis: #c2c8d2;
-  --chart-text: #5f6b7c;
-  --chart-main: #1b365d;
-  --chart-plan: #9aa5b5;
-  --chart-wash: rgba(27, 54, 93, 0.1);
+  --chart-grid: #ebebeb;
+  --chart-axis: #c4c4c4;
+  --chart-text: #5f5f5f;
+  --chart-main: #1f1f1f;
+  --chart-plan: #8c8c8c;
+  --chart-wash: rgba(245, 180, 0, 0.18);
 }
 
 .dark {
-  --background: #0a1120;
-  --foreground: #e6ebf3;
-  --card: #111a2c;
-  --card-foreground: #e6ebf3;
-  --popover: #131d31;
-  --popover-foreground: #e6ebf3;
-  --primary: #8db4ec;
-  --primary-foreground: #0a1120;
-  --secondary: #1b2740;
-  --secondary-foreground: #dbe5f5;
-  --muted: #172238;
-  --muted-foreground: #9aa5b8;
-  --accent: #1d2a44;
-  --accent-foreground: #e6ebf3;
+  --background: #141414;
+  --foreground: #eeeeee;
+  --card: #1e1e1e;
+  --card-foreground: #eeeeee;
+  --popover: #232323;
+  --popover-foreground: #eeeeee;
+  --primary: #f5b400;
+  --primary-foreground: #141414;
+  --ink: #f5b400;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #eeeeee;
+  --muted: #262626;
+  --muted-foreground: #a6a6a6;
+  --accent: #352c12;
+  --accent-foreground: #eeeeee;
   --destructive: #f87171;
-  --border: #233149;
-  --input: #2d3d59;
-  --ring: #8db4ec;
+  --border: #2f2f2f;
+  --input: #4a4a4a;
+  --ring: #f5b400;
   --positive: #4ade80;
   --positive-soft: rgba(74, 222, 128, 0.12);
   --warning: #fb923c;
   --warning-soft: rgba(251, 146, 60, 0.13);
-  --info-soft: rgba(141, 180, 236, 0.12);
-  --chart-surface: #111a2c;
-  --chart-grid: #222e44;
-  --chart-axis: #3a4862;
-  --chart-text: #9aa5b8;
-  --chart-main: #8db4ec;
-  --chart-plan: #5d6a80;
-  --chart-wash: rgba(141, 180, 236, 0.12);
+  --info-soft: #2a2414;
+  --solid: #000000;
+  --solid-foreground: #eeeeee;
+  --chart-surface: #1e1e1e;
+  --chart-grid: #2e2e2e;
+  --chart-axis: #474747;
+  --chart-text: #a6a6a6;
+  --chart-main: #eeeeee;
+  --chart-plan: #7a7a7a;
+  --chart-wash: rgba(245, 180, 0, 0.16);
 }
 
 @theme inline {
@@ -86,6 +96,9 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-ink: var(--ink);
+  --color-solid: var(--solid);
+  --color-solid-foreground: var(--solid-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -101,10 +114,10 @@
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-info-soft: var(--info-soft);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: max(0px, calc(var(--radius) - 4px));
+  --radius-md: max(0px, calc(var(--radius) - 2px));
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
 }
 
 @layer base {
@@ -133,6 +146,19 @@
 @utility num {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
+}
+
+/* 文中のリンク：黒い文字に黄色の下線 */
+@utility link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration-color: var(--ink);
+  }
 }
 
 @utility safe-bottom {

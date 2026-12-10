@@ -205,7 +205,7 @@ function MonthRow({
       <TableCell className="text-center">
         {past ? null : override !== undefined ? (
           <Button variant="ghost" size="icon-sm" aria-label={`${monthNumber(month)}月の固定を解除`} onClick={() => setMonthlyTargetOverride(month, null)}>
-            <Lock className="text-primary" aria-hidden />
+            <Lock className="text-ink" aria-hidden />
           </Button>
         ) : (
           <Button variant="ghost" size="icon-sm" aria-label={`${monthNumber(month)}月の目標を固定`} onClick={() => setEditing(true)}>

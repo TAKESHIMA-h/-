@@ -4,7 +4,7 @@
  * - 家計データは IndexedDB にあり、ここでは扱わない。外部への送信もしない
  * - Google カレンダー連携（別のサイトへのアクセス）はキャッシュせず、そのまま通す
  */
-const VERSION = "v3.1";
+const VERSION = "v3.2";
 const CACHE = `wh-planner-${VERSION}`;
 const PAGES = [
   "/",

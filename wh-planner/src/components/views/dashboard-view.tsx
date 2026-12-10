@@ -52,11 +52,12 @@ export function DashboardView() {
             {formatDateJa(today, true)}（{weekdayJa(today)}）
           </p>
           <h1 className="text-xl font-bold tracking-tight sm:text-2xl">ホーム</h1>
+          <span className="bg-primary mt-2 block h-1 w-10" aria-hidden />
         </div>
-        <div className="flex items-center gap-1.5 text-sm">
+        <div className="bg-solid text-solid-foreground flex items-center gap-2 px-3 py-1.5 text-sm">
           <Plane className="text-primary size-4" aria-hidden />
-          <span className="text-muted-foreground">ワーホリ出発まで</span>
-          <span className="num text-lg font-semibold" data-testid="days-to-departure">
+          <span className="opacity-80">ワーホリ出発まで</span>
+          <span className="num text-primary text-lg font-bold" data-testid="days-to-departure">
             {s.daysToDeparture > 0 ? `${s.daysToDeparture.toLocaleString()}日` : "出発済み"}
           </span>
         </div>
@@ -228,7 +229,7 @@ export function DashboardView() {
               {pending.length > 6 && (
                 <p className="text-muted-foreground mt-2 text-xs">
                   ほか{pending.length - 6}件は
-                  <Link href="/reconcile/" className="text-primary mx-0.5 hover:underline">
+                  <Link href="/reconcile/" className="link mx-0.5">
                     予定と実績の照合
                   </Link>
                   で確認できます。
@@ -281,7 +282,7 @@ export function DashboardView() {
               {report?.lines.slice(0, 4).map((l) => (
                 <li key={l.key} className="flex gap-2">
                   <span
-                    className={cn("mt-2 size-1.5 shrink-0 rounded-full", l.tone === "positive" ? "bg-positive" : l.tone === "warning" ? "bg-warning" : "bg-primary/50")}
+                    className={cn("mt-2 size-1.5 shrink-0", l.tone === "positive" ? "bg-positive" : l.tone === "warning" ? "bg-warning" : "bg-primary")}
                     aria-hidden
                   />
                   {l.text}

@@ -191,11 +191,11 @@ export function BudgetView() {
       </Card>
       <p className="text-muted-foreground mt-2 text-xs">
         仕送りなどの固定収入、サブスクは
-        <Link href="/recurring/" className="text-primary mx-0.5 hover:underline">
+        <Link href="/recurring/" className="link mx-0.5">
           固定収支
         </Link>
         ・
-        <Link href="/subscriptions/" className="text-primary mx-0.5 hover:underline">
+        <Link href="/subscriptions/" className="link mx-0.5">
           サブスク
         </Link>
         の画面で管理します。
@@ -368,8 +368,8 @@ function BudgetSettings() {
                         onClick={() => toggleAssign(c, k)}
                         className={
                           on
-                            ? "bg-primary text-primary-foreground rounded-full px-3 py-1 text-xs"
-                            : "text-muted-foreground hover:bg-muted rounded-full border px-3 py-1 text-xs"
+                            ? "bg-primary text-primary-foreground border border-primary px-3 py-1 text-xs font-semibold"
+                            : "text-muted-foreground hover:bg-accent border px-3 py-1 text-xs"
                         }
                       >
                         {EXPENSE_CATEGORY_LABELS[c]}

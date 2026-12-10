@@ -282,7 +282,7 @@ export function TransactionForm({
               }}
               className={cn(
                 "flex h-9 items-center justify-center gap-1.5 rounded-md text-sm font-medium transition-colors",
-                type === t ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
+                type === t ? "bg-primary text-primary-foreground font-semibold" : "text-muted-foreground",
               )}
             >
               <Icon className="size-4" aria-hidden />
@@ -362,7 +362,7 @@ export function TransactionForm({
             })}
           </div>
           {source === "allowance" && !amount && (
-            <button type="button" className="text-primary mt-2 text-xs hover:underline" onClick={() => setAmount(settings.monthlyAllowance)}>
+            <button type="button" className="link mt-2 text-xs" onClick={() => setAmount(settings.monthlyAllowance)}>
               いつもの仕送り（{yen(settings.monthlyAllowance)}）を入力
             </button>
           )}
@@ -372,7 +372,7 @@ export function TransactionForm({
       {/* 予定との照合 */}
       {matched && (
         <label className="bg-info-soft flex items-start gap-3 rounded-lg p-3 text-sm">
-          <Link2 className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
+          <Link2 className="text-ink mt-0.5 size-4 shrink-0" aria-hidden />
           <span className="flex-1">
             {formatDateJa(matched.date)}の{matched.type === "income" ? "予定収入" : "予定支出"}「{matchedLabel}」（{yen(matched.amount)}）の
             {matched.type === "income" ? "受け取り" : "支払い"}として記録する

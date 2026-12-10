@@ -36,17 +36,21 @@ function DailyBudgetCard({ d, showAdd }: { d: DailyBudgetStatus; showAdd: boolea
   const usedRatio = d.monthBudget > 0 ? d.monthSpent / d.monthBudget : d.monthSpent > 0 ? 1.01 : 0;
   const isLastDay = d.tomorrowBase === null;
   const tomorrow = d.todayRemaining + (d.tomorrowBase ?? 0);
+  // 黄色の面の上では、色の薄い文字や緑・赤の文字は読みにくいので黒の濃淡だけを使う
+  const sub = over ? "text-muted-foreground" : "text-primary-foreground/75";
+  const strong = over ? "text-foreground" : "text-primary-foreground";
 
   return (
     <Card className="gap-0 overflow-hidden py-0" data-testid={`daily-${k}`}>
-      <div className={cn("p-4 sm:p-5", over ? "bg-warning-soft" : "bg-positive-soft")}>
+      {/* 予算内は黄色の面に黒い文字、使いすぎはオレンジの面 */}
+      <div className={cn("p-4 sm:p-5", over ? "bg-warning-soft" : "bg-primary text-primary-foreground")}>
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold">
             <Icon className="size-4" aria-hidden />
             {label}
           </h2>
           {showAdd && (
-            <Button asChild size="sm" variant="outline" className="bg-card h-7 px-2.5 text-xs">
+            <Button asChild size="sm" variant="outline" className="bg-card text-foreground h-7 px-2.5 text-xs">
               <Link href={`/add/?category=${ADD_CATEGORY[k]}`} aria-label={`${label}を記録`}>
                 <Plus aria-hidden />
                 記録
@@ -54,27 +58,29 @@ function DailyBudgetCard({ d, showAdd }: { d: DailyBudgetStatus; showAdd: boolea
             </Button>
           )}
         </div>
-        <p className="text-muted-foreground mt-3 text-xs font-medium">今日あと使える金額</p>
+        <p className={cn("mt-3 text-xs font-medium", sub)}>今日あと使える金額</p>
         <div className="flex flex-wrap items-baseline gap-x-2">
-          <p className={cn("num text-4xl font-bold tracking-tight sm:text-[2.5rem]", over ? "text-warning" : "text-positive")} data-testid={`daily-${k}-remaining`}>
+          <p className={cn("num text-4xl font-bold tracking-tight sm:text-[2.5rem]", over && "text-warning")} data-testid={`daily-${k}-remaining`}>
             {yen(d.todayRemaining)}
           </p>
-          <span className={cn("inline-flex items-center gap-1 text-xs font-medium", over ? "text-warning" : "text-positive")}>
+          <span className={cn("inline-flex items-center gap-1 text-xs font-semibold", over && "text-warning")}>
             {over ? <AlertTriangle className="size-3.5" aria-hidden /> : <CheckCircle2 className="size-3.5" aria-hidden />}
             {over ? `${yen(-d.todayRemaining)}使いすぎ` : d.todaySpent > 0 ? "予算内" : "まだ使っていません"}
           </span>
         </div>
-        <p className="text-muted-foreground mt-1 text-xs">
+        <p className={cn("mt-1 text-xs", sub)}>
           {k === "food" ? (
             <>
-              基本予算 <span className="num text-foreground">{yen(d.base)}</span>・前日までの繰越{" "}
-              <span className={cn("num font-medium", d.carryIn < 0 ? "text-warning" : d.carryIn > 0 ? "text-positive" : "text-foreground")}>{signedYen(d.carryIn)}</span>
+              基本予算 <span className={cn("num", strong)}>{yen(d.base)}</span>・前日までの繰越{" "}
+              <span className={cn("num font-semibold", over ? (d.carryIn < 0 ? "text-warning" : d.carryIn > 0 ? "text-positive" : "text-foreground") : strong)}>
+                {signedYen(d.carryIn)}
+              </span>
             </>
           ) : (
             <>
               今月の残り予算{" "}
-              <span className={cn("num font-medium", monthOver ? "text-destructive" : "text-foreground")}>{yen(d.monthRemaining)}</span>・今日の基本予算{" "}
-              <span className="num text-foreground">{yen(d.base)}</span>
+              <span className={cn("num font-semibold", over ? (monthOver ? "text-destructive" : "text-foreground") : strong)}>{yen(d.monthRemaining)}</span>・今日の基本予算{" "}
+              <span className={cn("num", strong)}>{yen(d.base)}</span>
             </>
           )}
         </p>
@@ -101,7 +107,7 @@ function DailyBudgetCard({ d, showAdd }: { d: DailyBudgetStatus; showAdd: boolea
       <div className="px-4 pb-4 sm:px-5">
         <Progress
           value={usedRatio * 100}
-          tone={usedRatio > 1 ? "destructive" : usedRatio >= 0.9 ? "warning" : "positive"}
+          tone={usedRatio > 1 ? "destructive" : usedRatio >= 0.9 ? "warning" : "primary"}
           aria-label={`今月の${short}の使用率`}
         />
         <p className="text-muted-foreground mt-1.5 text-[11px] leading-relaxed">

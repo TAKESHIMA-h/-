@@ -130,7 +130,7 @@ export function CalendarRuleDialog({
                 }
                 className={cn(
                   "flex items-center justify-center gap-1.5 rounded-md py-1.5 text-sm font-medium",
-                  form.type === t ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
+                  form.type === t ? "bg-primary text-primary-foreground font-semibold" : "text-muted-foreground",
                 )}
               >
                 <Icon className="size-4" aria-hidden />

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const STYLE = {
   warning: { icon: AlertTriangle, box: "bg-warning-soft", icon_c: "text-warning", label: "注意" },
-  info: { icon: Info, box: "bg-info-soft", icon_c: "text-primary", label: "情報" },
+  info: { icon: Info, box: "bg-info-soft", icon_c: "text-ink", label: "情報" },
   positive: { icon: CheckCircle2, box: "bg-positive-soft", icon_c: "text-positive", label: "良好" },
 } as const;
 

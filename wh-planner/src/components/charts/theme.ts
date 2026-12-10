@@ -8,12 +8,13 @@ export function useChartTheme() {
   const dark = resolvedTheme === "dark";
   return {
     dark,
-    surface: dark ? "#111a2c" : "#ffffff",
-    grid: dark ? "#222e44" : "#e7e9ee",
-    axis: dark ? "#3a4862" : "#c2c8d2",
-    text: dark ? "#9aa5b8" : "#5f6b7c",
-    main: dark ? "#8db4ec" : "#1b365d",
-    plan: dark ? "#5d6a80" : "#9aa5b5",
+    // globals.css の --chart-* と同じ値（黒・グレーの線に、目標線だけオレンジ）
+    surface: dark ? "#1e1e1e" : "#ffffff",
+    grid: dark ? "#2e2e2e" : "#ebebeb",
+    axis: dark ? "#474747" : "#c4c4c4",
+    text: dark ? "#a6a6a6" : "#5f5f5f",
+    main: dark ? "#eeeeee" : "#1f1f1f",
+    plan: dark ? "#7a7a7a" : "#8c8c8c",
     reference: dark ? "#fb923c" : "#c2410c",
     income: (s: IncomeSource) => INCOME_SOURCE_COLORS[s][dark ? "dark" : "light"],
     scenario: (k: ScenarioKey) => SCENARIO_COLORS[k][dark ? "dark" : "light"],

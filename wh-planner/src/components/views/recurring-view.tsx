@@ -96,19 +96,19 @@ export function RecurringView() {
         <StatTile label="差額" value={signedYen(inc - exp)} tone={inc - exp < 0 ? "warning" : "default"} className="col-span-2 sm:col-span-1" />
       </div>
 
-      <div className="bg-info-soft mt-4 flex gap-3 rounded-xl p-4 text-sm">
-        <Info className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
+      <div className="bg-info-soft border-primary mt-4 flex gap-3 border-l-4 p-4 text-sm">
+        <Info className="text-ink mt-0.5 size-4 shrink-0" aria-hidden />
         <div className="space-y-1">
           <p>
             「自動確定」の項目は予定日に予定額のまま実績になります。電気・水道・ガスなど金額が変わるものは、支払ったら
-            <Link href="/reconcile/" className="text-primary font-medium hover:underline">
+            <Link href="/reconcile/" className="link">
               予定と実績の照合
             </Link>
             で実際の金額に確定してください。
           </p>
           <p className="text-muted-foreground text-xs">
             ララコープの月収50,000円などのアルバイト収入は、勤務予定（カレンダー）や給与の記録と二重に数えないよう、ここではなく
-            <Link href="/goals/" className="text-primary hover:underline">
+            <Link href="/goals/" className="link">
               収入目標
             </Link>
             で管理します。
