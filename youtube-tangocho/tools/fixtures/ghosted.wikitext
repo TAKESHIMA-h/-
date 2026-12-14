@@ -1,0 +1,6 @@
+==English==
+
+===Verb===
+{{head|en|verb form}}
+
+# {{infl of|en|ghost||ed-form}}

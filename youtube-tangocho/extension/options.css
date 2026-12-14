@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #f1f3f4;
+  color: #202124;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.2);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input:focus {
+  outline: 2px solid #1a73e8;
+  border-color: transparent;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #d93025;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: #b3261e;
+}
+
+button:disabled {
+  background: #9aa0a6;
+  cursor: default;
+}
+
+#status {
+  margin-top: 12px;
+  min-height: 1.7em;
+  font-weight: 700;
+  white-space: pre-wrap;
+}
+
+#status.ok {
+  color: #188038;
+}
+
+#status.error {
+  color: #c5221f;
+}
+
+#status.busy {
+  color: #5f6368;
+}
+
+ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.note {
+  margin: 8px 0 0;
+  color: #5f6368;
+  font-size: 14px;
+}
+
+code,
+kbd {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+  background: #f1f3f4;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  padding: 0 5px;
+}

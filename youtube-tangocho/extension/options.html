@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube 単語帳の設定</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>📚 YouTube 単語帳の設定</h1>
+
+      <section class="card">
+        <h2>スプレッドシートとつなぐ</h2>
+        <p>
+          スプレッドシートの「デプロイ」で出てきた <b>ウェブアプリのURL</b>（最後が <code>/exec</code>）を貼り付けて、
+          「保存してテスト」を押してください。
+        </p>
+        <div class="row">
+          <input id="url" type="url" placeholder="https://script.google.com/macros/s/……/exec" spellcheck="false" autocomplete="off" />
+          <button id="save" type="button">保存してテスト</button>
+        </div>
+        <div id="status" role="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>使い方</h2>
+        <ol>
+          <li>YouTube の動画の下にある説明欄を開いて、<b>「文字起こしを表示」</b>を押す</li>
+          <li>右側に出た字幕の一覧で、わからない単語を<b>ダブルクリック</b>（2〜6語の熟語はドラッグで選ぶ）</li>
+          <li><kbd>Alt</kbd> + <kbd>E</kbd> を押す（Mac は <kbd>option</kbd> + <kbd>E</kbd>）</li>
+        </ol>
+        <p class="note">キーの代わりに、選んだ単語を右クリック →「単語帳に保存」でも保存できます。</p>
+        <p class="note">この拡張機能を入れる前から開いていた YouTube のページは、一度再読み込み（F5）してください。</p>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

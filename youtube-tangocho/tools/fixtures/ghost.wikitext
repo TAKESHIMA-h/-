@@ -1,0 +1,802 @@
+==English==
+{{was wotd|2025|September|22}}
+
+===Etymology===
+{{root|en|ine-pro|*ǵʰéysd-}}
+The {{lg|noun}} is derived from {{inh|en|enm|gost}}, from {{inh|en|ang|gāst}}, {{m|ang|gǣst|t=breath, spirit, soul, ghost}} (''cf.'' modern {{cog|en|Holy Ghost}}), from {{inh|en|gmw-pro|*gaist}}, from {{inh|en|gem-pro|*gaistaz}}, from {{inh|en|ine-pro|*ǵʰéysdos}}, from {{m|ine-pro|*ǵʰéysd-|t=anger, agitation}}.<ref name="OED">Compare {{R:OED Online|pos=n.'' and ''adj|id=6509148342|date=September 2025|nodot=1}}; {{R:Lexico|pos=n}}</ref> {{doublet|en|geist}}.
+
+* The unetymological H in the spelling appears in the Prologue to {{w|William Caxton}}’s ''Royal Book'', printed in 1484, in a reference to the “[[Holy Ghost|Holy Ghoost]]”. It was likely influenced by {{cog|dum|gheest}}, a common variant of {{m|dum|geest}}. Both Caxton and his assistant {{w|Wynkyn de Worde}} had connections to the Low Countries.<ref name="OED"/><ref>{{cite-book|author=w:David Crystal|title=Spell It Out: The Singular Story of English Spelling|location=London|publisher=Profile Books|year=2012|isbn=978-1-84668-567-5}}</ref> The spelling otherwise yielded would have been ''goast''.
+
+* The {{lg|adjective}} and {{lg|verb}}<ref>{{R:OED Online|pos=v|id=1999598935|date=March 2025|nodot=1}}; {{R:Lexico|pos=v}}</ref> are derived from the noun. The verb gained prominence in the 2010s.<ref>{{cite-web |en |url=https://www.npr.org/2025/10/22/nx-s1-5580542/ghost-etymology-halloween-spooky-season |work=Word of the Week |publisher={{w|NPR}} |accessdate=2025-10-23 |date=2025-10-22 |title=The not-so-spooky origins of 'ghost'&nbsp;— and why the word still haunts our language |first=Joe |last=Hernandez|archiveurl=https://web.archive.org/web/20251128145554/https://www.npr.org/2025/10/22/nx-s1-5580542/ghost-etymology-halloween-spooky-season|archivedate=28 November 2025}}</ref>
+
+{{col-top|2|cognates}}
+* {{cog|da|gast|t=ghost}}, {{m|da|gejst|t=enthusiasm}}
+* {{cog|nl|geest|t=ghost, spirit}}
+* {{cog|de|Geist|t=ghost, spirit}}
+* {{cog|lb|Geescht|t=ghost, spirit, spectre, phantom}}
+* {{cog|stq|Gäist}}, {{m|stq|Jeest|t=ghost, spirit}}
+* {{cog|sco|gaist}}, {{m|sco|ghaist|t=ghost}}
+* {{cog|sv|gast|t=ghost}}
+* {{cog|wym|gȧjst|t=ghost, spirit}}
+* {{cog|fy|geast|t=ghost, spirit}}
+* {{cog|yi|גײַסט|t=ghost, spirit}}
+* {{cog|yol|gaast|t=ghost}}
+{{col-bottom}}
+
+===Pronunciation===
+* {{IPA|en|/ɡəʊst/|a=RP}}
+* {{IPA|en|/ɡoʊst/|a=GA}}
+** {{audio|en|En-us-ghost.ogg|a=US}}
+** {{audio|en|LL-Q1860 (eng)-Qwertygiy-ghost.wav|a=US}}
+** {{audio|en|LL-Q1860 (eng)-Naomi Persephone Amethyst (NaomiAmethyst)-ghost.wav|a=US}}
+* {{IPA|en|/ɡɐʉst/|a=AU}}
+* {{IPA|en|/ɡʱoːsʈ/|a=North India|q=spelling pronunciation|ref1={{cite-book|last=Wells|first=J. C.|authorlink=John C. Wells|year=1982|title=Accents of English|publisher=Cambridge University Press|volume=3 (Beyond the British Isles)|isbn=0-521-28541-0|page=628}}}}
+* {{IPA|en|/ɡoːsʈ/|a=South India}}
+* {{rhymes|en|əʊst|s=1}}
+
+===Noun===
+{{en-noun|~}}
+
+# A [[disembodied]] [[soul]]; a soul or [[spirit]] of a [[deceased]] [[person]]; a spirit [[appear]]ing [[after]] [[death]].
+#: {{syn|en|apparition|bogey|phantom|revenant|specter|spook|Thesaurus:ghost}}
+#: {{ux|en|Everyone believed that the '''ghost''' of an old lady haunted the crypt.}}
+#: {{ux|en|He believes in '''ghosts'''.}}
+#* {{RQ:Dryden Annus Mirabilis|passage=The mighty '''ghosts''' of our great Harries rose.}}
+#* {{quote-book|en|year=1798|title=The Rime of the Ancyent Marinere|author=Samuel Taylor Coleridge|page=|isbn=|passage=I thought that I had died in sleep/And was a blessed '''ghost'''}}
+#* {{RQ:Haggard She|passage=For a moment I was puzzled, but presently, of course, it struck me that he must have seen Ayesha, wrapped in her grave-like garment, and been deceived by the extraordinary undulating smoothness of her walk into a belief that she was a white '''ghost''' gliding towards him.}}
+#* {{RQ:Schuster Hepaticae|volume=V|page=vii|passage=Hepaticology, outside the temperate parts of the Northern Hemisphere, still lies deep in the shadow cast by that ultimate "closet taxonomist," Franz Stephani—a '''ghost''' whose shadow falls over us all.}}
+# {{lb|en|Christianity|literary|chiefly|archaic}} A [[spirit]]; a human [[soul]].
+#: {{synonyms|en|essence|soul|spirit|anima|Thesaurus:ghost}}
+#* {{RQ:Spenser Faerie Queene|book=I|canto=VII|stanza=31|passage=hen gins her grieued '''ghost''' thus to lament and mourne.}}
+#* {{quote-book|en|year=2013|author=Kenneth Palmer|title=Just Thoughts: Looking at Man's Whole Self|page=20|passage=Enlightening the eyes and a taste for hope, emotions are felt from an inward '''ghost'''.}}
+#* {{quote-book|en|year=2014|author=Neville Moray|title=Science, Cells and Souls: An Introduction to Human Nature|passage=If I thought that “I” referred to my inner '''ghost''', I wouldn't be worried because a bullet can't hurt a '''ghost''', and equally there would be no point in your shooting.}}
+#* {{quote-book|en|year=2017|author=Anastasia Burton|title=You and I, in a Thousand Moons|passage=It also required four years of finding your inner '''ghost''' and becoming one with it. The inner '''ghost''' is within every person who is still alive.}}
+# {{lb|en|by extension}} Any faint shadowy semblance; an unsubstantial image.
+#: {{synonyms|en|glimmer|glimmering|glimpse|hint|inkling|phantom|spark|suggestion}}
+#: {{ux|en|not a '''ghost''' of a chance}}
+#: {{ux|en|the '''ghost''' of an idea}}
+#* {{RQ:Poe Raven|passage=And each separate dying ember wrought its '''ghost''' upon the floor.}}
+#* {{quote-journal|en|date=29 Dec 84|volume=12|number=25|journal=Gay Community News|page=14|author=Duncan Mitchel|title=The Cult of Gay Machismo|passage=Armistead Maupin's novels reflect more awareness of, and affection for, the texture of real life than ''As If After Sex''. Maupin's characters may get into cartoonlike adventures, but they are real people. Torchia's characters do drearily familiar things, but they are '''ghosts'''.}}
+#* {{quote-journal|en|year=2013|month=May-June|author=William E. Conner|url=http://www.americanscientist.org/issues/feature/2013/3/an-acoustic-arms-race|title=An Acoustic Arms Race|volume=101|issue=3|page=206–7|magazine=w:American Scientist|passage=Earless '''ghost''' swift moths become “invisible” to echolocating bats by forming mating clusters close (less than half a meter) above vegetation and effectively blending into the clutter of echoes that the bat receives from the leaves and stems around them.|accessdate=2 July 2013|archiveurl=https://web.archive.org/web/20130717135348/http://www.americanscientist.org/issues/feature/2013/3/an-acoustic-arms-race|archivedate=17 July 2013}}
+#* {{quote-journal|1=en|date=July 23, 2017|author=Brandon Nowalk|title=The great game begins with a bang on Game Of Thrones (newbies)|work=The Onion AV Club|url=http://www.avclub.com/tvclub/great-game-begins-bang-game-thrones-newbies-258485|passage={{...|The Arya subplot makes up for a lot, though. At first she’s so aloof as to make you wonder whether there is any of the old Arya in there. She’s sitting there with her old friend Hot Pie, gorging on freshly baked bread, and she’s stuck in a terrible monotone.}} She barely answers his questions. She’s a '''ghost''' of herself. And then Hot Pie gives us the key to Arya’s whole thing this season so far: She didn’t know that Jon had defeated the Boltons.|archiveurl=https://web.archive.org/web/20170726230626/http://www.avclub.com/tvclub/great-game-begins-bang-game-thrones-newbies-258485|archivedate=26 July 2017}}
+# A false image, such as in a photographic print or negative, on a television screen, radar display, or telescope, caused by poor or double reception or reflection (from a lens or screen)<!--, or a defect in the receiver?-->.
+#: {{synonyms|en|echo}}
+#* {{quote-book|en|year=2007|author=Albert Abramson|title=The History of Television, 1942 to 2000|page=60|passage=There was less flicker, jitter was nonexistent, and the screen pattern had been rendered far more viewworthy, with '''ghosts''' being virtually suppressed.}}
+# {{lb|en|cleaning|graffiti slang}} A faint image that remains after an attempt to remove [[graffiti]].
+#: {{synonyms|en|shadow}}
+#* {{quote-book|en|year=1992|author=M. J. Whitford|title=Getting Rid of Graffiti|publisher=Routledge|isbn=978-0-419-17040-2|page=45|passage=Regardless of GRM used, graffiti '''ghosts''' persist. Protect cladding with surface coating or replace with graffiti resistant paint or laminate.}}
+# {{lb|en|writing}} {{ellipsis of|en|ghostwriter}}.
+#: {{ux|en|I’ve written both as a '''ghost''' for experts and under my name.}}
+# A [[nonexistent]] person invented to obtain some (typically [[fraudulent]]) [[benefit]].
+#* {{quote-book|en|year=2004|author=Joint Learning Initiative; Global Equity Initiative|title=Human Resources for Health: Overcoming the Crisis|page=76|passage=Some health systems are plagued by "'''ghost'''" and "absent" workers. '''Ghost''' workers are nonexistent, listed in the payroll, and paid, a clear sign of corruption.}}
+#* {{quote-book|en|year=2008|title=The Asia-Pacific Human Development Report|page=63|passage=1,500 secondary schools in Jiangxi found 125 cases of illegally collected '''Ghosts''' and Absentees fees worth $2 million.}}
+#* '''2023''', Barony of Ponte Alto, Society for Creative Anachronism, [https://pontealto.atlantia.sca.org/pennsic/register.php Ponte Alto Pennsic Encampment 2023 - Barony Registration]:
+#*: Before filling out this form, please visit the Pennsic Pre-Registration Page to create your account and enter your campers and '''ghosts''' <!--explanatory gloss, not part of the original text-->[{{n-g|nonexistent campers one pays for to legitimately increase the size of one's allotted camping space}}].
+# A [[dead]] person whose [[identity]] is stolen by another {{gl|see {{m|en|ghosting}}}}. {{rfv-sense|en}}
+# {{lb|en|Internet}} An unresponsive user on [[IRC]], resulting from the user's [[client]] disconnecting without notifying the [[server]].
+#* {{quote-book|en|year=2004|author=Paul Mutton|title=IRC Hacks: 100 Industrial-Strength Tips & Tools|page=31|passage=This will let you open a query with NickServ again so you can remove your “'''ghost'''” from the server: {{...}}}}
+# {{lb|en|computing}} A [[copy]] of a [[file]] or [[record]].
+#: {{synonyms|en|backup}}
+# {{lb|en|theatre}} An [[understudy]]. {{rfv-sense|en}}
+# {{lb|en|espionage}} A [[covert]] (and [[deniable]]) agent.
+#: {{synonyms|en|spook|spy}}
+# {{lb|en|video games}} An [[opponent]] in a [[race|racing]] [[game]] that follows a previously [[record]]ed [[route]], allowing players to compete against previous best times.
+#* {{quote-book|en|year=2012|author=Keith Burgun|title=Game Design Theory: A New Philosophy for Understanding Games|passage=This is also the case for some racing games (''Super Mario Kart'' is a good example) that allow you to compete against your '''ghosts''', which are precise recordings of your performance.}}
+# Someone whose [[identity]] cannot be established because there are no records of such a  person.
+#* {{quote-book|en|date=2014-08-19|author=Michael Sloan|title=The Equalizer: A Novel|publisher=Macmillan|isbn=9781250041968|page=156
+|text="{{...}}no record of a Robert, or Bobby, Maclain that fits our man's description," Kuzbec said. "No social, no driver's license, no address, no military service record. He's a '''ghost'''." Kirov did find that interesting.}}
+#* {{quote-book|en|date=2015-11-03|author=Sherrilyn Kenyon|title=Born of Betrayal: The League: Nemesis Rising|publisher=St. Martin's Press|isbn=9781466840959
+|text="He's a ghost. No record of any kind, anywhere. I got nothing when I did a trace. I'm thinking he was either erased or he's something we don't know about." Nyk rubbed at his jaw. "If he was erased, Syn, he'd have a record{{nb...}}"}}
+# {{lb|en|quantum physics}} An [[unphysical]] [[state]] in a [[gauge theory]].
+#* {{quote-book|en|year=1966|author=Kàzmèr L. Nagy|title=State Vector Spaces with Indefinite Metric in Quantum Field Theory|page=14|passage=The proof is well known, and independent of the metric, but to make certain we prove it here also for the case when the state vector system of an operator contains multipole{{sic}} '''ghosts'''.}}
+#* {{quote-book|en|year=2019|author=Radin Dardashti; Richard Dawid; Karim Thébault|title=Why Trust a Theory?|page=180|passage=Soon after, the proof of the [[no-ghost theorem|No-Ghost Theorem]], establishing that the DRM has no '''ghosts''' if ''d'' ≤ 26, was achieved independently by Brower (1972) and by Goddard and Thorn (1972).}}
+# {{lb|en|computing|linguistics|attributive}} A formerly [[nonexistent]] [[character]] that was at some point [[mistaken]]ly [[encoded]] into a [[character set]] [[standard]], which might have since become used [[opportunistic]]ally for some [[genuine]] purpose.
+#: {{ux|en|{{m|ja|彁}} is a '''ghost''' character from the Japanese JIS X 0208 character set.}}
+# {{lb|en|countable}} {{ellipsis of|en|ghost pepper}}.
+#* {{quote-book|en|date=2018-10-02|author=Julie Thompson-Adolf|title=Starting & Saving Seeds: Grow the Perfect Vegetables, Fruits, Herbs, and Flowers for Your Garden|publisher=Cool Springs Press|isbn=9780760360804|page=68|passage=Spicy or mild, lovely bells or scary '''ghosts''', peppers belong in your garden. Not only are they delicious, they add a gorgeous pop of color to vegetable gardens. When starting pepper seeds, consider using a heat mat.}}
+#* {{quote-book|en|date=2022-07-05|author=Alice Zaslavsky|title=In Praise of Veg: The Ultimate Cookbook for Vegetable Lovers|publisher=Appetite by Random House|isbn=9780525612131|passage=Fresh chili has a glossy smooth skin like a bell pepper...unless you're in scorching territory, with the likes of '''Ghosts''' or Reapers (their name should give the game away), where the skin looks [wrinkled].}}
+# {{lb|en|uncountable|often capitalized}} A game in which players take turns to add a [[letter]] to a possible word, trying not to complete a word.
+#* {{quote-book|en|year=1897|author=Emma J. Gray|title=Fun for the Household: A Book of Games|page=110
+|text='''GHOST.''' This is a spelling game. A person gives a letter, {{...}} his next neighbor must think of a word beginning with this letter, and then say the second letter, {{...}} }}
+#* {{quote-book|en|year=2008|month=04|author=Joanne O'Sullivan|title=I Don't Care If We're There Yet: The Backseat Boredom Buster|publisher=Lark Books|isbn=9781579908485|page=183
+|text={{...}}word is, you win the round. But be warned : if she does have a real word in mind, you lose. Bluffing[:] It's possible to bluff in '''Ghost'''. For example, you can pretend to add a suffix to a word, even if that word doesn't exist. If no{{nb...}}}}
+#* {{quote-book|en|date=2013-07-17|author=Milton Pashcow|title=Sicilian Escapade: A Devil in Eden|publisher=Xlibris Corporation|isbn=9781483659725|page=21
+|text={{...}}played '''ghost''', which was a popular word game at that time. '''Ghost''' was a very convenient game since it required no props, lights, or space. Each player must add a letter to the continuous formation of a word supplied by the previous player{{nb...}}}}
+#* {{quote-book|en|date=2018-06-12|author=Edward M. Hallowell|title=Because I Come from a Crazy Family: The Making of a Psychiatrist|publisher=Bloomsbury Publishing USA|isbn=9781632868602|page=26
+|text={{...}}played '''ghost''', a word game. For quite a while, I spent most of my time at their house. I can't remember why I lived with them or exactly where my mother and my older brothers, Ben and John, were after Dad left.{{nb...}}}}
+#* {{quote-book|en|date=2017-11-01|author=Heidi Harley|title=English Words: A Linguistic Introduction|publisher=John Wiley & Sons|isbn=9781119485674
+|text=Another game in which your phonotactic instincts are brought to bear is "Ghost," a good car game for spelling geeks. In '''Ghost''', players take turns adding a letter to a string of letters. The letter added must create the beginning of a correctly spelled word, but you don't want to add a letter which will complete{{nb...}}}}
+# {{lb|en|attributive|in names of species}} [[white|White]] or {{l|en|pale}}.
+#: {{ux|en|[['''ghost''' slug]]}}
+#: {{ux|en|[['''ghost''' flower]]}}
+# {{lb|en|attributive|in names of species}} [[transparent|Transparent]] or {{l|en|translucent}}.
+#: {{ux|en|[['''ghost''' ant]]}}
+#: {{ux|en|[['''ghost''' catfish]]}}
+# {{lb|en|attributive}} [[abandoned|Abandoned]].
+#: {{ux|en|[['''ghost''' town]]}}
+#: {{ux|en|[['''ghost''' ship]]}}
+# {{lb|en|attributive}} Remnant; [[remain#Noun|remains]].
+#: {{ux|en|'''ghost''' apples (a thin layer of ice in the shape of an apple, which forms around it and is left behind when the apple rots and falls out)}}
+#: {{ux|en|'''ghost''' fossils (impressions of things like shells that remain in the rock after the shell etc dissolves)}}
+#: {{ux|en|'''ghost''' cell}}
+#: {{ux|en|'''ghost''' craters (craters that have been filled, e.g. with volcanic deposits)}}
+#: {{ux|en|[['''ghost''' image]]}}
+# {{lb|en|attributive}} Perceived or listed but not {{l|en|real}}.
+#: {{ux|en|'''ghost''' cellphone vibration}}
+#: {{ux|en|'''ghost''' pain}}
+#: {{ux|en|[['''ghost''' island]]}}
+#: {{ux|en|[['''ghost''' voter]]}}
+#: {{ux|en|'''ghost''' job}}
+# {{lb|en|attributive}} Of a [[cryptid]], [[supernatural]] or [[extraterrestrial]] nature.
+#: {{ux|en|[['''ghost''' rocket]]}}
+#: {{ux|en|[['''ghost''' deer]]}}
+# {{lb|en|attributive}} [[substitute|Substitute]].
+#: {{ux|en|[['''ghost''' writer]]}}
+#: {{ux|en|'''ghost''' singer}}
+
+====Alternative forms====
+* {{alter|en|ghoast|gost}} {{qualifier|both obsolete}}
+
+====Derived terms====
+{{col|en
+|{{vern|ghost pipefish}} ({{taxfmt|Solenostomus|genus}})
+|antighost
+|beghost<qq:obsolete>
+|black ghost knifefish
+|digital ghost
+|errand-ghost
+|errand ghost
+|Faddeev-Popov ghost
+|gauge ghost
+|ghast
+|ghost apple
+|ghost at the feast|ghost job|ghost note shuffle
+|ghostball
+|ghostban
+|ghost band|deghost|ghamping|ghostee
+|ghost bat
+|ghost bicycle
+|ghost bike
+|ghost brand
+|ghost bullet
+|ghost bump|ghost flatworm
+|ghostbuster
+|ghostbusting
+|ghost call
+|ghost car
+|ghost catshark
+|ghost character
+|ghost chili
+|ghost chili pepper
+|ghost chilli
+|ghost company
+|ghost condensate
+|ghost corridor
+|ghost crab
+|ghostcraft
+|Ghost Dance
+|ghost dance
+|ghost detainee
+|ghostdom
+|ghost driver|ghost cat|Indian ghost|mountain ghost
+|ghost employee|Cameroon ghost shrimp|ghost plate
+|ghosten
+|ghoster
+|ghostess
+|ghost-faced bat
+|Ghost Festival
+|ghost field
+|ghostfish
+|ghost flathead
+|ghost fleet
+|ghost flight
+|ghost forest
+|ghost frog
+|ghost from one's past
+|ghost fungus|ghost markings
+|ghost gear
+|ghost goal
+|ghost gum
+|ghost gun
+|ghost home
+|ghosthood
+|ghost hotel
+|ghost house
+|ghosthunt
+|ghosthunter
+|ghosthunting
+|ghostie
+|ghostify
+|ghost image
+|ghost imaging
+|ghost insect
+|ghost in the graveyard
+|ghost in the machine
+|ghostish
+|ghost island
+|ghostism
+|ghost kanji
+|ghostkind
+|ghostking
+|ghost kitchen
+|ghost knifefish
+|ghost labor
+|ghostland
+|ghost language
+|ghostless
+|ghostlet
+|ghost light
+|ghostlike
+|ghostling
+|ghostlore
+|ghost-lore
+|ghost lore
+|ghostly
+|ghost mall
+|ghost mark
+|ghost marriage
+|ghost money
+|ghostmonger
+|ghost moose
+|ghost moth
+|ghost net
+|ghost nipper
+|ghost note
+|ghost nudibranch
+|ghostology
+|ghost orchid
+|ghost peak
+|ghost pepper
+|ghost piece
+|ghost-ping
+|ghost pipe
+|ghost plane
+|ghost plant
+|ghost population
+|ghost post
+|ghost prisoner
+|ghost project
+|ghost ramp
+|ghost restaurant
+|ghost-ride
+|ghost ride
+|ghost-riding
+|ghost runner
+|ghost-scraper
+|ghost shark
+|ghost ship
+|ghost shirt
+|ghost shrimp
+|ghost sickness
+|ghost sign
+|ghost singer
+|ghost skate
+|ghost skin
+|ghost slug
+|ghostsome
+|ghost spam
+|ghost station
+|ghost story
+|ghost street
+|ghost swift
+|ghost town
+|ghost-townish
+|ghost track
+|ghost train
+|ghost tree
+|ghost turd
+|ghost vote
+|ghost voting
+|ghostweed
+|ghost wolf
+|ghost word
+|ghostword
+|ghost work
+|ghost world
+|ghostwort
+|ghost-write
+|ghost write
+|ghostwriter
+|ghostwritten
+|ghosty
+|give up the ghost
+|gray ghost
+|great Caesar's ghost
+|grey ghost
+|Holy Ghost
+|Hungry Ghost Festival
+|hungry ghost
+|long ghost
+|no-ghost theorem
+|pale as a ghost
+|Pepper's ghost
+|the ghost walks
+|unghost
+|wereghost
+|white as a ghost
+|yield the ghost
+|yield up the ghost
+}}
+
+====Descendants====
+* {{desc|ja|ゴースト|tr=gōsuto|bor=1}}
+* {{desc|ko|고스트|bor=1}}
+
+====Translations====
+{{trans-top|spirit appearing after death}}{{multitrans|data=
+* Afrikaans: {{tt|af|spook}}, {{tt+|af|gees}}
+* Ainu: {{t-check|ain|トゥカㇷ゚|tr=tukap}}
+* Alabama: {{t-check|akz|aatsollokchi}}, {{t-check|akz|sollòkchi}}
+* Albanian: {{tt+|sq|fantazmë|f}}, {{tt+|sq|gogol}}, {{tt+|sq|hije}}, {{tt|sq|stihji}}, {{tt+|sq|bubë}}, {{tt|sq|flama}}
+* Arabic: {{tt|ar|شَبَح|m}}, {{tt+|ar|خَيَال|m}}, {{tt|ar|زَوْل|m}}, {{tt|ar|طَيْف|m}}, {{tt+|ar|رُوح|m|f}}, {{tt|ar|شَبْح|m}}
+*: Egyptian Arabic: {{tt|arz|عفريت|m|tr=ʕafrīt}}, {{tt|arz|شبح|m|tr=šabaḥ}}
+*: Hijazi Arabic: {{tt|acw|جِنِّي|m|tr=jinni}}, {{tt|acw|عفريت|m|tr=ʕafrīt}}
+* Aragonese: {{t-check|an|pantasma|m}}, {{t-check|an|espectro|m}}, {{t-check|an|espírito|m}}, {{t-check|an|aparición|f}}, {{t-check|an|sombra|f}}, {{t-check|an|alma|f}}
+* Armenian: {{tt+|hy|ուրվական}}, {{tt+|hy|հոգի}}
+* Asturian: {{tt|ast|pantasma|m}}, {{tt|ast|fantasma|m}}, {{tt|ast|espectru|m}}, {{tt|ast|espíritu|m}}, {{tt|ast|apaición|f}}, {{tt+|ast|sombra|f}}, {{tt+|ast|alma|f}}
+* Azerbaijani: {{tt+|az|hayalet}}, {{tt+|az|ruh}}
+* Bashkir: {{tt|ba|өрәк}}
+* Basque: {{t-check|eu|mamu}}
+* Belarusian: {{tt|be|здань|f}}, {{tt+|be|пры́від|m}}, {{tt|be|дух|m}}, {{tt|be|фанто́м|m}}
+* Bemba: {{tt|bem|umulungulwa|3}}
+* Bengali: {{t+|bn|ভূত}}
+* Bikol:
+*: Central Bikol: {{tt+|bcl|kalag}}
+* Breton: {{t+check|br|tasmant}}, {{t+check|br|spes}}
+* Bulgarian: {{tt+|bg|дух|m}}, {{tt+|bg|при́зрак|m}}, {{tt+|bg|привиде́ние|n}}
+* Burmese: {{tt+|my|သရဲ}}, {{tt+|my|တစ္ဆေ}}, {{tt+|my|နာနာဘာဝ}}
+* Catalan: {{t+|ca|fantasma|m}}, {{t+|ca|espectre|m}}, {{t+|ca|esperit|m}}, {{t+|ca|aparició|f}}, {{t+|ca|ànima|f}}
+* Chechen: {{tt|ce|гӏаларт|alt=гlаларт}}, {{tt|ce|бӏоб}}
+* Cherokee: {{t-check|chr|ᎠᏂᏣᏍᎩᎵ}}
+* Cheyenne: {{tt|chy|séo'ȯtse}}
+* Chichewa: {{tt|ny|mzímu|3}}, {{tt|ny|chiŵanda|7}}, {{tt|ny|mzukwa|3}}, {{tt|ny|chidangwaleza|7}} {{tt|ny|chidude|7}}, {{t|ny|chipukupuku|7}}, {{t|ny|chowuka|7}}
+* Chinese:
+*: Dungan: {{tt|dng|гуй}}
+*: Mandarin: {{tt+|cmn|鬼|tr=guǐ}}, {{tt+|cmn|鬼魂|tr=guǐhùn}}, {{tt+|cmn|幽魂|tr=yōuhún}}, {{tt+|cmn|幽靈|tr=yōulíng}}
+* Comorian:
+*: Maore Comorian: {{tt|swb|mufu|c1|c2}}
+* Coptic: {{tt|cop|ϩⲟⲣⲧϥ|m}}
+* Cree: {{t-check|cr|cîpay}}
+* Czech: {{tt+|cs|duch|m}}, {{tt|cs|přízrak}}, {{tt+|cs|zjevení}}, {{tt|cs|fantóm}}, {{tt+|cs|vidina}}
+* Danish: {{tt+|da|spøgelse|n}}, {{tt+|da|genganger|c}}, {{tt+|da|genfærd|n}}, {{tt|da|gespenst}}, {{tt+|da|ånd|c}}, {{tt|da|draug}}, {{tt+|da|sjæl}}
+* Darkinjung: {{t-check|xda|buddhung}}
+* Dutch: {{tt+|nl|geest|m}}, {{tt+|nl|spook|n}}, {{tt+|nl|fantoom|n}}, {{tt+|nl|verschijning|f}}, {{tt|nl|gespens|n}}, {{tt+|nl|schim|f}}, {{tt+|nl|spooksel|n}}
+* Egyptian: {{t-egy|ꜣḫ|h=Ax-Z1:H_SPACE}}
+* Erzya: {{tt|myv|цюдавома}}
+* Esperanto: {{tt|eo|fantomo}}, {{tt|eo|apero}}, {{tt+|eo|ombro}}, {{tt+|eo|spirito}}
+* Estonian: {{tt|et|fantoom}}, {{tt+|et|kummitus}}
+* Evenki: {{t-check|evn|musun}}
+* Faroese: {{tt+|fo|dreygur}}, {{tt+|fo|andi}}, {{tt|fo|spøkilsi}}
+* Finnish: {{tt+|fi|aave}}, {{tt+|fi|kummitus}}, {{tt+|fi|haamu}}, {{tt+|fi|henki}}, {{tt+|fi|sielu}}
+* Fon:  {{t-needed|fon}}
+* French: {{tt+|fr|fantôme|m}}, {{tt+|fr|spectre|m}}, {{tt+|fr|esprit|m}}, {{tt+|fr|revenant|m}}, {{tt+|fr|apparition|f}}, {{tt+|fr|fantasme|m}}
+*: Old French: {{t-check|fro|fantosme}}
+* Frisian:
+*: North Frisian: {{tt|frr|Spook|c}} {{qualifier|Sylt}}
+*: Saterland Frisian: {{t-check|stq|spouk}}, {{t-check|stq|gäist}}
+*: West Frisian: {{tt|fy|spûk|n}}
+* Friulian: {{t-check|fur|fantàsime|m}}, {{t-check|fur|parence}}
+* Galician: {{tt|gl|pantasma|m}}, {{tt+|gl|estantiga|f}}, {{tt+|gl|estadea|f}}, {{tt|gl|cocón|m}}, {{tt|gl|zarronco|m}}, {{tt|gl|magadaña|f}}, {{tt|gl|mandrágula|f}}, {{tt|gl|bulto|m}}, {{tt|gl|espantallada|f}}, {{tt|gl|espantonia|f}}, {{tt+|gl|defunto|m}}, {{tt+|gl|aparición|f}}
+* Georgian: {{t-check|ka|მოჩვენება}}, {{tt|ka|ზმანება}}, {{tt|ka|მოლანდება}}, {{tt|ka|აჩრდილი}}, {{tt|ka|ლანდი}}
+* German: {{tt+|de|Gespenst|n}}, {{tt+|de|Geist|m}}, {{tt+|de|Phantom|n}}, {{tt+|de|Spuk|m}}, {{tt+|de|Erscheinung|f}}
+*: Alemannic German: {{tt|gsw|Gehuuri|n}}
+*: Old High German: {{t-check|goh|geist}}, {{t-check|goh|gitrog}} <!-- [[egisgrīmolt]], [[skīnleihhi]] -->
+* Greek: {{tt+|el|φάντασμα}}
+*: Ancient Greek: {{tt|grc|φάσμα|n}}, {{tt|grc|φάντασμα|n}}
+* Guarani:
+*: Paraguayan Guarani: {{t-check|gug|póra}}
+* Hawaiian: {{tt|haw|lapu}}, {{tt|haw|akua}}, {{tt|haw|ʻuhane}}
+* Hebrew: {{tt+|he|רוּחַ רְפָאִים|m|tr=rúakh refa'ím}}
+* Hindi: {{tt+|hi|भूत|m}}, {{tt+|hi|आत्मा|f}}, {{tt|hi|प्रेत|m}}, {{tt+|hi|छाया|f}}, {{tt+|hi|रूह|f}}, {{tt+|hi|पिशाच|m}}, {{tt+|hi|वेताल|m}}, {{tt+|hi|देव|m}}
+* Hungarian: {{t+check|hu|kísértet}}, {{t+check|hu|szellem}}, {{t+check|hu|fantom}}
+* Icelandic: {{t+|is|draugur|m}}, {{t+|is|vofa|f}}
+* Ido: {{tt+|io|fantomo}}
+* Ikizu: {{tt|ikz|ɨkɨhwɨ|7}}
+* Indonesian: {{tt+|id|hantu}}, {{tt+|id|roh}}, {{tt|id|dedemitan}}, {{tt+|id|polong}}, {{tt+|id|momok}}
+* Irish: {{tt+|ga|taibhse|f}}, {{tt+|ga|sprid|f}}
+* Italian: {{tt+|it|fantasma|m}}, {{tt+|it|spettro|m}}, {{tt+|it|spirito|m}}, {{tt+|it|larva|f}}, {{tt+|it|apparizione|f}}, {{tt+|it|ombra|f}}, {{tt+|it|anima|f}}, {{tt+|it|simulacro|m}}, {{tt|it|fantasima|f}}, {{tt+|it|lemure|m}}
+* Jamaican Creole: {{tt|jam|duppy}}
+* Japanese: {{tt+|ja|幽霊|tr=ゆうれい, yūrei}}, {{tt+|ja|亡霊|tr=ぼうれい, bōrei}}, {{tt+|ja|化け物|tr=ばけもの, bakemono}}, {{tt+|ja|死霊|tr=しりょう, shiryō}}, {{tt+|ja|妖怪|tr=ようかい, yōkai}}, {{tt+|ja|お化け|tr=obake}}, {{tt+|ja|怨霊|tr=おんりょう, onryō}}, {{tt+|ja|幽鬼|tr=ゆうき, yūki}}, {{tt+|ja|魂魄|tr=こんぱく, konpaku}}, {{tt+|ja|精霊|tr=せいれい, seirei}}, {{tt+|ja|妖魔|tr=ようま, yōma}}, {{tt+|ja|魂|tr=こん, kon, たましい tamashii}}, {{tt+|ja|霊|tr=れい, rei}}, {{tt+|ja|変化|tr=へんげ, henge}}, {{tt+|ja|物の怪|tr=もののけ, mononoke}}, {{tt+|ja|ゴースト|tr=gōsuto}}
+* Kabuverdianu: {{t|kea|finadu}}, {{t|kea|gongon}}
+* Kabwa: {{t|cwa|ekihwi|7}}
+* Kapampangan: {{t|pam|maglalage}}
+* Karbi: {{t-check|mjw|chamburukso}}, {{t-check|mjw|hi-eh}}
+* Kazakh: {{tt|kk|елес}}
+* Khmer: {{tt+|km|ខ្មោច}}
+* Korean: {{tt+|ko|유령(幽靈)}}, {{tt+|ko|혼(魂)}}, {{tt|ko|고스트}}, {{tt+|ko|환영(幻影)}}, {{tt+|ko|환상(幻想)}}, {{tt+|ko|귀신(鬼神)}}, {{tt+|ko|영혼(靈魂)}}, {{tt|ko|잡신(雜神)}}
+* Kven: {{tt|fkv|haamu}}
+* Kyrgyz: {{tt+|ky|арбак}}
+* Ladin: {{t-check|lld|spiert}}, {{t-check|lld|utschac}}, {{t-check|lld|fantom}}
+* Lao: {{tt|lo|ຜີ}}, {{tt|lo|ພູດ}}, {{tt|lo|ຕາຫລອກ}}, {{tt|lo|ປີສາດ}}
+* Latgalian: {{t-check|ltg|mūksts}}, {{t-check|ltg|čapāslys}}, {{t-check|ltg|bīds}}
+* Latin: {{tt|la|spectrum|n}}, {{tt|la|larva|f}}, {{tt+|la|phasma|n}}, {{tt+|la|umbra|f}}, {{tt|la|phantasma|n}}, {{tt+|la|manes|m-p}}
+* Latvian: {{tt|lv|parādība|f}}, {{tt|lv|spoks|m}}, {{tt+|lv|gars}}, {{tt|lv|fantoms|m}}, {{tt+|lv|velis|m}}
+* Limburgish: {{t+check|li|geis}}, {{t+check|li|sjpook}}
+* Lithuanian: {{tt|lt|vaiduoklis}}, {{tt|lt|pamėklė|f}}, {{tt|lt|fantomas|m}}
+* Low German:
+*: Dutch Low Saxon: {{t-check|nds-nl|spoek}}, {{t-check|nds-nl|spökels}}, {{t-check|nds-nl|spöök}}, {{t-check|nds-nl|jeist}}, {{t-check|nds-nl|jespanst}}
+* Luxembourgish: {{t-check|lb|Gespenst}}, {{t-check|lb|Geescht}}, {{t-check|lb|Phantom}}
+* Macedonian: {{tt|mk|привидение|n}}, {{tt+|mk|дух|m}}, {{tt|mk|сениште|n}}, {{tt|mk|призрак|m}}, {{tt|mk|авет|m|f}}, {{tt|mk|сенка|f}}, {{tt|mk|сен|m}}
+* Malagasy: {{t+check|mg|fanahy}}, {{t+check|mg|matoatoa}}
+* Malay: {{tt+|ms|hantu}}
+* Malayalam: {{tt+|ml|ഭൂതം}}, {{tt|ml|പ്രേതം}}
+* Maltese: {{t-check|mt|ħares}}, {{t-check|mt|ruħ}}, {{t-check|mt|fatat}}, {{t-check|mt|spirtu}}
+* Manchu: {{tt|mnc|ᠪᡠᠴᡝᠯᡳ}}, {{tt|mnc|ᡥᡠᡨᡠ}}
+* Manx: {{tt|gv|scaanjoon|m}}, {{tt|gv|scaa|m}}, {{tt|gv|scaan|m}}
+* Māori: {{tt|mi|kēhua}}, {{tt|mi|taipō}}
+* Marathi: {{t-check|mr|भूत}}
+* Middle English: {{tt|enm|goost}}
+* Moksha: {{t-check|mdf|tr=sashendy kula}}, {{tt|mdf|шота}}
+* Mongolian:
+*: Cyrillic: {{tt+|mn|сүнс}}
+*: Mongolian script: {{tt|mn|ᠰᠦᠨᠡᠰᠦ}}
+* Naga:
+*: Khiamniungan Naga: {{t|kix|ùo}}
+* Navajo: {{tt|nv|chʼį́įdii}}
+* Ndonga: {{tt|ng|oshiluli|7}}
+* Neapolitan: {{tt|nap|spireto}}, {{tt|nap|spettro}}
+* Ngarrindjeri: {{t-check|nay|krinkari}}
+* Nogai: {{tt|nog|теки}}
+* Norman: {{tt|nrf|vîsion|f}}, {{tt|nrf|êpitafl'ye|f}}, {{tt|nrf|fantôme|m}}, {{tt|nrf|r'vénant|m}}
+* Norwegian:
+*: Bokmål: {{t|nb|spøkelse|n}}, {{t|nb|gjenferd|n}}, {{t|nb|gjenganger|m}}, {{t|nb|gespenst|n}}
+*: Nynorsk: {{t|nn|spøkelse|n}}, {{t|nn|gjenferd|n}}, {{t|nn|attergangar|m}}, {{t|nn|skrømt|n}}
+* Occitan: {{t+check|oc|fantauma|m}}, {{t+check|oc|esglasi}}, {{t+check|oc|trèva|f}}, {{t+check|oc|hantauma|m}} {{qualifier|Aranese}}
+* Okinawan: {{tt|ryu|幽霊|tr=ゆーりー, yūrī}}
+* Old English: {{t+|ang|gāst|m}}
+* O'odham: {{tt|ood|kok'oi}}
+* Oromo: {{tt|om|ekeraa}}
+* Osage: {{tt|osa|ilǫ́ɣe}}, {{tt|osa|waną́ąɣe}}
+* Pannonian Rusyn: {{tt|rsk|дух|m}}, {{tt|rsk|уява|f}}, {{tt|rsk|привидзенє|n}}
+* Pashto: {{tt+|ps|روح|m|tr=roh}}, {{tt+|ps|شبح|m|tr=šebh}}
+* Pela: {{tt|bxd|jui⁵⁵}}
+* Persian:
+*: Dari: {{tt|prs|رُوح}}, {{tt|prs|شَبَح}}
+*: Iranian Persian: {{tt+|fa-ira|روح}}, {{tt|fa-ira|شَبَح}}
+* Picard: {{t-check|pcd|rëv’nant}}, {{t-check|pcd|rvënant}}, {{t-check|pcd|spèke}}
+* Plautdietsch: {{tt|pdt|Spuak|m}}, {{tt|pdt|Jeist|m}}
+* Polabian: {{t|pox|tvorzaikă|m}}
+* Polish: {{tt+|pl|duch|m}}, {{tt+|pl|upiór|m}}, {{tt+|pl|fantom|f}}, {{tt|pl|zwid|m}}, {{tt+|pl|zjawa|f}}, {{t+|pl|widmo}}, {{t+|pl|widziadło}}, {{t+|pl|mara}}
+* Portuguese: {{tt+|pt|fantasma|m}}, {{tt+|pt|espectro|m}}, {{tt+|pt|espírito|m}}, {{tt+|pt|aparição|f}}, {{tt+|pt|assombração|f}}, {{tt+|pt|abantesma}}, {{tt|pt|avantesma}}, {{tt|pt|abentesma}}, {{tt|pt|aventesma}}, {{tt+|pt|avejão}}, {{tt+|pt|simulacro}}, {{tt+|pt|lêmure}}, {{tt+|pt|larva|f}}, {{tt+|pt|sombra|f}}, {{tt+|pt|alma|f}}
+* Punjabi:
+*: Gurmukhi: {{t|pa|ਭੂਤ|m}}
+* Romani: {{tt|rom|ćovaxano|m}}, {{tt|rom|mulo|m}}, {{tt|rom|ćovaxani|f}}, {{tt|rom|muli|f}}
+* Romanian: {{tt+|ro|fantomă|f}}, {{tt+|ro|fantasmă|f}}, {{tt+|ro|spectru|n}}, {{tt+|ro|spirit|n}}, {{t+check|ro|strigoi|m}}, {{tt+|ro|stafie|f}}, {{tt+|ro|duh|n}}, {{tt+|ro|apariție|f}}, {{tt+|ro|nălucă|f}}, {{tt+|ro|iazmă|f}}
+* Romansh: {{tt|rm|spiert|m}} {{qualifier|Rumantsch Grischun|Sutsilvan|Surmiran|Puter|Vallader}}, {{tt|rm|spért|m}} {{qualifier|Sursilvan}}
+* Russian: {{tt+|ru|привиде́ние|n}}, {{tt+|ru|при́зрак|m}}, {{tt+|ru|фанто́м|m}}, {{tt+|ru|дух|m}}
+* Sanskrit: {{tt+|sa|भूत|m}}, {{tt+|sa|प्रेत|m}}, {{tt+|sa|वेताल|m}}, {{tt+|sa|पिशाच|m}}
+* Santali: {{t-check|sat|ᱵᱷᱩᱛ}}
+* Sardinian: {{t-check|sc|pantùma|m}}, {{t-check|sc|pantàsima|m}}, {{t-check|sc|umbra|f}}
+* Scots: {{t-check|sco|ghaist}}, {{t-check|sco|phanton}}, {{t-check|sco|boodie}}, {{t-check|sco|bogle}}
+* Scottish Gaelic: {{t-check|gd|sgàile|f}}, {{t-check|gd|tannasg|m}}, {{t-check|gd|taibhse|m|f}}
+* Serbo-Croatian:
+*: Cyrillic: {{tt|sh|ду̏х|m}}, {{tt|sh|фа̀нто̄м|m}}, {{tt|sh|привиђе́ње|n}}, {{tt|sh|а́вет|m}}, {{tt|sh|са̏бла̄ст|m}}
+*: Latin: {{tt+|sh|dȕh|m}}, {{tt+|sh|fàntōm|m}}, {{tt+|sh|priviđénje|n}}, {{tt+|sh|ávet|m}}, {{tt+|sh|sȁblāst|m}}
+* Slovak: {{tt+|sk|duch|m}}, {{tt|sk|prízrak|m}}, {{tt|sk|zjavenie|n}}, {{tt|sk|mátoha|f}}, {{tt|sk|strašidlo|n}}, {{tt|sk|fantóm}}
+* Slovene: {{tt+|sl|duh|m}}, {{tt|sl|fantom|m}}
+* Sorbian:
+*: Lower Sorbian: {{tt|dsb|tšašydło|n}}, {{tt|dsb|šarjenje|n}}, {{tt|dsb|wopokazowanje|n}}
+* Sotho: {{t|st|sethotsela}}, {{t|st|sepoko}}
+* Spanish: {{tt+|es|fantasma|m}}, {{tt+|es|espectro|m}}, {{tt+|es|espíritu|m}}, {{tt+|es|aparecido|m}}, {{tt+|es|aparición|f}}, {{tt+|es|sombra|f}}, {{tt|es|el [[alma]]|f}}, {{t+|es|pora|f}}
+* Sranan Tongo: {{t|srn|yorka}}, {{t|srn|spuku}}
+* Subanen:
+*: Lapuyan Subanun: {{t|laa|gbisu'}}
+* Sumerian: {{tt|sux|𒆤|ts=lil}}, {{tt|sux|𒋝𒋝|ts=sisig|}}, {{tt|sux|𒄇|ts=gidim|}}
+* Sundanese: {{t+check|su|jurig}}
+* Swahili: {{tt+|sw|kivuli|c7/8}}, {{tt+|sw|mzuka|c3/4}}, {{tt+|sw|mzimu|c3/4}}
+* Swedish: {{t+check|sv|spöke|n}}, {{t-check|sv|spökbild}}, {{t+check|sv|fantom|n}}, {{t+check|sv|ande|c}}, {{t+check|sv|vålnad}}, {{t+check|sv|gast}}, {{t+check|sv|hamn}}, {{t+check|sv|gengångare}}, {{t+check|sv|dubbelgångare}}, {{t+check|sv|skugga}}, {{t+check|sv|draug}}, {{t+check|sv|själ}}
+* Tagalog: {{t+|tl|multo}}, {{t-check|tl|aparisyon}}, {{t-check|tl|aswang}}, {{t-check|tl|pantasma}}
+* Tajik: {{tt|tg|рӯҳ}}, {{tt|tg|хаёлат}}, {{tt+|tg|шабаҳ}}, {{tt+|tg|сиёҳӣ}}
+* Tamil: {{tt|ta|பேய்}}
+* Tatar: {{tt+|tt|өрәк}}
+* Telugu: {{t-check|te|దయ్యం}}, {{t+check|te|ప్రేతాత్మ}}, {{t+check|te|పిశాచి}}, {{t+check|te|భూతం}}
+* Thai: {{tt+|th|ผี}}, {{tt+|th|ภูต}}, {{tt+|th|ปิศาจ}}, {{tt+|th|พราย}}
+* Tlingit: {{tt|tli|sʼig̱eeḵáawu}}
+* Tok Pisin: {{tt|tpi|tewel}}, {{tt|tpi|tambaran}}, {{tt|tpi|daiman}}
+* Turkish: {{tt+|tr|hayalet}}, {{tt+|tr|ruh}}
+* Turkmen: {{tt+|tk|arwah}}
+* Tuvan: {{t-check|tyv|дөргү}}, {{t-check|tyv|ора-сома}}, {{t-check|tyv|хей чүве}}, {{t-check|tyv|чиргилчин}}, {{t-check|tyv|сүнезин}}
+* Ukrainian: {{tt|uk|при́вид|m}}, {{tt+|uk|прима́ра|f}}, {{tt+|uk|мара́|f}}, {{tt|uk|дух|m}}, {{tt|uk|фанто́м|m}}
+* Urdu: {{tt|ur|بُھوت|m}}, {{tt|ur|رُوح|f}}, {{t|ur|شَبَح|m}}
+* Uzbek: {{tt+|uz|ruh}}, {{tt+|uz|arvoh}}
+* Venda: {{t-check|ve|tshirunzi}}
+* Vietnamese: {{tt+|vi|ma}}, {{tt+|vi|ma quỉ}}, {{tt+|vi|bóng ma}}, {{tt+|vi|ma}}
+* Walloon: {{t+check|wa|spér}}
+* Welsh: {{t-check|cy|bwgan}}, {{t+check|cy|ysbryd|m}}
+* Woiwurrung: {{t|wyi|murup}}, {{t|wyi|naRun}}
+* Wolof: {{t+check|wo|dog}}
+* Yao (Africa): {{t-check|yao|lisimwi}}, {{t|yao|cilengwalengwa|7}}
+* Yiddish: {{tt|yi|גײַסט|m}}, {{tt|yi|רוח|tr=ruekh}}
+* Zulu: {{t-check|zu|poki}}
+{{trans-bottom}}
+
+{{trans-see|soul}}
+
+{{trans-top|faint shadowy semblance}}
+* Catalan: {{t+|ca|ombra}}
+* Chinese:
+*: Mandarin: {{tt+|cmn|幻象|tr=huànxiàng}}
+* Darkinjung: {{t-check|xda|buddhung}}
+* Esperanto: {{tt|eo|fantomo}}, {{tt+|eo|ombro}}
+* Finnish: {{tt+|fi|kangastus}}, {{tt+|fi|haamu}}
+* Fon:  {{t-needed|fon}}
+* French: {{t-needed|fr}}
+* Georgian: {{tt|ka|აჩრდილი}}
+* German: {{tt+|de|Schatten|m}}
+* Greek: {{tt+|el|σκιά|f}}
+* Hawaiian: {{tt|haw|lapu}}
+* Hindi: {{tt|hi|प्रेत|m}}, {{tt+|hi|पिशाच|m}}, {{tt+|hi|भूत|m}}
+* Hungarian: {{t+check|hu|árny}}, {{t+check|hu|árnykép}}, {{t+check|hu|árnyalak}}
+* Ido: {{tt+|io|fantomo}}
+* Italian: {{tt+|it|ombra|f}}
+* Kven: {{tt|fkv|haamu}}
+* Luhya: {{t-check|luy|bhisieno}}
+* Malagasy: {{t+check|mg|lolo}}
+* Portuguese: {{tt+|pt|sombra|f}}
+* Scottish Gaelic: {{t-check|gd|sgàile|f}}
+* Spanish: {{tt+|es|sombra|f}}
+* Swahili: {{t+check|sw|mizuka}}, {{t+check|sw|jini}}
+* Telugu: {{t-check|te|దయ్యం}}, {{t+check|te|ప్రేతాత్మ}}, {{t+check|te|పిశాచి}}, {{t+check|te|భూతం}}
+* Ukrainian: {{tt|uk|ма́рево|n}}, {{tt+|uk|мара́|f}}, {{tt|uk|фанто́м|m}}
+{{trans-bottom}}
+
+{{trans-top|false image in an optical device}}
+* Catalan: {{t-check|ca|distorsió|f}}, {{t+check|ca|aberració|f}}
+* Chinese:
+*: Mandarin: {{tt+|cmn|幻象|tr=huànxiàng}}
+* Czech: {{t+check|cs|duch|m}}, {{tt+|cs|artefakt|m}}
+* Dutch: {{t+check|nl|artefact|n}}
+* Finnish: {{tt|fi|haamukuva}}
+* French: {{t-needed|fr}}
+* Italian: {{t-needed|it}}
+* Spanish: {{t-needed|es}}
+* Swahili: {{t+check|sw|mizuka}}
+* Telugu: {{t-check|te|భూతాకారం}}
+* Ukrainian: {{t+|uk|артефа́кт|m}}
+{{trans-bottom}}
+
+{{trans-top|false image on a television screen}}
+* Afrikaans: {{t|af|spookbeeld}}
+* Bulgarian: {{tt|bg|двоен образ|m}}
+* Catalan: {{t-check|ca|distorsió|f}}, {{t+check|ca|fantasma|m}}
+* Czech: {{t+check|cs|duch|m}}
+* Dutch: {{t+check|nl|spookbeeld|n}}
+* Finnish: {{tt|fi|haamukuva}}
+* French: {{t|fr|image fantôme|f}}
+* German: {{tt|de|Geisterbild|n}}
+* Hungarian: {{t+check|hu|szellemkép}}
+* Italian: {{t-needed|it}}
+* Manx: {{tt|gv|scaan|m}}
+* Portuguese: {{tt+|pt|fantasma|m}}
+* Spanish: {{t-needed|es}}
+* Swahili: {{t+check|sw|mizuka}}
+}}
+{{trans-bottom}}
+
+{{trans-see|ghostwriter}}
+
+{{checktrans-top}}
+* Afrikaans: {{t-check|af|spook}}, {{t+check|af|gees}}, {{t-check|af|fantoom}}, {{t-check|af|klopgeeste}}, {{t-check|af|skim}}, {{t+check|af|siel}}
+* Algonquin: {{t-check|alq|tcpai}}
+* Amharic: {{t-check|am|ጣረሞት}}
+* Andoque: {{t-check|ano|enfantome}}, {{t-check|ano|enfantesme}}, {{t-check|ano|enfanteime}}, {{t-check|ano|fantosme}}, {{t-check|ano|faintosme}}, {{t-check|ano|fantame}}, {{t-check|ano|fantasme}}, {{t-check|ano|fantaime}}, {{t-check|ano|fanthome}}, {{t-check|ano|fantome}}, {{t-check|ano|fantesme}}, {{t-check|ano|faunteme}}, {{t-check|ano|fauntesme}}, {{t-check|ano|fentosme}}, {{t-check|ano|espirit}}, {{t-check|ano|espirite}}, {{t-check|ano|espirist}}, {{t-check|ano|espirith}}, {{t-check|ano|espiritt}}, {{t-check|ano|espereit}}, {{t-check|ano|esperist}}, {{t-check|ano|esperit}}, {{t-check|ano|esperite}}, {{t-check|ano|esparit}}, {{t-check|ano|esprist}}, {{t-check|ano|esprit}}, {{t-check|ano|espriz}}, {{t-check|ano|espirt}}, {{t-check|ano|esperi}}, {{t-check|ano|spirit}}
+* Assamese: {{t-check|as|ভূত}}, {{t-check|as|ভূতুনী}}, {{t-check|as|অশৰীৰী}}
+* Azerbaijani: {{t-check|az|kabus}}, {{t+check|az|xəyal}}, {{t+check|az|kölgə}}, {{t-check|az|qarabasma}}
+* Belarusian: {{t-check|be|сцень}}
+* Cebuano: {{t-check|ceb|kalag}}
+* Corsican: {{t-check|co|fantasma}}, {{t-check|co|spettru}}, {{t-check|co|spiritu}}, {{t-check|co|spirdu}}, {{t-check|co|murtulone}}, {{t-check|co|mortulone}}, {{t-check|co|visione}}, {{t+check|co|anima}}, {{t-check|co|ombra}}
+* Cree: {{t-check|cr|cîpay}}
+* Guarani:
+*: Paraguayan Guarani: {{t-check|gug|póra}}, {{t+check|gug|ánga}}
+* Haitian Creole: {{t-check|ht|fantom}}
+* Ilocano: {{t-check|ilo|al-alia}}
+* Ilongot: {{t-check|ilk|kalag}}
+* Interlingua: {{t-check|ia|phantasma}}, {{t-check|ia|spectro}}, {{t-check|ia|spirito}}, {{t-check|ia|anima}}, {{t-check|ia|apparition}}
+* Macedonian: {{t-check|mk|духови}}
+* Malagasy: {{t+check|mg|matoatoa}}
+* Maricopa: {{t-check|mrc|ʼish nyoym}}
+* Mising: {{t-check|mrg|ui}}
+* Mongolian:
+*: Cyrillic: {{t+|mn|сүг}}, {{t|mn|хий үзэгдэл}}
+*: Mongolian script: {{t|mn|ᠰᠦᠭ}}, {{t|mn|ᠬᠡᠢ ᠦᠵᠡᠭᠳᠡᠯ}}
+* Old English: {{t+check|ang|gāst}} <!-- was "[[gast|gāst]]" -->, {{t-check|ang|cargást|alt=cargāst}} <!-- was "[[cargást|cargāst]]" -->, {{t-check|ang|dwimor}}, {{t-check|ang|egesgrīma}} <!-- was "[[egesgrima|egesgrīma]]" -->, {{t-check|ang|dēofolscīn}} <!-- was "[[deofolscin|dēofolscīn]]" -->, {{t-check|ang|gliderung}}, {{t-check|ang|scinn}}, {{t-check|ang|scinna}}, {{t-check|ang|scinnhīw}} <!-- was "[[scinnhiw|scinnhīw]]" -->, {{t-check|ang|grīma}} <!-- was "[[grima|grīma]]" - assumed inflected form or vocalised spelling; please verify if linking is acceptable. see [[User:Kephir/gadgets/xte#Translation_fixing]] -->, {{t-check|ang|becola}}, {{t-check|ang|becole}}
+* O'odham: {{qualifier|2}} {{t-check|ood|cukut}}
+* Piedmontese: {{t-check|pms|carcaveja}}, {{t-check|pms|fantasma}}, {{t-check|pms|spetr}}, {{t-check|pms|spìrit}}
+* Quechua: {{t-check|qu|kukuchi}}, {{t-check|qu|kuku}}, {{t-check|qu|manchachiku}}
+* Romanian: {{t+check|ro|fantomă}}, {{t+check|ro|stafie}}, {{t+check|ro|duh}}, {{t+check|ro|strigoi}}, {{t+check|ro|spirit}}
+* Scottish Gaelic: {{t-check|gd|tagradh}}, {{t-check|gd|taibhs}}, {{t-check|gd|taibhse}}, {{t-check|gd|tannas}}, {{t-check|gd|tannasg}}, {{t-check|gd|tàcharan}}, {{t-check|gd|fuathas}}
+* Serbo-Croatian: {{t+check|sh|avet}}, {{t+check|sh|duh}}, {{t+check|sh|utvara}}, {{t+check|sh|sablast}}, {{t+check|sh|fantom}}
+* Sorbian:
+*: Upper Sorbian: {{t-check|hsb|šerjenje}}, {{t-check|hsb|duch}}, {{t-check|hsb|zjewjenje}}, {{t-check|hsb|bobak}}
+* Tatar: {{t-check|tt|öräk}}
+* Turkmen: {{t+check|tk|arwah}}
+* Ute: {{qualifier|i}} {{t-check|ute|ɨ'nɨp}}
+* Uzbek: {{t+check|uz|ajina}}, {{t+check|uz|arvoh}}
+* Venetan: {{t-check|vec|fantàsma}}, {{t-check|vec|spètro}}, {{t-check|vec|spìrito}}, {{t+check|vec|ànema}}
+* Volapük: {{t+check|vo|späk}}, {{t+check|vo|lan}}
+* Welsh: {{t-check|cy|bwci|m}}, {{t-check|cy|bwgan|m}}, {{t+check|cy|drychiolaeth|f}}, {{t+check|cy|ysbryd|m}}
+{{trans-bottom}}
+
+====See also====
+{{col4|en
+|apparition
+|banshee
+|barghest
+|bogeyman
+|boggart
+|bogie
+|channelling
+|chimera
+|demon
+|doppelganger
+|draugr
+|duppy
+|ectoplasm
+|eidolon
+|exorcism
+|fantom
+|fetch
+|ghoul
+|haint
+|hallucination
+|haunt
+|illusion
+|incubus
+|lamia
+|larva
+|lemur
+|manes
+|mare
+|medium
+|mirage
+|necromancy
+|nightmare
+|phantasm
+|phantom
+|poltergeist
+|revenant
+|shade
+|shadow
+|soul
+|specter
+|spectre
+|spirit
+|Spiritism
+|spook
+|sprite
+|things that go bump in the night
+|vampire
+|visitant
+|wendigo
+|wight
+|will-o'-the-wisp
+|wraith
+|zombie
+}}
+
+===Adjective===
+{{en-adj|-}}
+
+# {{lb|en|AAVE|slang}} ''In the form'' '''be ghost''': not [[present#Adjective|present]] or [[involved#Adjective|involved]]; [[absent#Adjective|absent]], [[gone#Adjective|gone]].
+#* {{quote-book|en|year=2007|author=Abiola Abrams|title=Dare|page=296|passage=Thug held up a middle finger. "A'ight y'all. I'm '''ghost'''."}}
+#* {{quote-song|en|year=2019|title=Going Through It|album=w:[[Ignorance Is Bliss (Skepta album)|Ignorance Is Bliss]]|track=6|artist={{w|Skepta}}|passage=But I don't see no competition in the game and I'm pissing on it<br>If it ain't about the family, then I'm '''ghost''' and that's a promise}}
+
+====Translations====
+{{trans-see|not present or involved|absent|gone}}
+
+===Verb===
+{{en-verb}}
+
+# {{lb|en|transitive}}
+## {{lb|en|literary|poetic}}
+### Of a [[disembodied#Adjective|disembodied]] [[soul#Noun|soul]]: to appear (somewhere or to someone) in the [[form#Noun|form]] of an [[apparition]]; to [[haunt#Verb|haunt]].
+###* {{RQ:Shakespeare Antony and Cleopatra|II|6|line=1221|passage=since Julius Caesar, / Who at Philippi the good Brutus '''ghosted'''}}
+### To [[imbue]] (something) with a [[ghostlike|ghost-like]] [[effect#Noun|effect]] or [[hue]].
+###* {{RQ:Lindsay Age of Consent|year=1962|page=32|passage=It spread slowly up from the sea-rim, a welling upwards of pure white light, '''ghosting''' the beach with silver and drawing the grey bastions of sandstone out of formless space.}}
+## {{lb|en|by extension|figurative}}
+### To [[continuously]] [[cause#Verb|cause]] (someone or something) [[trouble#Verb|trouble]]; specifically, to continuously be in the [[thought#Noun|thoughts]] of (someone) in a [[disturbing#Adjective|disturbing]] [[manner#Noun|manner]]; to [[perturb]], to [[trouble#Verb|trouble]].
+### {{lb|en|slang}} To [[kill#Verb|kill]] (someone).
+###* {{quote-book|en|year=2000|title=Pitch Black (film)|author=Jim Wheat; Ken Wheat; David Twohy|page=|isbn=|passage=My recommendation: Do me. Don't take the chance that I'll get shiv-happy on your wannabe ass. '''Ghost''' me, Riddick. Would if I were you. Though I notice he tried to '''ghost''' my ass. When he shot up that stranger instead.}}
+###* {{quote-book|en|year=2004|title=The Chronicles of Riddick (film)|author=Jim Wheat; Ken Wheat; David Twohy|page=|isbn=|passage=He just '''ghosted''' two guys, and I never even saw him. Plan was to clean the bank, '''ghost''' the mercs, break wide through the tunnel.}}
+###* {{quote-book|en|year=2013|title=Riddick (film)|author=Jim Wheat; Ken Wheat; David Twohy|page=|isbn=|passage=This may come as a shock to you, Johns, but I didn't '''ghost''' your son. He seemed set on killin' himself. Diaz was gonna take the nodes for himself and '''ghost''' me. He was gonna leave you out here alone.}}
+###* {{quote-av|en|date=2017-09-28|author=Josh Corbin|actor=Edi Gathegi|role=Ronald Dacey|title=Start Up|season=2|number=6|time=37:03|passage=RONALD: ”They tried to '''ghost''' your girl Isabel right here”. WES CHANDLER (played by {{w|Ron Perlman}}): ”Tried to ‘'''ghost'''’ her?” RONALD: ”Merk. 86. Put her down in the dirt. You feel me?”}}
+### {{lb|en|computing}}
+#### {{lb|en|graphical user interface}} To [[gray out]] (a [[visual#Adjective|visual]] [[element#Noun|element]]) to [[indicate]] that it is [[unavailable#Adjective|unavailable]].
+####* {{quote-book|en|year=1991|title=Amiga User Interface Style Guide|page=76|passage=Whenever a menu or menu item is inappropriate or unavailable for selection, it should be '''ghosted'''. Never allow the user to select something that does nothing in response.}}
+#### {{lb|en|Internet}} To [[forcibly]] [[disconnect#Verb|disconnect]] (an [[IRC]] [[user]]) who is [[use#Verb|using]] one's [[reserved#Adjective|reserved]] [[nickname#Noun|nickname]].
+####* {{quote-newsgroup|en|year=2001|author=Luke|title=to leave (vb.): Hurg [OT]|newsgroup=alt.games.lucas-arts.monkey-island|passage=I'm so untechnical that I once '''ghosted''' a registered IRC nick and then tried to identify myself to NickServ with the valid password before actually changing my nick to the aforementioned moniker.}}
+### {{lb|en|chiefly|social media|slang}} To [[stop#Verb|stop]] [[communicate#Verb|communicating]] with (someone) on [[social media]], through [[text message]]s, etc., without [[explanation]], especially as a [[way#Noun|way]] of [[end#Verb|ending]] a [[relationship]]; hence, to end a relationship with (someone) by stopping all [[communication]] without explanation.
+###* {{RQ:Guardian|date=15 October 2015|title=Why is it so hard to go from chatting on Tinder to meeting up in real life?|url=http://www.theguardian.com/lifeandstyle/2015/oct/15/swipe-right-ask-eva-tinder-meeting-in-real-life|passage=I've recently been trying out Tinder, and while I match with people and even chat with them everything seems to be going well, but whenever I bring up meeting IRL, they are quick to '''ghost''' me.|archiveurl=https://web.archive.org/web/20160824122124/https://www.theguardian.com/lifeandstyle/2015/oct/15/swipe-right-ask-eva-tinder-meeting-in-real-life}}
+###* {{quote-web|en|date=21 March 2016|author=Allison P. Davies|title=What I Learned Tindering My Way Across Europe|work=Travel + Leisure|archiveurl=https://web.archive.org/web/20180106173821/http://www.travelandleisure.com/articles/tinder-while-you-travel|archivedate=2018-01-06|passage=By 6 p.m., I had a list of restaurants to try from Hamish, a chef who couldn't meet, a follow-up from Adam ("I've never seen a room at the Ace...."), and an offer from Agoraphobic Paul to come over and "have a joint and a cuddle." I'd confirmed a walking tour of Greenwich from Max, who '''ghosted'''.}}
+###* {{RQ:Guardian|date=26 September 2017|author=Judith Duportail|title=I asked Tinder for my data. It sent me 800 pages of my deepest, darkest secrets|url=https://www.theguardian.com/technology/2017/sep/26/tinder-personal-data-dating-app-messages-hacked-sold|passage=Tinder knows me so well. It knows the real, inglorious version of me who copy-pasted the same joke to match 567, 568, and 569; who exchanged compulsively with 16 different people simultaneously one New Year's Day, and then '''ghosted''' 16 of them.|archiveurl=https://web.archive.org/web/20180321181715/https://www.theguardian.com/technology/2017/sep/26/tinder-personal-data-dating-app-messages-hacked-sold}}
+###* {{quote-book|en|author=w:Ling Ma|isbn=9780374261597|chapter=17|title=Severance|year=2018|passage=He had texted, called, and emailed a bunch since then. I hadn't meant to '''ghost''', but it was just easier not to deal with it.}}
+### {{lb|en|chiefly|UK|law enforcement}} To [[transfer#Verb|transfer]] (a [[prisoner]]) to another [[prison#Noun|prison]], usually without [[first#Adverb|first]] [[inform#Verb|informing]] the prisoner.
+###* {{quote-book|en|year=2020|author=Jamie Bennett; Victoria Knight|title=Prisoners on Prison Films|page=26|passage=His power base, however, is undermined by him being constantly, “'''ghosted'''”, or moved from prison to prison.}}
+## {{synonym of|en|ghostwrite|t=to [[write#Verb|write]] (a [[literary]] [[work#Noun|work]] or [[speech#Noun|speech]]), or [[produce#Verb|produce]] (an [[artistic#Adjective|artistic]] work)), in the [[place#Noun|place]] of someone}}; also, to [[carry out]] (an artistic [[performance]]) in the place of someone.
+##* '''1955''', ''Saturday Review'' (volume 38, part 2, page 27)
+##*: Here's how it went: Larry Parks as elderly Al Jolson was watching Larry Parks playing young Al Jolson in the ''first'' movie — in other words, Parks '''ghosting''' for Parks. At the same time, Jolson himself was '''ghosting''' the voices for both of them.
+##* {{RQ:Bellow Humboldt's Gift|year=1976|page=41|passage=Well, you wrote a few books, you wrote a famous play, and even that was half '''ghosted'''.}}
+##* {{quote-book|en|year=1999|title=The Golden Age of Musicals|page=50|passage=One of the few performers to triumph over '''ghosting''' was Ava Gardner in Freed's ''Show Boat'' (1951). Not only does she lip-synch with breathtaking accuracy, her performance gives the cotton-candy production its only underpinning of realism.}}
+##* {{RQ:Guardian|date=9 March 2014|author=Elizabeth Day|title=Is the LRB the best magazine in the world?|url=http://www.theguardian.com/books/2014/mar/09/london-review-books-lrb-best-magazines-world-mary-kay-wilmers|passage=The current issue carries an extraordinary 26,000-word piece by Andrew O'Hagan on his failed attempt to '''ghost''' the WikiLeaks founder Julian Assange's memoir, which was trending on Twitter before copies even hit the news-stands.|archiveurl=https://web.archive.org/web/20261017043528/https://www.theguardian.com/books/2014/mar/09/london-review-books-lrb-best-magazines-world-mary-kay-wilmers|archivedate=17 October 2026}}
+# {{lb|en|intransitive}}
+## To [[appear]] [[suddenly]] or [[move#Verb|move]] like a disembodied soul; specifically {{lb|en|often|sports}}; ''also'' {{lb|en|transitive|dated}} ''followed by the [[dummy subject]]'' '''[[it#Pronoun|it]]''': to move [[easily]] and [[quietly]] without anyone [[notice#Verb|noticing]]; to [[slip#Verb|slip]].
+##* {{quote-journal|en|date=September 24, 2011|author=David Ornstein|title=Arsenal 3 - 0 Bolton|work=BBC Sport|url=http://news.bbc.co.uk/sport2/hi/football/14958156.stm|passage=Arsenal came into the match under severe pressure and nerves were palpable early on as Pratley was brilliantly denied by Szczesny after '''ghosting''' in front of Kieran Gibbs|archiveurl=https://web.archive.org/web/20111128154522/http://news.bbc.co.uk/sport2/hi/football/14958156.stm|archivedate=28 November 2011}}
+##* {{quote-book|en|title=In the Dark Backyard|author=Mark Harnden|year=2011|page=59|isbn=1847478379|passage=At the flank of the main stage, I took root for an hour, until a female form '''ghosted''' in front of me that I recognised from university two years before.}}
+##* {{quote-book|en|title=Bitter Seeds|author=Ian Tregillis|year=2012|isbn=1405514531|passage=He '''ghosted''' through the door. It clanged a few seconds later as his pursuer pounded on it.}}
+## ''Followed by'' '''[[for]]''': {{synonym of|en|ghostwrite|t=to write a literary work or speech, or produce an artistic work, in the place of someone|nocap=1}}; also, to carry out an artistic performance in the place of someone.
+## {{lb|en|nautical}} Of a [[sailing vessel]]: to [[sail#Verb|sail]] [[seemingly]] with very little or no [[wind#Noun|wind]].
+##* {{quote-book|en|title=Unseen City|author=Nathanael Johnson|year=2016|isbn=9781623363857|page=192|passage=They move without any visible sign of movement, like a wakeless ship '''ghosting''' over the water.}}
+## {{lb|en|obsolete}} ''Apparently only in the [[writing#Noun|writings]] of the [[Dutch#Adjective|Dutch]]-[[English#Adjective|English]] [[physician]] {{w|Gideon Harvey}} ({{circa2|1636–1640|short=1}}&nbsp;– ''c.'' 1700–1702)'': to [[die#Verb|die]], to [[expire]].
+
+====Derived terms====
+* {{l|en|ghoster}}
+* {{l|en|ghosting|pos=adjective, noun}}
+
+====Translations====
+{{trans-see|(''transitive'') of a disembodied soul: to appear (somewhere or to someone) in the form of an apparition|haunt}}{{multitrans|data=
+
+{{trans-top|(''transitive'') to imbue (something) with a ghost-like effect or hue}}
+* Finnish: {{t|fi|[[saada]] [[kumottaa|kumottamaan]]}}
+* French: {{t-needed|fr}}
+{{trans-bottom}}
+
+{{trans-see|(''transitive'') to continuously cause (someone or something) trouble; to continuously be in the thoughts of (someone) in a disturbing manner|perturb|trouble}}
+{{trans-see|(''transitive'') to kill (someone)|kill}}
+{{trans-see|(''transitive'') to gray out (a visual element) to indicate that it is unavailable|gray out}}
+
+{{trans-top|(''transitive'') to forcibly disconnect (an IRC user) who is using one’s reserved nickname}}
+* Finnish: {{t|fi|[[katkaista]] [[kummitteleva]] [[käyttäjä]]}}
+* French: {{t-needed|fr}}
+{{trans-bottom}}
+
+{{trans-top|(''transitive'') to stop communicating with (someone) on social media, though text messages, etc., without explanation, especially as a way of ending a relationship; to end a relationship with (someone) by stopping all communication without explanation}}
+* Chinese:
+*: Mandarin: {{t+|cmn|弧|tr=hú}}, {{t|cmn|已讀不回|tr=yǐdúbùhuí}}, {{t|cmn|玩消失|tr=wánxiāoshī}}
+* Finnish: {{t|fi|[[lopettaa]] [[yhteydenpito]]}}, {{t|fi|ghostata}} {{q|slang}}
+* French: {{t+|fr|ghoster}}
+* Georgian: {{t|ka|გოსთავს}} {{q|colloquial}}, {{t|ka|დაგოსთავს}} {{q|colloquial}}
+* German: {{tt+|de|ghosten}}
+* Hungarian: ({{tt|hu|szó nélkül}}/{{tt+|hu|nyomtalanul}}) {{tt|hu|ghostingol}}, {{tt|hu|ghostol}}, {{tt+|hu|eltűnik}}, {{tt+|hu|felszívódik}}, {{tt|hu|kámforrá válik}}, {{tt+|hu|köddé válik}}, {{tt+|hu|lelép}}
+* Italian: {{t|it|ghostare}}
+* Malay: {{t+|ms|palau}} {{q|slang}}
+* Polish: {{t|pl|ghostować}}
+* Portuguese: {{t|pt|[[dar]] [[vácuo]]}}, {{t|pt|[[deixar]] [[no]] [[vácuo]]}}
+* Spanish: {{t|es|''ghostear''}}, {{t|es|[[cortar]] [[toda]] [[comunicación]] [[con]]}}, {{t|es|[[ignorar]] [[completa]] [[y]] [[repentinamente]]}}, {{t|es|descontactar}}
+{{trans-bottom}}
+
+{{trans-top|(''transitive'') to transfer (a prisoner) to another prison, usually without first informing the prisoner}}
+* Finnish: {{t|fi|[[siirtää]] [[toinen|toiseen]] [[vankila]]an}}
+* French: {{t-needed|fr}}
+{{trans-bottom}}
+
+{{trans-see|(''transitive, intransitive'') ''synonym of'' ghostwrite|ghostwrite}}
+
+{{trans-top|(''transitive'') to carry out (an artistic performance) in the place of someone; (''intransitive'') to carry out an artistic performance in the place of someone}}
+* Finnish: {{t+|fi|sijaistaa}}
+* French: {{t-needed|fr}}
+{{trans-bottom}}
+
+{{trans-top|(''intransitive'') to appear suddenly or move like a disembodied soul}}
+* Finnish: {{t+|fi|kummitella}}
+* French: {{t-needed|fr}}
+{{trans-bottom}}
+
+{{trans-see|(''intransitive'') to move easily and quietly without anyone noticing|slip}}
+
+{{trans-top|(''intransitive'') of a sailing vessel: to sail seemingly with very little or no wind}}
+* Finnish: {{t|fi|[[ajautua]] [[tyyni|tyynessä]]}}
+* French: {{t-needed|fr}}
+}}
+{{trans-bottom}}
+
+===References===
+{{reflist}}
+
+===Further reading===
+* {{pedia}}
+* {{pedia|ghost (disambiguation)}}
+
+===Anagrams===
+* {{anagrams|en|a=ghost|Goths|gosht|goths}}
+
+{{c|en|Afterlife|Characters from folklore|Crime|Death|Ghosts|Horror|Mythological creatures|Occult|People|Prison|Religion|Stock characters|Supernatural}}

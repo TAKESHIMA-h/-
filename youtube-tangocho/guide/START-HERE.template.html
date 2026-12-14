@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube 単語帳 ― はじめにお読みください</title>
+<style>
+  :root { color-scheme: light; }
+  body {
+    margin: 0; background: #f1f3f4; color: #202124;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    font-size: 16px; line-height: 1.8;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .lead { color: #5f6368; margin: 0 0 24px; }
+  h2 { font-size: 20px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 32px; height: 32px; border-radius: 50%; background: #d93025; color: #fff; font-size: 16px;
+  }
+  .time { color: #5f6368; font-size: 14px; font-weight: normal; margin-left: auto; }
+  .card { background: #fff; border-radius: 14px; padding: 22px 26px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(60,64,67,.2); }
+  ol { padding-left: 1.4em; margin: 8px 0 0; }
+  li { margin: 6px 0; }
+  b, .ui { font-weight: 700; }
+  .ui { background: #e8f0fe; color: #174ea6; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  kbd {
+    font-family: inherit; font-size: 14px; background: #f8f9fa; border: 1px solid #dadce0;
+    border-bottom-width: 2px; border-radius: 5px; padding: 0 6px;
+  }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 14px; background: #f1f3f4; border-radius: 4px; padding: 0 4px; }
+  .point { background: #fef7e0; border-left: 4px solid #f9ab00; border-radius: 6px; padding: 10px 14px; margin: 12px 0 4px; }
+  .safe { background: #e6f4ea; border-left: 4px solid #34a853; border-radius: 6px; padding: 10px 14px; margin: 12px 0 4px; }
+  .copy-row { display: flex; align-items: center; gap: 12px; margin: 12px 0 8px; flex-wrap: wrap; }
+  button {
+    padding: 10px 20px; border: none; border-radius: 8px; background: #d93025; color: #fff;
+    font: 700 15px/1 inherit; font-family: inherit; cursor: pointer;
+  }
+  button:hover { background: #b3261e; }
+  #copied { color: #188038; font-weight: 700; }
+  details summary { cursor: pointer; color: #5f6368; font-size: 14px; }
+  pre {
+    max-height: 260px; overflow: auto; background: #202124; color: #e8eaed; border-radius: 8px;
+    padding: 12px 14px; font-size: 12px; line-height: 1.5;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 8px; }
+  th, td { border: 1px solid #dadce0; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #3c4043; color: #fff; font-weight: 700; white-space: nowrap; }
+  td.nowrap { white-space: nowrap; }
+  td .sub { color: #5f6368; font-size: 13px; }
+  td .slang { color: #8e24aa; font-size: 13px; }
+  .faq dt { font-weight: 700; margin-top: 14px; }
+  .faq dd { margin: 2px 0 0 0; }
+  .small { color: #5f6368; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📚 YouTube 単語帳</h1>
+  <p class="lead">YouTube で選んだ英単語を <kbd>Alt</kbd> + <kbd>E</kbd> で Google スプレッドシートに保存する道具です。<br>
+  最初の準備は1回だけ（15〜20分くらい）です。上から順番に進めてください。</p>
+
+  <!-- ステップ1 -->
+  <section class="card">
+    <h2><span class="num">1</span>スプレッドシートを作る<span class="time">2分</span></h2>
+    <ol>
+      <li>Google にログインした状態で、<a href="https://sheets.new" target="_blank" rel="noopener">https://sheets.new</a> を開く<br>
+        → 新しいスプレッドシートができます。</li>
+      <li>左上の <span class="ui">無題のスプレッドシート</span> をクリックして、名前を <b>YouTube単語帳</b> などに変える</li>
+    </ol>
+  </section>
+
+  <!-- ステップ2 -->
+  <section class="card">
+    <h2><span class="num">2</span>プログラムを貼り付ける<span class="time">3分</span></h2>
+    <ol>
+      <li>スプレッドシートの上のメニューで <span class="ui">拡張機能</span> → <span class="ui">Apps Script</span> を押す<br>
+        → 新しいタブでプログラムを書く画面が開きます。</li>
+      <li>最初から書いてある <code>function myFunction() { … }</code> を全部消す<br>
+        <span class="small">（文字の上をクリック → <kbd>Ctrl</kbd> + <kbd>A</kbd> で全部選ぶ → <kbd>Delete</kbd>。Mac は <kbd>⌘</kbd> + <kbd>A</kbd>）</span></li>
+      <li>下の <b>「コードをコピー」</b> を押して、さっきの画面に貼り付ける（<kbd>Ctrl</kbd> + <kbd>V</kbd>。Mac は <kbd>⌘</kbd> + <kbd>V</kbd>）</li>
+      <li>上の 💾（プロジェクトを保存）を押す（<kbd>Ctrl</kbd> + <kbd>S</kbd> でもOK）</li>
+    </ol>
+    <div class="copy-row">
+      <button id="copy" type="button">コードをコピー</button>
+      <span id="copied" hidden>✓ コピーしました。貼り付けてください</span>
+    </div>
+    <details>
+      <summary>コードの中身を見る（コピーボタンがうまく動かないときは、ここを全部選んでコピー）</summary>
+      <pre><code id="code">__CODE_GS__</code></pre>
+    </details>
+  </section>
+
+  <!-- ステップ3 -->
+  <section class="card">
+    <h2><span class="num">3</span>準備のプログラムを1回動かす<span class="time">3分</span></h2>
+    <ol>
+      <li>上の <span class="ui">▷ 実行</span> の右に <b>setup</b> と出ているのを確かめて、<span class="ui">▷ 実行</span> を押す</li>
+      <li><span class="ui">承認が必要です</span> と出たら <span class="ui">権限を確認</span> → 自分の Google アカウントを選ぶ</li>
+      <li><span class="ui">このアプリは Google で確認されていません</span> と出たら、左下の <span class="ui">詳細</span> → いちばん下の <span class="ui">（プロジェクト名）（安全ではないページ）に移動</span> を押す</li>
+      <li>許可の画面で <span class="ui">許可</span>（または <span class="ui">続行</span>）を押す。チェックボックスが出たら <span class="ui">すべて選択</span> にチェックしてから押す</li>
+      <li>画面の下に <b>「実行完了」</b> と出たらOK。スプレッドシートのタブに戻ると、<b>「目次」</b> シートができています</li>
+    </ol>
+    <div class="safe">
+      <b>「安全ではない」と出ても大丈夫です。</b> 自分で貼り付けたプログラムなので、Google の審査を受けていない、という意味です。
+      このプログラムが使うのは「このスプレッドシート」「Google 翻訳」「英語の辞書（Wiktionary）」だけです。
+    </div>
+  </section>
+
+  <!-- ステップ4 -->
+  <section class="card">
+    <h2><span class="num">4</span>スプレッドシートの「受付窓口」を作る（デプロイ）<span class="time">3分</span></h2>
+    <ol>
+      <li>右上の青い <span class="ui">デプロイ</span> → <span class="ui">新しいデプロイ</span></li>
+      <li>左上の <span class="ui">種類の選択</span> の横の ⚙ → <span class="ui">ウェブアプリ</span></li>
+      <li>次のように設定する
+        <ul>
+          <li>説明：なんでもOK（例：単語帳）</li>
+          <li>次のユーザーとして実行：<b>自分</b></li>
+          <li>アクセスできるユーザー：<b>全員</b> ← ここが大事です</li>
+        </ul>
+      </li>
+      <li><span class="ui">デプロイ</span> を押す（もう一度許可を求められたら、ステップ3と同じように許可）</li>
+      <li><b>ウェブアプリ</b> の下に出る URL（<code>https://script.google.com/macros/s/……/exec</code>）の <span class="ui">コピー</span> を押して、<span class="ui">完了</span></li>
+    </ol>
+    <div class="point">
+      「全員」にしても、この URL を知らない人は使えません。さらに、最初につないだあなたの拡張機能以外からは書き込めないようにしてあります。
+      <b>URL は人に教えないでください。</b>
+    </div>
+  </section>
+
+  <!-- ステップ5 -->
+  <section class="card">
+    <h2><span class="num">5</span>Chrome に拡張機能を入れる<span class="time">3分</span></h2>
+    <ol>
+      <li>このファイルと同じ場所にある <b>extension</b> フォルダを、消さない場所に置く（例：「ドキュメント」の中）<br>
+        <span class="small">Chrome はこのフォルダから読み込むので、あとで消したり動かしたりしないでください。</span></li>
+      <li>Chrome のアドレス欄に <code>chrome://extensions</code> と入れて開く<br>
+        <span class="small">（Edge の場合は <code>edge://extensions</code>）</span></li>
+      <li>右上の <span class="ui">デベロッパー モード</span> をオンにする<br>
+        <span class="small">（Edge の場合は左側の <span class="ui">開発者モード</span>）</span></li>
+      <li><span class="ui">パッケージ化されていない拡張機能を読み込む</span> を押して、<b>extension</b> フォルダを選ぶ<br>
+        <span class="small">（Edge の場合は <span class="ui">展開して読み込み</span>）</span></li>
+      <li>設定画面が自動で開くので、ステップ4でコピーした URL を貼り付けて <span class="ui">保存してテスト</span><br>
+        → <b>「✓ つながりました！」</b> と出たら準備完了です 🎉</li>
+    </ol>
+    <p class="small">設定画面は、右上のパズルのピース 🧩 → <b>YouTube 単語帳</b> を押すと、いつでも開けます（📌 を押すと、いつも表示されます）。</p>
+  </section>
+
+  <!-- 使い方 -->
+  <section class="card">
+    <h2>▶ 使い方</h2>
+    <ol>
+      <li>YouTube で動画を開く（準備の前から開いていたページは、再読み込み <kbd>F5</kbd> してください）</li>
+      <li>動画の下の説明欄を開いて <span class="ui">文字起こしを表示</span> を押す → 右側に字幕の一覧が出る<br>
+        <span class="small">（説明欄に見当たらないときは、動画の下の <span class="ui">…</span> の中にあることもあります）</span></li>
+      <li>わからない単語を <b>ダブルクリック</b>（2〜6語の熟語はドラッグで選ぶ）</li>
+      <li><kbd>Alt</kbd> + <kbd>E</kbd> を押す（Mac は <kbd>option</kbd> + <kbd>E</kbd>）</li>
+      <li>右下に <b>「✓ 保存しました」</b> と意味が出て、スプレッドシートに1行増えます</li>
+    </ol>
+    <p class="small">・字幕の一覧の単語をクリックすると、動画がその場面に戻ります。これは YouTube のふつうの動きです。<br>
+      ・キーの代わりに、選んだ単語を右クリック → <span class="ui">単語帳に保存</span> でも保存できます。<br>
+      ・動画の上に出る字幕はダブルクリックすると全画面になってしまうので、右側の一覧で選ぶのがおすすめです。</p>
+  </section>
+
+  <!-- 見方 -->
+  <section class="card">
+    <h2>📖 スプレッドシートの見方</h2>
+    <p>動画1本につきシート（タブ）が1枚できます。いちばん上にタイトルと動画へのリンク、その下に単語が<b>動画の流れの順</b>で並びます。</p>
+    <table>
+      <tr><th>単語</th><th>意味</th><th>動画の中の文と訳</th><th>場面</th><th>回数</th><th>検索</th></tr>
+      <tr>
+        <td><b>salty</b></td>
+        <td>塩辛い<br><span class="slang">💬スラング：イライラしている、怒っている…</span></td>
+        <td>He's still salty about losing the game.<br><span class="sub">彼は試合に負けたことにまだ腹を立てている。</span></td>
+        <td class="nowrap">▶ 5:02</td><td>1</td><td>🔍</td>
+      </tr>
+    </table>
+    <ul>
+      <li><b>💬スラング</b>：英語の辞書にスラング・くだけた意味が載っていたときだけ出ます。</li>
+      <li><b>▶ 場面</b>：押すと、その単語が出てきた時間から動画が始まります。</li>
+      <li><b>回数</b>：同じ動画で同じ単語をもう一度保存すると増えます。数字が大きいのは「何度も忘れる単語」です。</li>
+      <li><b>🔍</b>：意味がしっくりこないときに押すと、「（単語） スラング 意味」で Google 検索します。</li>
+      <li><b>目次</b> シート：動画の一覧です。動画名を押すと、その動画のシートに移動します。</li>
+    </ul>
+    <p class="small">表示例の訳は見本です。実際の訳は Google 翻訳で作られます。</p>
+  </section>
+
+  <!-- 困ったとき -->
+  <section class="card faq">
+    <h2>🛟 困ったとき</h2>
+    <dl>
+      <dt>Alt + E を押しても何も出ない</dt>
+      <dd>YouTube のページを再読み込み（<kbd>F5</kbd>）してください。それでもだめなら、右クリック → 「単語帳に保存」を試してください。</dd>
+
+      <dt>「まだ設定が終わっていません」と出る</dt>
+      <dd>お知らせを押すと設定画面が開きます。ステップ4の URL を貼って「保存してテスト」を押してください。</dd>
+
+      <dt>「アクセスできるユーザーが全員になっているか確認」と出る</dt>
+      <dd>ステップ4で「アクセスできるユーザー」を「全員」にしてデプロイし直してください（<span class="ui">デプロイ</span> → <span class="ui">デプロイを管理</span> → ✏️ → 変更 → <span class="ui">デプロイ</span>）。</dd>
+
+      <dt>「別の拡張機能とつながっています」と出る</dt>
+      <dd>拡張機能を入れ直したときに出ます。スプレッドシートの上のメニュー <span class="ui">単語帳</span> → <span class="ui">拡張機能とつなぎ直す</span> を押してから、設定画面で「保存してテスト」を押してください。</dd>
+
+      <dt>💬スラング が出ない</dt>
+      <dd>辞書にスラングの意味が載っていない単語では出ません。辞書のサイトが混んでいるときも、出ないことがあります（その場合も単語と訳は保存されます）。🔍 で調べてください。</dd>
+
+      <dt>新しい版のコードをもらったとき</dt>
+      <dd>ステップ2と同じようにコードを貼り直して保存 → <span class="ui">デプロイ</span> → <span class="ui">デプロイを管理</span> → ✏️ → バージョンを <span class="ui">新バージョン</span> にして <span class="ui">デプロイ</span>。URL は変わらないので、拡張機能の設定はそのままで大丈夫です。</dd>
+    </dl>
+    <p class="small">保存した単語と文は、訳すために Google 翻訳に、スラングを調べるために英語の辞書（Wiktionary）に送られます。</p>
+  </section>
+</main>
+<script>
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = document.getElementById('code').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    document.getElementById('copied').hidden = false;
+  });
+</script>
+</body>
+</html>

@@ -17,3 +17,6 @@ yarn-error.log*
 .DS_Store
 .vscode/
 .idea/
+
+# YouTube 単語帳の配布用 zip（tools/build.mjs で作る）
+youtube-tangocho/dist/

@@ -1,0 +1,300 @@
+==English==
+
+===Etymology===
+{{PIE word|en|sḗh₂l}}
+{{etymon|en|:inh|enm:salty|tree=1|text=+}} Equivalent to {{suffix|en|salt|y}}.
+
+Compare {{cog|stq|soaltig|t=salty}}, {{cog|fy|sâltich|t=salty}}, {{cog|nl|zoutig|t=salty}}, {{cog|nds-de|soltig|t=salty}}, {{cog|de|salzig|t=salty}}.
+
+{{sense|coarse; irritated, annoyed}} Referencing the sharp, 'spicy' flavor of salt.
+{{sense|indignant}} Perhaps implying the person is a crybaby, shedding salty tears, or derived from the preceding.
+
+===Pronunciation===
+* {{IPA|en|/ˈsɒlti/|/ˈsɔːlti/|a=RP}}
+* {{IPA|en|/ˈsɔlti/|a=US,non-cot-caught}}
+* {{IPA|en|/sɑlti/|a=US,cot-caught}}
+* {{IPA|en|/ˈsɔlte/|a=Scotland}}
+* {{audio|en|En-au-salty.ogg|a=AU}}
+* {{rhymes|en|ɒlti|s=2}}
+
+===Adjective===
+{{en-adj|er}}
+
+# [[taste|Tasting]] of [[salt]].
+#* {{RQ:Wired|date=May 16 2018|author=Adam Rogers|url=https://www.wired.com/story/the-fundamental-nihilism-of-yanny-vs-laurel/|title=The Fundamental Nihilism of Yanny vs. Laurel
+|passage=A few types of molecules get sensed by receptors on the tongue. Protons coming off of [[acid]]s ping receptors for "[[sour]]." [[sugar|Sugars]] get received as "[[sweet]]." {{cap|bitter}}, '''salty''', and the [[proteinaceous]] flavor [[umami]] all set off their own neural cascades.|archiveurl=https://web.archive.org/web/20260827200250/https://www.wired.com/story/the-fundamental-nihilism-of-yanny-vs-laurel/|archivedate=27 August 2026}}
+# Containing [[salt]].
+#* {{quote-book|en|year=1957|title=Americas (English Ed.)
+|passage=At Zipaquirá, the '''salty''' ore is taken from the mine in chunks, then thrown into large tanks of water, where the salt is dissolved out. The resulting brine is drawn off into pipelines, containers, or tank trucks and sold {{...}}}}
+#* {{quote-book|en|year=2008|author=Günter Grass|translator=Michael Henry Heim|title=Peeling the Onion|page=223|publisher=Houghton Mifflin Harcourt|isbn=9780156035347
+|passage=My job was to couple the dumpers, full or empty, then uncouple them at the main shaft, and to open and close the weather door on the trip to the roof galleries, where the '''salty''' ore was dynamited and broken down.}}
+# {{lb|en|figuratively|of language}} {{cap|coarse}}; [[provocative]]; [[earthy]].
+#* {{quote-book|en|year=1962|author=William Henry Davenport|title=The Good Physician: A Treasury of Medicine
+|passage=In the following piece she has some characteristically '''salty''' things to say about what happens when law and medicine meet.}}
+#* {{quote-book|en|year=2010|author=R. Tripp Evans|title=Grant Wood: A Life|publisher=Knopf|isbn=9780307266293|page=201
+|passage=(In characteristically '''salty''' fashion, Sara admits: “I was no doubt a horrible little bitch&quot; at this age.)}}
+#* {{RQ:en:New York Times|author=Justin Driver|title=A Cheerleader Lands an F on Snapchat, but a B+ in Court|date=2021-06-24|url=https://www.nytimes.com/2021/06/24/opinion/supreme-court-cheerleader-brandi-levy-free-speech.html|passage=The court might have been tempted to construe the First Amendment as too momentous — too consequential — to vindicate a disappointed teenager’s '''salty''' outburst after being cut from the varsity cheer squad.|archiveurl=https://web.archive.org/web/20250813225129/https://www.nytimes.com/2021/06/24/opinion/supreme-court-cheerleader-brandi-levy-free-speech.html|archivedate=13 August 2025}}
+#* {{RQ:en:New York Times|author=Michelle Goldberg|title=What Fox News Says When You’re Not Listening|date=2023-02-17|url=https://www.nytimes.com/2023/02/17/opinion/fox-news-dominion.html|passage=Sometimes hosts are a little '''saltier''' when the cameras aren’t rolling, but I don’t recall ever hearing any daylight between the views they express on-air and off.|archiveurl=https://web.archive.org/web/20250102131930/https://www.nytimes.com/2023/02/17/opinion/fox-news-dominion.html|archivedate=2 January 2025}}
+# {{lb|en|figuratively}} Experienced, especially used to indicate a veteran of the naval services; [[salty dog]] (from salt of the sea).
+#* {{RQ:Mitchell Cloud Atlas|passage=There's a sailor's tavern at the end of the street where I could find companionship if I chose (one catches '''salty''' boys going in and out at any hour) but only music matters to me now.}}
+#* {{RQ:Guardian|url=http://www.theguardian.com/film/filmblog/2015/mar/12/the-film-that-makes-me-cry-local-hero|title=The film that makes me cry: Local Hero|date=2015-03-12|author=Bill Mann|passage=Plus bits of business involving a '''salty''' Russian seafarer and overflying warplanes.|archiveurl=https://web.archive.org/web/20261018072645/https://www.theguardian.com/film/filmblog/2015/mar/12/the-film-that-makes-me-cry-local-hero|archivedate=18 October 2026}}
+# {{lb|en|slang}} [[irritated|Irritated]], [[annoyed]], [[angry]], [[bitter]], especially out of resentment, intolerance, or hatred.
+#* {{RQ:Mezzrow Blues|page=61|passage=Ray and Fuzzy were '''salty''' with our unhip no-playing piano player, because she broke time on the piano so bad that the strings yelled whoa to the hammers.}}
+#* {{quote-book|en|year=1969|author=Iceberg Slim|title=Pimp: The Story of My Life|publisher=Holloway House Publishing|page=162
+|passage=I want to beg your pardon for making you '''salty''' that night.}}
+#* {{quote-book|en|year=2004|author=J. Ransom|title=Colla'd Greens Fuh-ya Soul|isbn=9780595310401|page=39
+|passage=Misery can make you blame everybody else for your '''salty''' attitude. You think people just don&#39;t get where you&#39;re coming from. How can so many people be so stupid, you think. Well, your misery is very likely self-inflicted.}}
+#* {{quote-book|en|year=2021|author=SB Akshobhya|title=The Panipuri Crimes|publisher=Sristhi Publishers & Distributors|isbn=9789390441228
+|passage="I regret being '''salty''' and bitchy towards you most of the time. Yesterday&#39;s offence is unforgivable, but can you forgive me for the day-to-day bickering in the past?” “Would you even care? Especially if you had not been caught outright{{...}}"}}
+# {{senseid|en|linguistics}}{{lb|en|linguistics}} Pertaining to the [[Sardinian]] language and those dialects of [[Catalan]], spoken in the [[Balearic]] Islands and along the coast of [[Catalonia]], that use definitive articles descended from the Latin {{m|la|ipse||self}} instead of the Latin {{m|la|ille||that}}.
+
+====Coordinate terms====
+* {{sense|irritated attitude}} {{l|en|saltyback}}
+
+====Derived terms====
+{{col|en|nonsalty|oversalty|saltyish|supersalty|unsalty| {{sense|experienced sailor}} {{l|en|salty dog}}|{{sense|taste}} {{l|en|salty licorice}}, {{l|en|salty liquorice}}, {{l|en|saltiness}}| {{sense|other}} {{l|en|jump salty}}, {{l|en|salty tooth}}, {{l|en|saltily}}, {{l|en|saltiness}}|salty plum}}
+
+====Related terms====
+{{col|en
+|sea-salty,sea salty
+}}
+
+====Translations====
+{{trans-top|tasting of salt}}
+* Albanian: {{t+|sq|kripur|alt=i kripur}}
+* Arabic: {{t|ar|مَالِح}}
+*: Egyptian Arabic: {{t|arz|مالح|tr=māliḥ}}
+*: South Levantine Arabic: {{t|ajp|مالح |tr=māleḥ}}
+* Armenian: {{t+|hy|աղի}}
+* Asturian: {{t+|ast|saláu}}
+* Azerbaijani: {{t+|az|duzlu}}
+* Basque: {{t|eu|gazi}}
+* Belarusian: {{t|be|салёны}}
+* Bikol:
+*: Central Bikol: {{t+|bcl|maaskad}}
+* Bulgarian: {{t+|bg|соле́н}}
+* Burmese: {{t+|my|ငန်}}
+* Catalan: {{t+|ca|salat}}
+* Chatino:
+*: San Juan Quiahije Chatino: {{t|omq-sjq|TyinqG}}
+* Chechen: {{t|ce|дуьра}}
+* Chinese:
+*: Cantonese: {{t|yue|鹹|tr=haam4}}
+*: Dungan: {{t|dng|хан}}
+*: Eastern Min: {{t|cdo|鹹|tr=gèng}}
+*: Hokkien: {{t+|nan-hbl|鹹|tr=kiâm}}
+*: Mandarin: {{t+|cmn|鹹|tr=xián}}
+*: Wu: {{t|wuu|鹹}}
+* Czech: {{t+|cs|slaný}}
+* Dutch: {{t+|nl|zout}}
+* Esperanto: {{t+|eo|sala}}
+* Estonian: {{t+|et|soolane}}
+* Finnish: {{t+|fi|suolainen}}
+* French: {{t+|fr|salé}}
+* Galician: {{t+|gl|salgado}}
+* Georgian: {{t|ka|მარილიანი}}
+* German: {{t+|de|salzig}}
+* Greek: {{t+|el|αλμυρός}}
+*: Ancient Greek: {{t|grc|ἁλυκός}}, {{t|grc|ἁλμυρός}}
+* Hawaiian: {{t|haw|kai}}, {{t|haw|ālia}}
+* Hebrew: {{t+|he|מָלוּחַ|tr=malúakh}}
+* Hindi: {{t+|hi|नमकीन}}
+* Hungarian: {{t+|hu|sós}}
+* Icelandic: {{t|is|saltur}}
+* Indonesian: {{t+|id|asin}}
+* Ingrian: {{t|izh|soolain}}
+* Ingush: {{t|inh|дира}}
+* Italian: {{t+|it|salato}}, {{t|it|salso}}
+* Japanese: {{t+|ja|塩っぱい|tr=しょっぱい, shoppai}}, {{t+|ja|塩辛い|tr=しおからい, shiokarai}}
+* Javanese: {{t+|jv|asin}}
+*: Old Javanese: {{t|kaw|hasin}}
+* Kaitag: {{t|xdq|ччуму́с}}
+* Kazakh: {{t|kk|тұзды}}
+* Khmer: {{t+|km|ប្រៃ}}
+* Korean: {{t+|ko|짜다}}
+* Kurdish:
+*: Central Kurdish: {{t|ckb|سوێر}}
+*: Laki: {{t|lki|سووڵ}}
+*: Northern Kurdish: {{t+|kmr|şor}}, {{t+|kmr|sûr}}
+*: Southern Kurdish: {{t|sdh|سووڵ}}
+* Kyrgyz: {{t+|ky|туздуу}}
+* Lao: {{t|lo|ເຄັມ}}
+* Latgalian: {{t|ltg|suolejs}}, {{t|ltg|syurs}}
+* Latin: {{t|la|salsus}}
+* Latvian: {{t|lv|sāļš}}
+* Lithuanian: {{t+|lt|sūrus}}
+* Macedonian: {{t|mk|солен}}
+* Maguindanao: {{t|mdh|matimus}}
+* Malagasy: {{t+|mg|masina}}
+* Malay: {{t+|ms|masin}}, {{t+|ms|asin}}
+*: Brunei Malay: {{t|kxd|masin}}
+* Malayalam: {{t|ml|ഉപ്പുരസമുള്ള}}
+* Mansi:
+*: Northern Mansi: {{t|mns-nor|солвалыӈ}}
+* Manx: {{t|gv|sailjey}}
+* Māori: {{t|mi|mātaitai}}, {{t|mi|totetote}}
+* Maranao: {{t|mrw|matimos}}
+* Marathi: {{t|mr|खारे}}, {{t|mr|खारट}}
+* Minangkabau: {{t+|min|masin}}
+* Mongolian: {{t|mn|давстай}}
+* Occitan: {{t+|oc|salabrós}}
+* Palauan: {{t|pau|mecherocher}}
+* Persian: {{t+|fa|شور|tr=šur}}, {{t+|fa|نمکین|tr=namakin}}
+* Piedmontese: {{t|pms|salà}}
+* Plautdietsch: {{t|pdt|soltich}}
+* Polish: {{t+|pl|słony}}
+* Portuguese: {{t+|pt|salgado}}, {{t+|pt|salobro}}
+* Quechua: {{t|qu|qullpa}}, {{t|qu|millu}}
+* Rarotongan: {{t|rar|tai}}, {{t|rar|taitai}}, {{t|rar|mātaitai}}
+* Romanian: {{t+|ro|sărat}}
+* Russian: {{t+|ru|солёный}}
+* Serbo-Croatian:
+*: Cyrillic: {{t|sh|сла̑н}}
+*: Latin: {{t+|sh|slȃn}}
+* Slovak: {{t+|sk|slaný}}
+* Slovene: {{t+|sl|slȃn}}
+* Sorbian:
+*: Lower Sorbian: {{t|dsb|solny}}, {{t|dsb|słony}}
+* Spanish: {{t+|es|salado}}, {{t+|es|salobre}}
+* Swedish: {{t+|sv|salt}}
+* Tagalog: {{t|tl|maalat}}
+* Tajik: {{t|tg|шӯр}}
+* Thai: {{t+|th|เค็ม}}
+* Turkish: {{t+|tr|tuzlu}}
+* Turkmen: {{t|tk|duzly}}
+* Ukrainian: {{t|uk|со́лений}}, {{t|uk|соло́ний}}
+* Unami: {{t|unm|shëwàn}} {{q|inanimate}}, {{t|unm|shëwël}} {{q|animate}}
+* Urdu: {{t|ur|نمکین|tr=namkīn}}
+* Uyghur: {{t|ug|تۇزلۇق}}
+* Uzbek: {{t+|uz|tuzli}}, {{t+|uz|shoʻr}}
+* Vietnamese: {{t+|vi|mặn}}
+* Volapük: {{t+|vo|salöfik}}
+* Waigali: {{t|wbk|pistë}}
+* Welsh: {{t+|cy|hallt}}
+* Yiddish: {{t|yi|זאַלציק}}
+* Zazaki: {{t|zza|solın}}
+* Zyphe: {{t|zyp|ei}}
+{{trans-bottom}}
+
+{{trans-top-see|containing salt|saline|saliferous}}
+* Arabic: {{t|ar|مِلْحِيّ}}
+* Asturian: {{t+|ast|saláu}}
+* Bikol:
+*: Central Bikol: {{t+|bcl|maaskad}} {{t|bcl|maasin}}
+* Bulgarian: {{t+|bg|солен}}, {{t+|bg|море́}}
+* Catalan: {{t+|ca|salat}}
+* Chinese:
+*: Mandarin: {{t+|cmn|鹹|tr=xián}}, {{t+|cmn|鹽|alt=鹽的|tr=yán de}}
+* Czech: {{t+|cs|slaný}}
+* Dutch: {{t+|nl|zout}}
+* Finnish: {{t+|fi|suolainen}}
+* French: {{t+|fr|salé}}, {{t+|fr|saumâtre}}
+* Galician: {{t+|gl|salgado}}
+* German: {{t+|de|gesalzen}} {{qualifier|man-made}}, {{t+|de|salzhaltig}}, {{t+|de|salzig}}
+* Greek: {{t+|el|αλατούχος}}, {{t+|el|αλατώδης}}, {{t+|el|αλμυρός}}
+*: Ancient Greek: {{t|grc|ἁλμυρός}}
+* Hungarian: {{t+|hu|sós}}
+* Indonesian: {{t+|id|asin}}
+* Ingrian: {{t|izh|soolain}}
+* Italian: {{t+|it|salato}}, {{t+|it|salmastro|m}}, {{t|it|salso}}
+* Japanese: {{t+|ja|塩っぱい|tr=しょっぱい, shoppai}}
+* Kazakh: {{t|kk|тұзды}}
+* Khmer: {{t+|km|ប្រៃ}}
+* Latin: {{t|la|salsus}}
+* Macedonian: {{t|mk|солен}}
+* Malay: {{t|ms|bergaram}}
+* Mansi:
+*: Northern Mansi: {{t|mns-nor|солвалыӈ}}
+* Manx: {{t|gv|sailjey}}
+* Māori: {{t|mi|totetote}}, {{t|mi|kurutai}}
+* Mongolian: {{t-needed|mn}}
+* Polish: {{t+|pl|słony}}
+* Portuguese: {{t+|pt|salgado}}, {{t|pt|salobre}}, {{t+|pt|salobro}}
+* Romanian: {{t+|ro|sărat}}
+* Russian: {{t+|ru|солёный}}, {{t+|ru|соляно́й}}
+* Sorbian:
+*: Lower Sorbian: {{t|dsb|solny}}, {{t|dsb|słony}}
+* Spanish: {{t+|es|salado}}, {{t+|es|salitroso}}, {{t+|es|[[con]] [[sal]]}}
+* Tagalog: {{t|tl|maalat}}, {{t+|tl|maasin}}, {{t|tl|matabsing}}
+* Turkish: {{t+|tr|tuzlu}}
+* Volapük: {{t|vo|salerik}}, {{t|vo|salodik}}, {{t+|vo|salöfik}}
+* Welsh: {{t+|cy|hallt}}
+* Yiddish: {{t|yi|זאַלציק}}
+{{trans-bottom}}
+
+{{trans-top-see|of language: coarse, provocative|daring|spicy}}
+* Bulgarian: {{t+|bg|пикантен}}
+* Finnish: {{t+|fi|rasvainen}}
+* German: {{t+|de|ungehobelt}} {{qualifier|fig.}}, {{t+|de|rüde}}, {{t+|de|prollig}} {{qualifier|pejorative}}, {{t+|de|derb}}
+* Greek: {{t+|el|πνευματώδης}}
+* Portuguese: {{t+|pt|salgado}}
+* Russian: {{t+|ru|солёный}}
+* Spanish: {{t+|es|saleroso}}, {{t+|es|escabroso}}
+{{trans-bottom}}
+
+{{trans-top|experienced}}
+* German: {{t+|de|wettergegerbt}} {{qualifier|face}}
+* Russian: {{t+|ru|быва́лый}}
+{{trans-bottom}}
+
+{{trans-top|pertaining to article usage in Catalan dialects}}
+* Catalan: {{t+|ca|salat}}
+{{trans-bottom}}
+
+{{trans-top-see|bitter|resentful|angry|tilted}}
+* Catalan: {{t+|ca|odiar|lit=to hate}}
+* French: {{t+|fr|amer|m}}, {{t+|fr|amère|f}}, {{q|slang}} {{t+|fr|vénère}}
+* Italian: {{t+|it|arrabbiato}}
+* Latin: {{t|la|īrātus}}
+* Portuguese: {{t+|pt|bravo}}
+* Spanish: {{t|es|picón}}
+{{trans-bottom}}
+
+{{checktrans-top}}
+* Interlingua: {{t-check|ia|salate}}
+* Maguindanao: {{t-check|mdh|matimos}}
+* Norwegian: {{t+check|no|salt}}
+* Romanian: {{t+check|ro|sărat}}
+* Slovak: {{t+check|sk|slaný}} (1, 2), {{t-check|sk|pikantný}} (3)
+* Swedish: {{t+check|sv|salt}}
+* Telugu: {{t+check|te|ఉప్పు}}
+{{trans-bottom}}
+
+===See also===
+{{table:tastes/en}}
+
+===Anagrams===
+* {{anagrams|en|a=alsty|Styal|slaty}}
+
+{{C|en|Emotions|Taste}}
+
+==Middle English==
+{{normalized}}
+
+===Alternative forms===
+* {{alter|enm|sawty}}
+* {{alter|enm|salti||PP}}
+
+===Etymology===
+{{ety|enm|:af|salt|-y<id:adjectives>}}
+From {{af|enm|salt|t1=salt|-y|pos2=adjectival suffix|t2=-y}}, replacing earlier {{m|enm|salt|id=salty|t=salty}}. {{etydate|before|1425}}.
+
+===Pronunciation===
+* {{IPA|enm|/ˈsaltiː/}}
+
+===Adjective===
+{{enm-adj}}
+
+# {{tlb|enm|late|rare}} {{l|en|salty|Salty}}; tasting {{gloss|strongly}} of [[salt]].
+#: {{syn|enm|salt<id:salty>}}
+
+====Descendants====
+* {{desc|en|salty}}
+* {{desc|gmw-msc|salty}}
+** {{desc|sco|sauty}}
+
+====References====
+* {{R:MED Online|saltī|adj|MED38345}}
+* {{R:OED Online|salty|<i>adj</i>.<sup>1</sup> & <i>n</i>.|noformat=1|1727804873}}
+
+{{C|enm|Salt|Taste}}
