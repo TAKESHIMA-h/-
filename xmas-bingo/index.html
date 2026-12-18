@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>クリスマスビンゴ</title>
-<meta name="claude:search" content="A flashy gold-and-red Christmas bingo number machine for 1 to 100 with a spinning lottery drum (garapon) and a cinematic draw show, styled like a glittering Japanese gacha campaign page with gold metallic lettering, light bursts and a red starburst badge. Press the button and the screen goes dark, the red drum spins hard under a spotlight with sparks and rising music, a ball pops out, rolls through a number roulette and lands with a flash, fanfare and confetti. A 10 by 10 board tracks called numbers, with undo, reset, sound and a bingo celebration. Like a bingo cage, lottery wheel or pachinko-style reveal.">
+<meta name="claude:search" content="A flashy gold-and-red Christmas bingo number machine for 1 to 100 with a spinning lottery drum (garapon) and a cinematic draw show, styled like a glittering Japanese gacha campaign page with gold metallic lettering, light bursts and a red starburst badge. Press the button and the screen goes dark, the red drum spins hard under a spotlight with sparks and rising music, a ball pops out, rolls through a number roulette and lands with a flash, fanfare and confetti. Every 5th draw gets a special gold show, and the draws where a first bingo is statistically most likely for the set number of players get red-alert and rainbow shows, with a live meter of the chance of a bingo on the next draw. A 10 by 10 board tracks called numbers, with undo, reset, sound and a bingo celebration. Like a bingo cage, lottery wheel or pachinko-style reveal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
@@ -42,15 +42,34 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) min
 #mwrap{flex:1;width:100%;min-height:200px;position:relative;isolation:isolate}
 #mwrap::before{content:"";position:absolute;inset:-6% 0 0;z-index:-1;background:radial-gradient(circle at 45% 42%,#ffc24d55 0,#ff8a1f22 30%,transparent 58%),repeating-conic-gradient(from 0deg at 45% 42%,#ffd36a1f 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle at 45% 42%,#000 20%,transparent 62%);mask:radial-gradient(circle at 45% 42%,#000 20%,transparent 62%)}
 #cv{position:absolute;inset:0;width:100%;height:100%}
-#now{grid-area:now;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;text-align:center;padding:24px 12px 16px}
+#now{grid-area:now;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:0;text-align:center;padding:24px 12px 16px}
 .lab{margin:0;font-weight:800;color:var(--mut);font-size:15px}
 #cur{position:relative;isolation:isolate;display:grid;justify-items:center;gap:8px;padding:12px}
 #cur::before{content:"";position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(circle,#ffc24d66 0,transparent 45%),repeating-conic-gradient(#ffd36a40 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 60%);mask:radial-gradient(circle,#000 18%,transparent 60%);pointer-events:none}
-#cur .ball{--s:clamp(110px,min(23vh,18vw),250px);box-shadow:0 0 0 4px #2b0a00,0 0 0 8px var(--gold),0 0 0 10px #2b0a00,0 0 46px #ffb02e99,0 14px 30px #000a}
-#recent{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:50px;align-items:center}
-#recent .ball{--s:46px;box-shadow:0 0 0 2px #2b0a00,0 0 0 4px #f6c33acc,0 6px 12px #0008}
+#cur .ball{--s:clamp(100px,min(20vh,16vw),240px);box-shadow:0 0 0 4px #2b0a00,0 0 0 8px var(--gold),0 0 0 10px #2b0a00,0 0 46px #ffb02e99,0 14px 30px #000a}
+#recent{display:flex;flex-wrap:nowrap;justify-content:center;gap:6px;min-height:40px;align-items:center;max-width:100%;overflow:hidden;padding:4px}
+#recent .ball{--s:34px;flex:none;box-shadow:0 0 0 2px #2b0a00,0 0 0 4px #f6c33acc,0 6px 12px #0008}
 .none{margin:0;color:var(--mut);font-size:15px}
-.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+#next{width:min(100%,330px);display:grid;gap:4px;padding:8px 12px 8px;border-radius:14px;border:1.5px solid transparent;background:linear-gradient(#2e040b,#160105) padding-box,linear-gradient(#f6c33a99,#8a5a0099) border-box;text-align:left}
+.nrow,.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#nk{font:400 17px/1.2 var(--disp);color:var(--gold2)}
+.pill{padding:3px 12px 4px;border-radius:999px;font:400 14px/1.2 var(--disp);white-space:nowrap;background:#ffffff1c;color:var(--mut)}
+.pill.t1{background:linear-gradient(#fff4b8,#f6c33a 48%,#c98a12 52%,#ffe27a);color:#3a1500}
+.pill.t2{background:linear-gradient(#ff6a5a,#c4001a);color:#fff;box-shadow:0 0 12px #ff3a4a}
+.pill.t3{background:linear-gradient(90deg,#ff4d4d,#ffa53d,#ffe14d,#5dff8a,#4dd8ff,#d66bff);color:#2a0008;box-shadow:0 0 14px #ffcf4a}
+.ml{font-size:13px;font-weight:800;color:var(--mut)}
+#np{font:400 22px/1 var(--disp);color:var(--gold2)}
+.meter{height:10px;border-radius:99px;background:#00000066;box-shadow:inset 0 0 0 1px #f6c33a55;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#f6c33a,#ff7a1f,#ff2a3a);transition:width .6s}
+#nz{margin:0;font-size:13px;line-height:1.35;color:var(--mut)}
+.wrow{font-size:13px;font-weight:800;color:var(--mut)}
+.wrow b{font:400 16px var(--disp);color:var(--gold2)}
+#wminus{min-height:32px;padding:0 10px;font-size:13px}
+#now.hot{animation:hot 1s ease-in-out infinite}
+@keyframes hot{50%{box-shadow:0 0 0 3px #2b0a00,0 0 36px #ff2a3acc,0 16px 40px #000b}}
+#ppl{width:4.2em;min-height:40px;font:800 16px/1 "M PLUS Rounded 1c",sans-serif;color:var(--ink);background:#22030a;border:1.5px solid #f6c33aaa;border-radius:10px;padding:0 6px;text-align:center}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px}
+.tools button{min-height:40px;padding:0 12px;font-size:14px}
 button,select{font:800 15px/1 "M PLUS Rounded 1c",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#4a0a12,#22030a) padding-box,linear-gradient(#f6c33aaa,#8a5a00aa) border-box;border:1.5px solid transparent;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
 select{font-size:16px;padding:0 8px}
 label.sel{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--mut)}
@@ -117,7 +136,7 @@ dialog button.warn{background:var(--red);color:#fff;border-color:var(--red)}
  .cell,.cell.d3{font-size:13px}
  .burst svg{width:44vw;opacity:.5}
 }
-@media(prefers-reduced-motion:reduce){.cell,.cell.last{transition:none;animation:none}#spin::after{animation:none;opacity:0}.badge,.spark{animation:none}}
+@media(prefers-reduced-motion:reduce){#now.hot{animation:none}.meter i{transition:none}.cell,.cell.last{transition:none;animation:none}#spin::after{animation:none;opacity:0}.badge,.spark{animation:none}}
 </style>
 </head>
 <body>
@@ -156,6 +175,7 @@ dialog button.warn{background:var(--red);color:#fff;border-color:var(--red)}
     <label class="sel" for="len">演出
      <select id="len"><option value="0">短め</option><option value="1">ふつう</option><option value="2">長め・派手</option></select>
     </label>
+    <label class="sel" for="ppl">参加人数<input id="ppl" type="number" min="1" max="500" inputmode="numeric" value="30">人</label>
     <button id="fs" type="button">全画面</button>
    </div>
   </div>
@@ -169,8 +189,14 @@ dialog button.warn{background:var(--red);color:#fff;border-color:var(--red)}
  <section id="now" class="panel" aria-label="いまの番号">
   <p class="tag">いまの番号</p>
   <div id="cur"></div>
-  <p class="lab">これまでの番号（新しい順）</p>
   <div id="recent"></div>
+  <div id="next">
+   <div class="nrow"><span id="nk">次は 1回目</span><span id="nt" class="pill">スタート</span></div>
+   <div class="mrow"><span class="ml">この1回でビンゴが出る確率</span><b id="np">0%</b></div>
+   <div class="meter"><i id="nm"></i></div>
+   <p id="nz"></p>
+   <div class="nrow wrow"><span>ビンゴした人 <b id="wn">0</b>人</span><button id="wminus" type="button" aria-label="ビンゴした人数を1人へらす">−1</button></div>
+  </div>
   <div class="tools">
    <button id="bingo" type="button">ビンゴ！</button>
    <button id="undo" type="button">ひとつ戻す</button>
@@ -197,7 +223,23 @@ const DK=['#6e0e13','#8a3a08','#875f03','#10502a','#0a5252','#123d82','#251e70',
 const RB=['#ff4d4d','#ffa53d','#ffe14d','#5dff8a','#4dd8ff','#6e7bff','#d66bff'];
 const grp=n=>Math.floor((n-1)/10);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const S={drawn:[],sound:true,len:1};
+const S={drawn:[],sound:true,len:1,ppl:30,wins:0};
+/* 1枚のカード（5×5・まん中FREE・1〜100）が k 回目までに1列そろう確率（厳密計算） */
+const F1=[0,0,0,0,1e-06,5e-06,1.6e-05,3.8e-05,7.7e-05,0.000142,0.000241,0.000386,0.000589,0.000866,0.001233,0.00171,0.002318,0.003081,0.004024,0.005176,0.006567,0.008231,0.010202,0.012519,0.015221,0.018349,0.021949,0.026064,0.030743,0.036032,0.04198,0.048638,0.056052,0.064273,0.073346,0.083318,0.094231,0.106124,0.119034,0.132992,0.148023,0.164146,0.181375,0.199713,0.219157,0.239693,0.261299,0.283942,0.307578,0.332151,0.357597,0.383838,0.410785,0.438343,0.4664,0.494842,0.523542,0.552368,0.581183,0.609845,0.638211,0.666136,0.693478,0.7201,0.745869,0.77066,0.794359,0.816864,0.838086,0.857953,0.876407,0.893409,0.908939,0.922994,0.935591,0.946762,0.956558,0.965045,0.972301,0.978417,0.983492,0.987631,0.990943,0.993538,0.995523,0.997001,0.998068,0.998811,0.999307,0.999622,0.99981,0.999914,0.999966,0.999989,0.999997,1,1,1,1,1,1];
+const h1=k=>{const a=F1[k-1],b=F1[k];return a>=1?1:(b-a)/(1-a)};
+function firstStats(P){
+ const G=k=>1-Math.pow(1-F1[k],P);let mode=1,best=-1;const q=t=>{for(let k=1;k<=N;k++)if(G(k)>=t)return k;return N};
+ for(let k=1;k<=N;k++){const v=G(k)-G(k-1);if(v>best){best=v;mode=k}}
+ return {mode,p10:q(.1),p25:q(.25),p75:q(.75)};
+}
+function drawInfo(k){
+ const P=S.ppl,Rm=Math.max(0,P-S.wins),hz=Rm&&k<=N?1-Math.pow(1-h1(k),Rm):0,st=firstStats(P);
+ const zone=S.wins===0&&k>=st.p10,kiri=k===1||k%5===0,peak=zone&&k===st.mode;
+ const tier=(peak||(zone&&kiri))?3:zone?2:kiri?1:0;
+ return {k,hz,st,zone,kiri,peak,tier};
+}
+const TIERN=['ふつう','キリ番！','ビンゴゾーン！','激アツ!!'];
+const pct=v=>v<.01?'1%未満':Math.round(v*100)+'%';
 let busy=false;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,u)=>a+(b-a)*u;
@@ -219,12 +261,20 @@ function render(){
  const d=S.drawn,last=d[d.length-1],set=new Set(d);
  for(let n=1;n<=N;n++){const c=$('n'+n);c.classList.toggle('on',set.has(n));c.classList.toggle('last',n===last)}
  $('cur').innerHTML=last?ballHTML(last):'<div class="ball q"><span><i>?</i></span></div><p class="none">ボタンを押してスタート！</p>';
- const prev=d.slice(Math.max(0,d.length-9),-1).reverse();
+ const prev=d.slice(Math.max(0,d.length-7),-1).reverse();
  $('recent').innerHTML=prev.length?prev.map(ballHTML).join(''):'<p class="none">まだありません</p>';
  $('count').innerHTML=d.length?`出た数 <b>${d.length}</b> ・ のこり <b>${N-d.length}</b>`:`のこり <b>${N}</b>`;
  $('snd').textContent=S.sound?'音：オン':'音：オフ';
  $('snd').setAttribute('aria-pressed',String(S.sound));
  $('len').value=String(S.len);
+ if(document.activeElement!==$('ppl'))$('ppl').value=String(S.ppl);
+ const k=d.length+1,inf=drawInfo(Math.min(k,N));
+ $('nk').textContent=k>N?'ぜんぶ出ました':`次は ${k}回目`;
+ const nt=$('nt');nt.className='pill t'+inf.tier;nt.textContent=k===1?'スタート！':TIERN[inf.tier];
+ $('np').textContent=k>N?'-':pct(inf.hz);$('nm').style.width=(k>N?0:Math.min(100,inf.hz*100))+'%';
+ $('nz').textContent=`${S.ppl}人だと、最初のビンゴは ${inf.st.p25}〜${inf.st.p75}回目に出やすい（いちばん多いのは${inf.st.mode}回目）`;
+ $('wn').textContent=String(S.wins);$('wminus').disabled=busy||!S.wins;
+ $('now').classList.toggle('hot',k<=N&&inf.tier>=2);
  btns();
 }
 function btns(){
@@ -234,6 +284,7 @@ function btns(){
  $('undo').disabled=busy||!n;
  $('reset').disabled=busy||!n;
  $('bingo').disabled=busy;
+ $('wminus').disabled=busy||!S.wins;
  $('len').disabled=busy;
 }
 const say=t=>{$('live').textContent=t};
@@ -321,6 +372,9 @@ const SFX={
  sparkle(){const a=A();if(!a)return;const t=a.currentTime,P=[1568,1760,2093,2349,2637,3136,3520];for(let i=0;i<3;i++)SFX.bell(t+i*.07,P[rnd(P.length)],.05,1.2)},
  kyuin(t){osc('sawtooth',400,t,.3,.18,{f2:2600,glide:.2,lp:6000,send:.35});osc('square',800,t,.28,.06,{f2:5200,glide:.2,lp:7000,send:.3})},
  yokoku(){const a=A();if(!a)return;const t=a.currentTime;for(let i=0;i<3;i++)SFX.kyuin(t+i*.15);SFX.boom(t,.8);SFX.crash(t,.6);[523.25,659.25,783.99,1046.5].forEach(f=>SFX.brass(t+.45,f,1,.13))},
+ alarm(){const a=A();if(!a)return;const t=a.currentTime;for(let i=0;i<3;i++){osc('square',880,t+i*.36,.17,.1,{lp:2600,send:.3});osc('square',660,t+i*.36+.18,.17,.1,{lp:2600,send:.3})}SFX.boom(t,.6)},
+ intro(){const a=A();if(!a)return;const t=a.currentTime;SFX.kyuin(t);SFX.boom(t,.7);SFX.crash(t,.4);[392,493.88,587.33,783.99].forEach(f=>SFX.brass(t+.05,f,.7,.14))},
+ lite(){const a=A();if(!a)return;const t=a.currentTime+.01;SFX.boom(t,.7);SFX.crash(t,.35);[261.63,329.63,392,523.25].forEach(f=>SFX.brass(t,f,.9,.15));[1046.5,1318.5,1568].forEach((f,i)=>SFX.bell(t+.05+i*.06,f,.08,1.4))},
  hit(){const a=A();if(!a)return;const t=a.currentTime;SFX.boom(t,.9);SFX.crash(t,.5);[293.66,369.99,440,587.33].forEach(f=>SFX.brass(t,f,.6,.16))},
  fanfare(gold){
   const a=A();if(!a)return;const t=a.currentTime+.01;
@@ -510,7 +564,7 @@ function drawMain(){
 /* ---------- the show (full-screen theater) ---------- */
 const th=$('th'),tcv=$('tc'),tc=tcv.getContext('2d'),cap=$('cap');
 let vw=innerWidth,vh=innerHeight,tdpr=1,sh=null,parts=[],bok=[];
-const LENS=[{hold:.5,roul:.9,feint:0},{hold:1.6,roul:1.8,feint:.1},{hold:2.8,roul:2.6,feint:.22}];
+const LENS=[{hold:.5,roul:.9},{hold:1.6,roul:1.8},{hold:2.8,roul:2.6}],LENS0=[{hold:.25,roul:.45},{hold:.8,roul:.7},{hold:1.4,roul:1}];
 function tfit(){tdpr=Math.min(window.devicePixelRatio||1,1.5);vw=innerWidth;vh=innerHeight;tcv.width=Math.max(1,Math.round(vw*tdpr));tcv.height=Math.max(1,Math.round(vh*tdpr))}
 const rB=()=>Math.min(vw,vh)*.27;
 const baseCam=()=>{const s=Math.min(vw*.84/W,vh*.78/H);return {fx:W/2,fy:H/2+6,s,ax:vw/2,ay:vh*.53}};
@@ -521,20 +575,33 @@ function text(str,style,k,dur,y){sh.texts.push({str,style,size:Math.min(vw,vh)*k
 
 function startShow(kind){
  tfit();A();
- const L=LENS[S.len]||LENS[1];
+ const inf=kind==='draw'?drawInfo(S.drawn.length+1):null,L=(inf&&inf.tier===0?LENS0:LENS)[S.len]||LENS[1];
  sh={kind,L,T:0,ph:'',pt:0,gold:false,feint:false,feintDone:false,yok:false,f2:0,cam:baseCam(),z:.9,shake:0,sx:0,sy:0,flash:0,rays:0,rayRot:0,rainbow:false,
   mA:1,bg:0,big:false,label:'?',lc:9,flip:-9,nextAt:0,punch:0,texts:[],rings:[],streak:0,done:false,closing:false,acc:0,jac:0,spk:0,roll:0,li:0,bp:null,hg:0,revealed:false,camFrom:null};
  parts=[];
  const C=['#ffcf4a','#ff5a5a','#ffb02e','#ffffff','#ffe9a8'];
  bok=Array.from({length:18},()=>({x:Math.random()*vw,y:Math.random()*vh,r:20+Math.random()*90,c:C[Math.floor(Math.random()*5)],a:.05+Math.random()*.12,v:6+Math.random()*16,p:Math.random()*6}));
  cap.classList.remove('on');th.classList.remove('done');th.hidden=false;void th.offsetWidth;th.classList.add('on');
- if(kind==='draw'){sh.gold=Math.random()<.12;sh.feint=!RM.matches&&Math.random()<L.feint;go('in')}
+ if(kind==='draw'){
+  const t=inf.tier;sh.inf=inf;sh.tier=t;sh.gold=t===1||t===3;sh.yokOn=t===3;sh.alert=t>=2;
+  sh.roulD=L.roul*(t>=2?1.25:1);
+  sh.feint=!RM.matches&&Math.random()<(t===3?.5:t===2?.25:0);
+  go('in');
+ }
  else go('bingo');
 }
 function go(p){
  const s=sh;s.ph=p;s.pt=s.T;s.nextAt=0;
  const a=A(),t=a?a.currentTime:0;
- if(p==='in'){if(a){SFX.whoosh(t,.45,.3);SFX.boom(t+.05,.45)}}
+ if(p==='in'){
+  s.introDur=.45;
+  if(s.kind==='draw'&&s.tier>=1){
+   const f=s.inf,k=f.k;s.introDur=1.55;s.flash=RM.matches?.1:.35;
+   if(s.tier===1){text(k===1?'スタート!!':`${k}回目!!`,'gold',.2,1.5,.4);text(k===1?'いよいよ抽選開始！':'キリ番チャンス！','sub',.07,1.45,.6);SFX.intro()}
+   else if(f.peak){text(`運命の${k}回目!!`,'red',.14,1.5,.4);text('統計でいちばんビンゴが出やすい回！','sub',.055,1.45,.6);SFX.alarm()}
+   else{text('ビンゴ注意報!!','red',.15,1.5,.4);text(`この1回でビンゴが出る確率 ${pct(f.hz)}`+(f.kiri?` ・ ${k}回目のキリ番`:''),'sub',.05,1.45,.6);SFX.alarm()}
+  }else if(a){SFX.whoosh(t,.45,.3);SFX.boom(t+.05,.45)}
+ }
  else if(p==='spin'){SFX.crank();rumbleOn();riserStart(ACC+s.L.hold+1.2)}
  else if(p==='respin'){rumbleOn();riserStart(1.6)}
  else if(p==='brake'){
@@ -564,20 +631,24 @@ function yokoku(){
 function slam(){
  const s=sh;s.label=String(pick);s.lc=grp(pick);s.flip=-9;s.punch=1;s.revealed=true;
  S.drawn.push(pick);save();trayBall=pick;render();
- s.flash=RM.matches?.15:.85;s.shake=RM.matches?0:28;s.streak=1;s.rays=1;
+ const full=s.tier>=1;
+ s.flash=RM.matches?.15:full?.85:.45;s.shake=RM.matches?0:full?28:12;s.streak=full?1:.45;s.rays=full?1:.75;
  const big=Math.max(vw,vh);
- s.rings.push({t:s.T,max:big*.7,col:'#ffffff'},{t:s.T+.12,max:big*.5,col:s.gold?'#ffd76e':COL[s.lc]});
- burst(vw/2,vh*.45,s.gold);
- SFX.fanfare(s.gold);say(`${pick}番`);
- $('capn').textContent=`${S.drawn.length}こ目`;
+ s.rings.push({t:s.T,max:big*.7,col:'#ffffff'});
+ if(full)s.rings.push({t:s.T+.12,max:big*.5,col:s.gold?'#ffd76e':COL[s.lc]});
+ burst(vw/2,vh*.45,s.rainbow,full?1:.4);
+ if(full)SFX.fanfare(s.tier===3);else SFX.lite();
+ say(`${pick}番`);
+ $('capn').textContent=`${S.drawn.length}回目`+(s.tier?` ・ ${['','キリ番','ビンゴゾーン','激アツ'][s.tier]}`:'');
  go('slam');
 }
-function burst(x,y,rain){
- const n=RM.matches?30:170,cs=rain?RB:['#ffcf4a','#fff3cf','#ffffff',COL[sh.lc]];
+function burst(x,y,rain,sc){
+ sc=sc||1;
+ const n=RM.matches?30:Math.round(170*sc),cs=rain?RB:['#ffcf4a','#fff3cf','#ffffff',COL[sh.lc]];
  for(let i=0;i<n;i++){const a=Math.random()*TAU,v=300+Math.random()*1200;addP({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,col:cs[rnd(cs.length)],life:.6+Math.random()*.9,size:2+Math.random()*3.5,g:500,drag:.25})}
  if(RM.matches)return;
  const cc=['#f4c64e','#e23b3b','#ffffff','#3cc46a','#6fb6ff','#ff8ad0'];
- for(let i=0;i<110;i++){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=400+Math.random()*900;addP({k:'c',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,col:cc[rnd(cc.length)],life:3+Math.random()*2,w:7+Math.random()*7,h:10+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*14,fl:Math.random()*6,vf:6+Math.random()*8,g:320,drag:.35})}
+ for(let i=0,m=Math.round(110*sc);i<m;i++){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=400+Math.random()*900;addP({k:'c',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,col:cc[rnd(cc.length)],life:3+Math.random()*2,w:7+Math.random()*7,h:10+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*14,fl:Math.random()*6,vf:6+Math.random()*8,g:320,drag:.35})}
 }
 function rollLabel(pt,iv){
  if(pt<sh.nextAt)return false;
@@ -612,12 +683,12 @@ function showStep(dt){
  s.rayRot+=dt*(.12+(w/WMAX)*1.1+(s.ph==='roul'?.5:0));
  let zt=1;
  switch(s.ph){
-  case 'in':if(pt>=.45)go('spin');break;
+  case 'in':if(pt>=s.introDur)go('spin');break;
   case 'spin':case 'respin':{
    const sp=s.ph==='spin',acc=sp?ACC:.35,hold=sp?L.hold:.9,wm=sp?WMAX:WMAX*1.12;
    w=pt<acc?wm*Math.pow(pt/acc,1.4):wm;ang+=w*dt;
    s.rays=Math.max(s.rays,.75*w/WMAX);zt=1+.1*w/WMAX;
-   if(s.gold&&!s.yok&&sp&&pt>=Math.min(1.1,acc+hold*.5))yokoku();
+   if(s.yokOn&&!s.yok&&sp&&pt>=Math.min(1.1,acc+hold*.5))yokoku();
    if(pt>=acc+hold)go('brake');
    spinFx(dt);break;
   }
@@ -656,7 +727,8 @@ function showStep(dt){
    break;
   }
   case 'roul':{
-   const D=L.roul,u=clamp(pt/D,0,1);
+   const D=s.roulD,u=clamp(pt/D,0,1);
+   if(s.alert&&!s.hbR&&pt>D-.75){s.hbR=1;SFX.heart()}
    if(pt<D&&rollLabel(pt,.045+.4*u**3))SFX.tick(800+700*u);
    s.roll+=dt*(10+24*u);while(s.roll>1){s.roll-=1;SFX.snare(.2+.6*u)}
    s.rays=lerp(.4,.85,u);if(!RM.matches)s.shake=Math.max(s.shake,u*4);
@@ -670,7 +742,7 @@ function showStep(dt){
   case 'after':{
    s.rays=lerp(s.rays,.7,dt);
    if(!RM.matches){
-    if(pt<4.5){s.cf=(s.cf||0)+dt*26;const cc=['#f4c64e','#e23b3b','#ffffff','#3cc46a','#6fb6ff','#ff8ad0'];while(s.cf>1){s.cf-=1;addP({k:'c',x:Math.random()*vw,y:-20,vx:(Math.random()-.5)*80,vy:80+Math.random()*140,col:cc[rnd(cc.length)],life:6,w:7+Math.random()*7,h:10+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*8,fl:Math.random()*6,vf:5+Math.random()*7,g:60,drag:.8})}}
+    if(pt<4.5&&(s.kind==='bingo'||s.tier>=1)){s.cf=(s.cf||0)+dt*26;const cc=['#f4c64e','#e23b3b','#ffffff','#3cc46a','#6fb6ff','#ff8ad0'];while(s.cf>1){s.cf-=1;addP({k:'c',x:Math.random()*vw,y:-20,vx:(Math.random()-.5)*80,vy:80+Math.random()*140,col:cc[rnd(cc.length)],life:6,w:7+Math.random()*7,h:10+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*8,fl:Math.random()*6,vf:5+Math.random()*7,g:60,drag:.8})}}
     s.tw=(s.tw||0)+dt*10;while(s.tw>1){s.tw-=1;const a=Math.random()*TAU,d=rB()*(.8+Math.random()*1.1);addP({k:'t',x:vw/2+Math.cos(a)*d,y:vh*.45+Math.sin(a)*d,vx:0,vy:-10,col:s.rainbow?RB[rnd(7)]:'#ffe9a8',life:.6+Math.random()*.6,size:10+Math.random()*16,g:0,drag:1})}
    }
    if(pt<3){s.sp=(s.sp||0)+dt*1.6;if(s.sp>1){s.sp=0;SFX.sparkle()}}
@@ -782,6 +854,11 @@ function tdraw(dt){
  c.restore();
  g=c.createRadialGradient(vw/2,vh/2,Math.min(vw,vh)*.35,vw/2,vh/2,Math.hypot(vw,vh)*.58);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.7)');
  c.fillStyle=g;c.fillRect(0,0,vw,vh);
+ if(s.alert&&!s.revealed){
+  const pu=RM.matches?.5:.5+.5*Math.sin(s.T*7);
+  g=c.createRadialGradient(vw/2,vh/2,Math.min(vw,vh)*.3,vw/2,vh/2,Math.hypot(vw,vh)*.55);g.addColorStop(0,'rgba(255,0,30,0)');g.addColorStop(1,`rgba(255,20,40,${.18+.22*pu})`);
+  c.fillStyle=g;c.fillRect(0,0,vw,vh);
+ }
  for(const t of s.texts){
   const u=s.T-t.t;if(u<0||u>t.dur)continue;
   const al=u<.08?u/.08:(t.dur-u<.3?(t.dur-u)/.3:1),k=u<.22?lerp(2.4,1,outBack(u/.22)):1+(u-.22)*.03;
@@ -790,6 +867,7 @@ function tdraw(dt){
   if(!t.fit){const mw=c.measureText(t.str).width;if(mw>vw*.88){t.size*=vw*.88/mw;c.font=`${t.size}px "Dela Gothic One",sans-serif`}t.fit=1}
   c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
   if(t.style==='white'){c.fillStyle='#fff';c.fillText(t.str,0,0)}
+  else if(t.style==='sub'){c.lineWidth=t.size*.22;c.strokeStyle='#2b0a00';c.strokeText(t.str,0,0);c.fillStyle='#ffe9a8';c.fillText(t.str,0,0)}
   else{
    c.lineWidth=t.size*.16;c.strokeStyle=t.style==='red'?'#2a0003':'#3a1500';c.strokeText(t.str,0,0);
    const lg=c.createLinearGradient(0,-t.size*.5,0,t.size*.5);
@@ -862,9 +940,11 @@ $('undo').addEventListener('click',()=>{
 });
 $('reset').addEventListener('click',()=>{
  if(busy||!S.drawn.length)return;
- ask('出た番号をぜんぶ消して、はじめからにしますか？','はじめから',()=>{S.drawn=[];trayBall=0;save();render();drawMain()});
+ ask('出た番号とビンゴした人数をぜんぶ消して、はじめからにしますか？','はじめから',()=>{S.drawn=[];S.wins=0;trayBall=0;save();render();drawMain()});
 });
-$('bingo').addEventListener('click',()=>{if(busy||sh)return;busy=true;btns();startShow('bingo')});
+$('bingo').addEventListener('click',()=>{if(busy||sh)return;S.wins=Math.min(S.ppl,S.wins+1);save();busy=true;render();startShow('bingo')});
+$('wminus').addEventListener('click',()=>{if(busy||!S.wins)return;S.wins--;save();render()});
+$('ppl').addEventListener('change',e=>{S.ppl=clamp(Math.round(Number(e.target.value))||30,1,500);S.wins=Math.min(S.wins,S.ppl);e.target.value=String(S.ppl);save();render()});
 $('snd').addEventListener('click',()=>{S.sound=!S.sound;if(!S.sound){rumbleOff();riserStop()}save();render();if(S.sound&&A())SFX.bell(ac.currentTime,880,.15,.6)});
 $('len').addEventListener('change',e=>{S.len=clamp(Number(e.target.value)||0,0,2);save()});
 $('fs').addEventListener('click',()=>{
@@ -895,6 +975,8 @@ function boot(d){
   S.drawn=(Array.isArray(src.drawn)?src.drawn:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=N&&!seen.has(n)&&seen.add(n));
   S.sound=src.sound!==false;
   S.len=[0,1,2].includes(src.len)?src.len:1;
+  S.ppl=Number.isInteger(src.ppl)&&src.ppl>=1&&src.ppl<=500?src.ppl:30;
+  S.wins=Number.isInteger(src.wins)&&src.wins>=0?Math.min(src.wins,S.ppl):0;
  }
  trayBall=S.drawn[S.drawn.length-1]||0;
  buildBoard();render();snowFit();
@@ -902,7 +984,7 @@ function boot(d){
  if(document.fonts&&document.fonts.load)document.fonts.load('100px "Dela Gothic One"','0123456789激アツもう一回転！BINGO…？').then(()=>{drawMain()}).catch(()=>{});
  requestAnimationFrame(tick);
 }
-window.claude?.hot?.snapshot?.(()=>({drawn:S.drawn,sound:S.sound,len:S.len}));
+window.claude?.hot?.snapshot?.(()=>({drawn:S.drawn,sound:S.sound,len:S.len,ppl:S.ppl,wins:S.wins}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
