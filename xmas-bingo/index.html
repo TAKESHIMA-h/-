@@ -4,64 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>クリスマスビンゴ</title>
-<meta name="claude:search" content="A Christmas bingo number machine for 1 to 100 with a spinning lottery drum (garapon) and a cinematic draw show. Press the button and the screen goes dark, the red drum spins hard under a spotlight with sparks and rising music, a ball pops out, rolls through a number roulette and lands with a flash, fanfare and confetti. A 10 by 10 board tracks called numbers, with undo, reset, sound and a bingo celebration. Like a bingo cage, lottery wheel or pachinko-style reveal.">
+<meta name="claude:search" content="A flashy gold-and-red Christmas bingo number machine for 1 to 100 with a spinning lottery drum (garapon) and a cinematic draw show, styled like a glittering Japanese gacha campaign page with gold metallic lettering, light bursts and a red starburst badge. Press the button and the screen goes dark, the red drum spins hard under a spotlight with sparks and rising music, a ball pops out, rolls through a number roulette and lands with a flash, fanfare and confetti. A 10 by 10 board tracks called numbers, with undo, reset, sound and a bingo celebration. Like a bingo cage, lottery wheel or pachinko-style reveal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#fdf8ee;--mut:#bcd8c9;--gold:#f4c64e;--red:#d42a33;--disp:"Dela Gothic One","Hiragino Sans",system-ui,sans-serif}
+:root{color-scheme:dark;--ink:#fff8ea;--mut:#ffd9a8;--gold:#f6c33a;--gold2:#ffe58a;--red:#e8112b;--disp:"Dela Gothic One","Hiragino Sans",system-ui,sans-serif;--gframe:linear-gradient(180deg,#fff4b8 0%,#f5c02a 38%,#9a5a00 52%,#f8d24a 70%,#fff0a0 100%)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#0a3325 radial-gradient(ellipse at 28% 42%,#16603f 0%,#0a3325 62%,#0a3325 100%) fixed;color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+body{margin:0;background:radial-gradient(ellipse 55% 42% at 50% 26%,#ff8a1f3a,transparent 70%),radial-gradient(ellipse at 50% 32%,#a10e1d 0%,#5c0612 42%,#22020a 100%) fixed #22020a;color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+.burst{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.burst::before{content:"";position:absolute;left:50%;top:26%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(#ffcf5a24 0 3deg,transparent 3deg 10deg);-webkit-mask:radial-gradient(circle,#000 3%,transparent 36%);mask:radial-gradient(circle,#000 3%,transparent 36%)}
+.burst svg{position:absolute;width:min(30vw,380px);height:auto;opacity:.75}
+.burst .b1{left:-1vw;top:2vh}
+.burst .b2{right:-1vw;top:5vh;transform:scaleX(-1)}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 header,main{position:relative;z-index:1}
-.lights{height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30'%3E%3Cpath d='M0 4Q30 16 60 4Q90 16 120 4Q150 16 180 4Q210 16 240 4' fill='none' stroke='%23031a12' stroke-width='2'/%3E%3Cg fill='%23222'%3E%3Crect x='27' y='8' width='6' height='5'/%3E%3Crect x='87' y='8' width='6' height='5'/%3E%3Crect x='147' y='8' width='6' height='5'/%3E%3Crect x='207' y='8' width='6' height='5'/%3E%3C/g%3E%3Cellipse cx='30' cy='19' rx='5' ry='7' fill='%23ff5a5a'/%3E%3Cellipse cx='90' cy='19' rx='5' ry='7' fill='%23ffd34d'/%3E%3Cellipse cx='150' cy='19' rx='5' ry='7' fill='%23ffffff'/%3E%3Cellipse cx='210' cy='19' rx='5' ry='7' fill='%236fb6ff'/%3E%3C/svg%3E") repeat-x}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:2px max(16px,3vw) 0;max-width:1600px;margin:0 auto;width:100%}
-h1{margin:0;font:400 clamp(26px,4vw,44px)/1.05 var(--disp);letter-spacing:.02em}
-#count{margin:0 0 0 auto;font:800 clamp(16px,2vw,22px)/1.2 "M PLUS Rounded 1c",sans-serif;color:var(--mut)}
-#count b{font:400 1.5em var(--disp);color:var(--gold)}
-.set{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.set button,.set select{min-height:40px}
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.75fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"stage now board";gap:12px 24px;padding:8px max(16px,3vw) 16px;max-width:1600px;width:100%;margin:0 auto}
-#stage{grid-area:stage;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0}
-#mwrap{flex:1;width:100%;min-height:220px;position:relative}
+.lights{height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30'%3E%3Cpath d='M0 4Q30 16 60 4Q90 16 120 4Q150 16 180 4Q210 16 240 4' fill='none' stroke='%23120004' stroke-width='2'/%3E%3Cg fill='%23222'%3E%3Crect x='27' y='8' width='6' height='5'/%3E%3Crect x='87' y='8' width='6' height='5'/%3E%3Crect x='147' y='8' width='6' height='5'/%3E%3Crect x='207' y='8' width='6' height='5'/%3E%3C/g%3E%3Cellipse cx='30' cy='19' rx='5' ry='7' fill='%23ffe14d'/%3E%3Cellipse cx='90' cy='19' rx='5' ry='7' fill='%2345e07a'/%3E%3Cellipse cx='150' cy='19' rx='5' ry='7' fill='%23ffffff'/%3E%3Cellipse cx='210' cy='19' rx='5' ry='7' fill='%236fb6ff'/%3E%3C/svg%3E") repeat-x}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:0 max(16px,3vw);max-width:1600px;margin:0 auto;width:100%}
+.logo{display:grid;justify-items:center;flex:0 1 auto;margin:0}
+.logo svg{width:clamp(260px,38vw,580px);height:auto;display:block;overflow:visible}
+.plaque{margin:-2px 0 0;padding:2px 20px 3px;border:2px solid transparent;border-radius:999px;background:linear-gradient(#5e0a14,#250308) padding-box,var(--gframe) border-box;font:400 clamp(13px,1.3vw,17px)/1.25 var(--disp);color:var(--gold2);letter-spacing:.1em;box-shadow:0 0 0 2px #2b0a00,0 4px 10px #0008;white-space:nowrap}
+.badge{width:clamp(78px,8vw,116px);height:auto;flex:none;transform:rotate(-10deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-10deg) scale(1.08)}}
+.spark{transform-box:fill-box;transform-origin:center;animation:tw 2.2s ease-in-out infinite}
+.spark:nth-of-type(2){animation-delay:-.7s}.spark:nth-of-type(3){animation-delay:-1.4s}
+@keyframes tw{50%{transform:scale(.35);opacity:.4}}
+.side{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 10px}
+#count{margin:0;padding:5px 16px;border:2px solid transparent;border-radius:14px;background:linear-gradient(#3a050c,#160105) padding-box,var(--gframe) border-box;font:800 clamp(14px,1.4vw,17px)/1.2 "M PLUS Rounded 1c",sans-serif;color:var(--mut);box-shadow:0 0 0 2px #2b0a00,0 6px 16px #0009;white-space:nowrap}
+#count b{font:400 1.75em var(--disp);color:transparent;background:linear-gradient(#fff6c8,#f6c33a 48%,#b87404 52%,#ffe27a);-webkit-background-clip:text;background-clip:text}
+.set{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.set button,.set select{min-height:40px;font-size:14px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.78fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"stage now board";gap:24px 22px;padding:22px max(16px,3vw) 16px;max-width:1600px;width:100%;margin:0 auto}
+.panel{position:relative;border:3px solid transparent;border-radius:22px;background:radial-gradient(ellipse at 50% 30%,#4c0a13 0%,#1a0206 78%) padding-box,var(--gframe) border-box;box-shadow:0 0 0 3px #2b0a00,0 16px 40px #000b}
+.tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);margin:0;padding:3px 20px 4px;border-radius:999px;white-space:nowrap;border:2px solid transparent;background:linear-gradient(#ff4a4a,#b0000f) padding-box,var(--gframe) border-box;font:400 15px/1.3 var(--disp);color:#fff;text-shadow:0 2px 0 #5a000c;box-shadow:0 0 0 2px #2b0a00,0 4px 10px #0009;z-index:2}
+#stage{grid-area:stage;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0;padding:18px 12px 18px}
+#mwrap{flex:1;width:100%;min-height:200px;position:relative;isolation:isolate}
+#mwrap::before{content:"";position:absolute;inset:-6% 0 0;z-index:-1;background:radial-gradient(circle at 45% 42%,#ffc24d55 0,#ff8a1f22 30%,transparent 58%),repeating-conic-gradient(from 0deg at 45% 42%,#ffd36a1f 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle at 45% 42%,#000 20%,transparent 62%);mask:radial-gradient(circle at 45% 42%,#000 20%,transparent 62%)}
 #cv{position:absolute;inset:0;width:100%;height:100%}
-#now{grid-area:now;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;text-align:center}
+#now{grid-area:now;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;text-align:center;padding:24px 12px 16px}
 .lab{margin:0;font-weight:800;color:var(--mut);font-size:15px}
-#cur{display:grid;justify-items:center;gap:6px}
-#cur .ball{--s:clamp(120px,min(27vh,21vw),280px)}
-#recent{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:52px;align-items:center}
-#recent .ball{--s:48px}
+#cur{position:relative;isolation:isolate;display:grid;justify-items:center;gap:8px;padding:12px}
+#cur::before{content:"";position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(circle,#ffc24d66 0,transparent 45%),repeating-conic-gradient(#ffd36a40 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 60%);mask:radial-gradient(circle,#000 18%,transparent 60%);pointer-events:none}
+#cur .ball{--s:clamp(110px,min(23vh,18vw),250px);box-shadow:0 0 0 4px #2b0a00,0 0 0 8px var(--gold),0 0 0 10px #2b0a00,0 0 46px #ffb02e99,0 14px 30px #000a}
+#recent{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:50px;align-items:center}
+#recent .ball{--s:46px;box-shadow:0 0 0 2px #2b0a00,0 0 0 4px #f6c33acc,0 6px 12px #0008}
 .none{margin:0;color:var(--mut);font-size:15px}
 .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
-button,select{font:800 15px/1 "M PLUS Rounded 1c",system-ui,sans-serif;color:var(--ink);background:#ffffff16;border:1px solid #ffffff38;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+button,select{font:800 15px/1 "M PLUS Rounded 1c",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#4a0a12,#22030a) padding-box,linear-gradient(#f6c33aaa,#8a5a00aa) border-box;border:1.5px solid transparent;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
 select{font-size:16px;padding:0 8px}
-label.sel{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;color:var(--mut)}
-button:hover:not(:disabled),select:hover{background:#ffffff26}
+label.sel{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--mut)}
+button:hover:not(:disabled),select:hover{background:linear-gradient(#64101a,#2e040d) padding-box,linear-gradient(#ffe27a,#c08a10) border-box}
 button:disabled,select:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#bingo{background:var(--gold);color:#3a2300;border-color:var(--gold)}
-#bingo:hover:not(:disabled){background:#ffd76e}
-#spin{position:relative;overflow:hidden;display:grid;justify-items:center;gap:4px;background:linear-gradient(#ec4c54,#b71c25);border:3px solid var(--gold);border-radius:999px;padding:12px clamp(36px,6vw,72px) 10px;min-height:72px;box-shadow:0 6px 0 #6e0c12,0 12px 28px #0008;color:#fff;transition:transform .08s,box-shadow .08s}
-#spin::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,#ffffff60,transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%,55%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(600%)}}
-#spin #spl{font:400 clamp(26px,3.4vw,38px)/1 var(--disp);letter-spacing:.06em}
-#spin small{font:800 13px/1 "M PLUS Rounded 1c",sans-serif;opacity:.85}
-#spin:hover:not(:disabled){background:linear-gradient(#f45a62,#c42029)}
-#spin:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 #6e0c12,0 6px 14px #0008}
-#spin:disabled{opacity:.75}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+#bingo{color:#3a1500;background:linear-gradient(180deg,#fff4b8,#f6c33a 48%,#c98a12 52%,#ffe27a) padding-box,linear-gradient(#2b0a00,#2b0a00) border-box;font-family:var(--disp);font-weight:400;letter-spacing:.04em}
+#bingo:hover:not(:disabled){background:linear-gradient(180deg,#fffbe0,#ffd84a 48%,#e0a020 52%,#fff0a0) padding-box,linear-gradient(#2b0a00,#2b0a00) border-box}
+#spin{position:relative;overflow:hidden;display:grid;justify-items:center;gap:4px;width:min(100%,420px);border:4px solid transparent;border-radius:999px;padding:12px 24px 10px;min-height:78px;background:linear-gradient(180deg,#ff7a66 0%,#e8112b 46%,#a3000e 100%) padding-box,var(--gframe) border-box;box-shadow:0 0 0 3px #2b0a00,0 7px 0 #4a0008,0 14px 30px #000a,0 0 44px #ff9a2e66;color:#fff;transition:transform .08s,box-shadow .08s}
+#spin::before{content:"";position:absolute;left:8%;right:8%;top:3px;height:42%;border-radius:999px;background:linear-gradient(#ffffff70,#ffffff00);pointer-events:none}
+#spin::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,#ffffff80,transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,50%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(600%)}}
+#spin #spl{position:relative;font:400 clamp(28px,3.4vw,40px)/1 var(--disp);letter-spacing:.08em;text-shadow:-2px -2px 0 #5a000c,2px -2px 0 #5a000c,-2px 2px 0 #5a000c,2px 2px 0 #5a000c,0 5px 0 #3a0006}
+#spin small{position:relative;font:800 13px/1 "M PLUS Rounded 1c",sans-serif;color:var(--gold2);text-shadow:0 1px 2px #5a000c}
+#spin:hover:not(:disabled){filter:brightness(1.08)}
+#spin:active:not(:disabled){transform:translateY(5px);box-shadow:0 0 0 3px #2b0a00,0 2px 0 #4a0008,0 6px 14px #000a}
+#spin:disabled{opacity:.7}
 #spin:disabled::after{animation:none;opacity:0}
 .ball{--s:60px;position:relative;width:var(--s);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--s)*.33);background:radial-gradient(circle at 36% 30%,#fff 0,var(--bc) 22%,var(--bc) 55%,var(--bd) 100%);box-shadow:0 calc(var(--s)*.05) calc(var(--s)*.12) #0007}
 .ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 40% 26% at 34% 22%,#ffffffb0,transparent);pointer-events:none}
 .ball span{width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e4e4e4);color:#141414;display:grid;place-content:center;box-shadow:inset 0 0 0 calc(var(--s)*.012) #0003}
 .ball i{font:400 1em/1 var(--disp);font-style:normal;letter-spacing:-.03em}
 .ball.d3 i{font-size:.72em}
-.ball.q{--bc:#f4c64e;--bd:#8a5a04}
-#board{grid-area:board;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;padding:10px;border-radius:16px;background:#00000038}
-.cell{display:grid;place-items:center;border-radius:8px;font:400 clamp(13px,2.3vh,24px)/1 var(--disp);background:#ffffff0e;color:#ffffff66;transition:background .3s,color .3s}
-.cell.on{background:var(--gold);color:#3a2300}
-.cell.last{background:var(--red);color:#fff;box-shadow:0 0 0 3px var(--gold)}
-#th{position:fixed;inset:0;z-index:30;opacity:0;transition:opacity .35s;background:#010604}
+.ball.q{--bc:#f6c33a;--bd:#8a5a04}
+#board{grid-area:board;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;padding:24px 12px 12px}
+.cell{display:grid;place-items:center;border-radius:9px;font:400 clamp(13px,2.2vh,22px)/1 var(--disp);background:linear-gradient(#ffffff12,#ffffff05);color:#ffd9a866;box-shadow:inset 0 0 0 1px #f6c33a2e;transition:background .3s,color .3s}
+.cell.on{background:linear-gradient(180deg,#fff4b8 0%,#f6c33a 46%,#c98a12 54%,#ffe27a 100%);color:#3a1500;box-shadow:inset 0 0 0 1px #fff8,0 2px 6px #0008}
+.cell.last{background:linear-gradient(#ff6a5a,#c4001a);color:#fff;text-shadow:0 2px 0 #5a000c;box-shadow:0 0 0 3px var(--gold2),0 0 18px #ffcf4a;animation:glowp 1.2s ease-in-out infinite;position:relative;z-index:1}
+.cell.d3{font-size:clamp(13px,1.7vh,18px);letter-spacing:-.04em}
+@keyframes glowp{50%{box-shadow:0 0 0 3px var(--gold2),0 0 34px #ffcf4a}}
+#th{position:fixed;inset:0;z-index:30;opacity:0;transition:opacity .35s;background:#0a0103}
 #th.on{opacity:1}
 #th[hidden]{display:none}
 #th.done{cursor:pointer}
@@ -70,55 +90,84 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
 #cap.on{opacity:1}
 #capn{margin:0;font:400 clamp(22px,4.4vmin,44px)/1.1 var(--disp);color:#fff;text-shadow:0 2px 14px #000}
 #cap .tap{margin:0;font-weight:800;font-size:15px;color:var(--mut)}
-dialog{border:0;border-radius:18px;background:#fdf8ee;color:#1d1d1d;padding:24px;max-width:min(440px,92vw);font-size:17px}
+dialog{border:3px solid transparent;border-radius:18px;background:linear-gradient(#fffaf0,#fff1d6) padding-box,var(--gframe) border-box;color:#1d1d1d;padding:24px;max-width:min(440px,92vw);font-size:17px}
 dialog::backdrop{background:#000b}
 dialog p{margin:0 0 18px;font-weight:800}
 dialog .row{display:flex;gap:10px;justify-content:flex-end}
-dialog button{color:#1d1d1d;background:#0000000f;border-color:#0003}
+dialog button{color:#1d1d1d;background:#0000000f;border:1px solid #0003}
+dialog button:hover:not(:disabled){background:#0000001c;border-color:#0004}
 dialog button.warn{background:var(--red);color:#fff;border-color:var(--red)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1100px){
  html,body{height:auto}
  body{min-height:100%}
  main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:none;grid-template-areas:"stage now" "board board"}
- #mwrap{flex:none;height:min(46vw,420px)}
- #cur .ball{--s:clamp(120px,26vw,240px)}
+ #mwrap{flex:none;height:min(42vw,400px)}
+ #cur .ball{--s:clamp(110px,24vw,230px)}
  #board{grid-auto-rows:clamp(32px,5vw,46px)}
 }
 @media(max-width:640px){
+ .hero{justify-content:center}
+ .side{margin-left:0;justify-content:center}
+ .logo svg{width:min(70vw,360px)}
  main{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "now" "board"}
- #mwrap{height:min(74vw,430px)}
- #cur .ball{--s:min(44vw,220px)}
- #count{margin-left:0}
- .bar h1{flex:1 1 auto}
- #board{gap:3px;padding:8px;grid-auto-rows:34px}
+ #mwrap{height:min(70vw,400px)}
+ #cur .ball{--s:min(42vw,210px)}
+ #board{gap:3px;padding:22px 8px 8px;grid-auto-rows:34px}
+ .cell,.cell.d3{font-size:13px}
+ .burst svg{width:44vw;opacity:.5}
 }
-@media(prefers-reduced-motion:reduce){.cell{transition:none}#spin::after{animation:none;opacity:0}}
+@media(prefers-reduced-motion:reduce){.cell,.cell.last{transition:none;animation:none}#spin::after{animation:none;opacity:0}.badge,.spark{animation:none}}
 </style>
 </head>
 <body>
+<div class="burst" aria-hidden="true"><svg class="b1" viewBox="0 0 300 320" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20L70 70L52 92L120 140L100 168L190 230L170 252L260 300M120 140L160 128L196 150M70 70L104 52L140 66" stroke="#ffb02e" stroke-width="12" opacity=".25"/><path d="M10 20L70 70L52 92L120 140L100 168L190 230L170 252L260 300M120 140L160 128L196 150M70 70L104 52L140 66" stroke="#ffd34d" stroke-width="3.5"/><path d="M10 20L70 70L52 92L120 140L100 168L190 230L170 252L260 300" stroke="#fffbe6" stroke-width="1.4"/></g></svg><svg class="b2" viewBox="0 0 300 320" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20L70 70L52 92L120 140L100 168L190 230L170 252L260 300M120 140L160 128L196 150M70 70L104 52L140 66" stroke="#ffb02e" stroke-width="12" opacity=".25"/><path d="M10 20L70 70L52 92L120 140L100 168L190 230L170 252L260 300M120 140L160 128L196 150M70 70L104 52L140 66" stroke="#ffd34d" stroke-width="3.5"/><path d="M10 20L70 70L52 92L120 140L100 168L190 230L170 252L260 300" stroke="#fffbe6" stroke-width="1.4"/></g></svg></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <header>
  <div class="lights" aria-hidden="true"></div>
- <div class="bar">
-  <h1>クリスマスビンゴ</h1>
-  <p id="count">のこり <b>100</b></p>
-  <div class="set">
-   <button id="snd" type="button" aria-pressed="true">音：オン</button>
-   <label class="sel" for="len">演出
-    <select id="len"><option value="0">短め</option><option value="1">ふつう</option><option value="2">長め・派手</option></select>
-   </label>
-   <button id="fs" type="button">全画面</button>
+ <div class="hero">
+  <h1 class="logo">
+   <svg viewBox="0 0 830 132" role="img" aria-label="クリスマスビンゴ">
+    <defs>
+     <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe2"/><stop offset=".28" stop-color="#ffe680"/><stop offset=".5" stop-color="#f6b91c"/><stop offset=".52" stop-color="#9a5600"/><stop offset=".56" stop-color="#d99a1c"/><stop offset=".78" stop-color="#ffd84a"/><stop offset="1" stop-color="#fff3b0"/></linearGradient>
+     <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#c8860f"/><stop offset=".56" stop-color="#6e3a00"/><stop offset="1" stop-color="#ffd45a"/></linearGradient>
+    </defs>
+    <text font-family="'Dela Gothic One',sans-serif" font-size="92" x="415" y="100" text-anchor="middle" textLength="790" lengthAdjust="spacingAndGlyphs" stroke-linejoin="round" fill="#000" stroke="#000" stroke-width="26" opacity=".55" transform="translate(0 8)">クリスマスビンゴ</text>
+    <text font-family="'Dela Gothic One',sans-serif" font-size="92" x="415" y="100" text-anchor="middle" textLength="790" lengthAdjust="spacingAndGlyphs" stroke-linejoin="round" fill="#2b0a00" stroke="#2b0a00" stroke-width="26">クリスマスビンゴ</text>
+    <text font-family="'Dela Gothic One',sans-serif" font-size="92" x="415" y="100" text-anchor="middle" textLength="790" lengthAdjust="spacingAndGlyphs" stroke-linejoin="round" fill="url(#gr)" stroke="url(#gr)" stroke-width="12">クリスマスビンゴ</text>
+    <text font-family="'Dela Gothic One',sans-serif" font-size="92" x="415" y="100" text-anchor="middle" textLength="790" lengthAdjust="spacingAndGlyphs" stroke-linejoin="round" fill="url(#gf)" stroke="#6a3300" stroke-width="1.2">クリスマスビンゴ</text>
+    <g fill="#fffbe6"><path class="spark" transform="translate(22 24)" d="M0-16Q2.4-2.4 16 0Q2.4 2.4 0 16Q-2.4 2.4-16 0Q-2.4-2.4 0-16Z"/><path class="spark" transform="translate(808 18) scale(.8)" d="M0-16Q2.4-2.4 16 0Q2.4 2.4 0 16Q-2.4 2.4-16 0Q-2.4-2.4 0-16Z"/><path class="spark" transform="translate(785 120) scale(.6)" d="M0-16Q2.4-2.4 16 0Q2.4 2.4 0 16Q-2.4 2.4-16 0Q-2.4-2.4 0-16Z"/></g>
+   </svg>
+   <span class="plaque">CHRISTMAS BINGO PARTY</span>
+  </h1>
+  <svg class="badge" viewBox="0 0 128 128" role="img" aria-label="メリークリスマス！">
+   <defs><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#b8000f"/></linearGradient></defs>
+   <polygon points="64.0,1.0 72.7,14.8 85.5,4.8 89.0,20.7 104.5,15.7 102.3,31.9 118.6,32.5 111.0,46.9 126.0,53.1 114.0,64.0 126.0,74.9 111.0,81.1 118.6,95.5 102.3,96.1 104.5,112.3 89.0,107.3 85.5,123.2 72.7,113.2 64.0,127.0 55.3,113.2 42.5,123.2 39.0,107.3 23.5,112.3 25.7,96.1 9.4,95.5 17.0,81.1 2.0,74.9 14.0,64.0 2.0,53.1 17.0,46.9 9.4,32.5 25.7,31.9 23.5,15.7 39.0,20.7 42.5,4.8 55.3,14.8" fill="#ffe14d" stroke="#2b0a00" stroke-width="3" stroke-linejoin="round"/>
+   <polygon points="64.0,8.0 71.6,20.7 83.2,11.4 86.0,25.9 100.0,21.1 97.7,35.7 112.5,36.0 105.3,49.0 119.1,54.3 108.0,64.0 119.1,73.7 105.3,79.0 112.5,92.0 97.7,92.3 100.0,106.9 86.0,102.1 83.2,116.6 71.6,107.3 64.0,120.0 56.4,107.3 44.8,116.6 42.0,102.1 28.0,106.9 30.3,92.3 15.5,92.0 22.7,79.0 8.9,73.7 20.0,64.0 8.9,54.3 22.7,49.0 15.5,36.0 30.3,35.7 28.0,21.1 42.0,25.9 44.8,11.4 56.4,20.7" fill="url(#br)"/>
+   <g font-family="'Dela Gothic One',sans-serif" text-anchor="middle" fill="#fff" stroke="#6a0010" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+    <text x="64" y="58" font-size="22" textLength="70" lengthAdjust="spacingAndGlyphs">メリー</text>
+    <text x="64" y="84" font-size="19" textLength="84" lengthAdjust="spacingAndGlyphs" fill="#ffe14d">クリスマス!</text>
+   </g>
+  </svg>
+  <div class="side">
+   <p id="count">のこり <b>100</b></p>
+   <div class="set">
+    <button id="snd" type="button" aria-pressed="true">音：オン</button>
+    <label class="sel" for="len">演出
+     <select id="len"><option value="0">短め</option><option value="1">ふつう</option><option value="2">長め・派手</option></select>
+    </label>
+    <button id="fs" type="button">全画面</button>
+   </div>
   </div>
  </div>
 </header>
 <main>
- <section id="stage">
+ <section id="stage" class="panel">
   <div id="mwrap"><canvas id="cv" role="img" aria-label="ガラポン（抽選機）"></canvas></div>
   <button id="spin" type="button"><span id="spl">まわす！</span><small>スペースキーでもOK</small></button>
  </section>
- <section id="now" aria-label="いまの番号">
-  <p class="lab">いまの番号</p>
+ <section id="now" class="panel" aria-label="いまの番号">
+  <p class="tag">いまの番号</p>
   <div id="cur"></div>
   <p class="lab">これまでの番号（新しい順）</p>
   <div id="recent"></div>
@@ -128,7 +177,7 @@ dialog button.warn{background:var(--red);color:#fff;border-color:var(--red)}
    <button id="reset" type="button">はじめから</button>
   </div>
  </section>
- <section id="board" aria-label="出た番号の一覧"></section>
+ <section id="board" class="panel" aria-label="出た番号の一覧"></section>
 </main>
 <div id="th" hidden>
  <canvas id="tc" aria-hidden="true"></canvas>
@@ -163,8 +212,8 @@ const hexA=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)
 
 /* ---------- board & panels ---------- */
 function buildBoard(){
- let h='';for(let n=1;n<=N;n++)h+=`<div class="cell" id="n${n}">${n}</div>`;
- $('board').innerHTML=h;
+ let h='';for(let n=1;n<=N;n++)h+=`<div class="cell${n>99?' d3':''}" id="n${n}">${n}</div>`;
+ $('board').innerHTML='<p class="tag">出た番号</p>'+h;
 }
 function render(){
  const d=S.drawn,last=d[d.length-1],set=new Set(d);
@@ -476,7 +525,7 @@ function startShow(kind){
  sh={kind,L,T:0,ph:'',pt:0,gold:false,feint:false,feintDone:false,yok:false,f2:0,cam:baseCam(),z:.9,shake:0,sx:0,sy:0,flash:0,rays:0,rayRot:0,rainbow:false,
   mA:1,bg:0,big:false,label:'?',lc:9,flip:-9,nextAt:0,punch:0,texts:[],rings:[],streak:0,done:false,closing:false,acc:0,jac:0,spk:0,roll:0,li:0,bp:null,hg:0,revealed:false,camFrom:null};
  parts=[];
- const C=['#ffcf4a','#ff5a5a','#7dffb0','#ffffff','#6fb6ff'];
+ const C=['#ffcf4a','#ff5a5a','#ffb02e','#ffffff','#ffe9a8'];
  bok=Array.from({length:18},()=>({x:Math.random()*vw,y:Math.random()*vh,r:20+Math.random()*90,c:C[Math.floor(Math.random()*5)],a:.05+Math.random()*.12,v:6+Math.random()*16,p:Math.random()*6}));
  cap.classList.remove('on');th.classList.remove('done');th.hidden=false;void th.offsetWidth;th.classList.add('on');
  if(kind==='draw'){sh.gold=Math.random()<.12;sh.feint=!RM.matches&&Math.random()<L.feint;go('in')}
@@ -673,14 +722,14 @@ function tdraw(dt){
  const c=tc,s=sh;ctx=c;
  c.setTransform(tdpr,0,0,tdpr,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
  let g=c.createRadialGradient(vw/2,vh*.48,0,vw/2,vh*.48,Math.hypot(vw,vh)*.62);
- g.addColorStop(0,s.rainbow?'#2c1d06':'#0e2c20');g.addColorStop(1,'#010503');
+ g.addColorStop(0,s.rainbow?'#2c1d06':'#3e0710');g.addColorStop(1,'#0a0103');
  c.fillStyle=g;c.fillRect(0,0,vw,vh);
  c.save();c.globalCompositeOperation='lighter';
  for(const b of bok){b.y-=b.v*dt;b.p+=dt;if(b.y<-b.r){b.y=vh+b.r;b.x=Math.random()*vw}c.globalAlpha=b.a*(.75+.25*Math.sin(b.p*1.3));c.drawImage(disc(b.c),b.x-b.r,b.y-b.r,b.r*2,b.r*2)}
  c.restore();
  const dc=w2s(CX+OX*.5,CY+OY*.5),bc=[vw/2+s.sx,vh*.45+s.sy],rc=s.big||s.kind==='bingo'?bc:s.ph==='zoom'?lp2(dc,bc,s.bg):dc;
  const bcol=s.big?(s.gold&&s.revealed?'#ffd76e':COL[s.lc]):'#ffd76e';
- if(s.rays>.01)rays(c,rc[0],rc[1],s.rays,s.rayRot,s.rainbow,bcol);
+ if(s.rays>.01)rays(c,rc[0],rc[1],s.rays,s.rayRot,s.rainbow,'#ffd76e');
  if(s.mA>0){
   c.save();c.globalAlpha=s.mA;
   spotlight(c,dc[0],w2s(0,YB+30)[1],s.cam.s);
@@ -766,13 +815,13 @@ function snowFit(){
  const d=Math.min(window.devicePixelRatio||1,2);sw=innerWidth;shh=innerHeight;
  sn.width=sw*d;sn.height=shh*d;sx.setTransform(d,0,0,d,0,0);
  const n=Math.round(Math.min(90,sw*shh/14000));
- fl=Array.from({length:n},()=>({x:Math.random()*sw,y:Math.random()*shh,r:1+Math.random()*2.6,v:12+Math.random()*30,p:Math.random()*6}));
+ fl=Array.from({length:n},()=>({x:Math.random()*sw,y:Math.random()*shh,r:.8+Math.random()*2.2,v:10+Math.random()*26,p:Math.random()*6,c:Math.random()<.65?'#ffd76e':'#ffffff'}));
  snowDraw();
 }
 function snowDraw(){
- sx.clearRect(0,0,sw,shh);sx.fillStyle='rgba(255,255,255,.7)';sx.beginPath();
- for(const f of fl){sx.moveTo(f.x+f.r,f.y);sx.arc(f.x,f.y,f.r,0,TAU)}
- sx.fill();
+ sx.clearRect(0,0,sw,shh);
+ for(const f of fl){sx.globalAlpha=.3+.7*Math.abs(Math.sin(f.p*1.7));sx.fillStyle=f.c;sx.beginPath();sx.arc(f.x,f.y,f.r,0,TAU);sx.fill();if(f.r>2.2){sx.fillRect(f.x-f.r*2.6,f.y-.5,f.r*5.2,1);sx.fillRect(f.x-.5,f.y-f.r*2.6,1,f.r*5.2)}}
+ sx.globalAlpha=1;
 }
 function snowStep(dt){
  if(RM.matches)return;
