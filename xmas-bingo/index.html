@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>クリスマスビンゴ</title>
-<meta name="claude:search" content="A flashy gold-and-red Christmas bingo number machine for 1 to 100 with a spinning lottery drum (garapon) and a cinematic draw show, styled like a glittering Japanese gacha campaign page with gold metallic lettering, light bursts and a red starburst badge. Press the button and the screen goes dark, the red drum spins hard under a spotlight with sparks and rising music, a ball pops out, rolls through a number roulette and lands with a flash, fanfare and confetti. Every 5th draw gets a special gold show, and the draws where a first bingo is statistically most likely for the set number of players get red-alert and rainbow shows, with a live meter of the chance of a bingo on the next draw. A 10 by 10 board tracks called numbers, with undo, reset, sound and a bingo celebration. Like a bingo cage, lottery wheel or pachinko-style reveal.">
+<meta name="claude:search" content="A flashy gold-and-red Christmas bingo number machine for 1 to 75 with a spinning lottery drum (garapon) and a cinematic draw show, styled like a glittering Japanese gacha campaign page with gold metallic lettering, light bursts and a red starburst badge. Press the button and the screen goes dark, the red drum spins hard under a spotlight with sparks and rising music, a ball pops out, rolls through a number roulette and lands with a flash, fanfare and confetti. Every 5th draw gets a special gold show, and the draws where a first bingo is statistically most likely for the set number of players get red-alert and rainbow shows, with a live meter of the chance of a bingo on the next draw. A 10 by 10 board tracks called numbers, with undo, reset, sound and a bingo celebration. Like a bingo cage, lottery wheel or pachinko-style reveal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
@@ -169,7 +169,7 @@ dialog button.warn{background:var(--red);color:#fff;border-color:var(--red)}
    </g>
   </svg>
   <div class="side">
-   <p id="count">のこり <b>100</b></p>
+   <p id="count">のこり <b>75</b></p>
    <div class="set">
     <button id="snd" type="button" aria-pressed="true">音：オン</button>
     <label class="sel" for="len">演出
@@ -217,15 +217,15 @@ dialog button.warn{background:var(--red);color:#fff;border-color:var(--red)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const N=100,TAU=Math.PI*2,KEY='xmas-bingo-v1';
+const N=75,TAU=Math.PI*2,KEY='xmas-bingo-v1';
 const COL=['#e0393e','#f2792b','#f2b81d','#2fa35a','#1fa6a6','#2f73e0','#5b4fd6','#a24fd0','#e2509a','#c9d1d9'];
 const DK=['#6e0e13','#8a3a08','#875f03','#10502a','#0a5252','#123d82','#251e70','#4d1a6b','#741746','#5c6670'];
 const RB=['#ff4d4d','#ffa53d','#ffe14d','#5dff8a','#4dd8ff','#6e7bff','#d66bff'];
-const grp=n=>Math.floor((n-1)/10);
+const G5=[0,2,3,5,7],grp=n=>G5[Math.min(4,Math.floor((n-1)/15))]; // B・I・N・G・O の列（15個ずつ）で色分け
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const S={drawn:[],sound:true,len:1,ppl:30,wins:0};
-/* 1枚のカード（5×5・まん中FREE・1〜100）が k 回目までに1列そろう確率（厳密計算） */
-const F1=[0,0,0,0,1e-06,5e-06,1.6e-05,3.8e-05,7.7e-05,0.000142,0.000241,0.000386,0.000589,0.000866,0.001233,0.00171,0.002318,0.003081,0.004024,0.005176,0.006567,0.008231,0.010202,0.012519,0.015221,0.018349,0.021949,0.026064,0.030743,0.036032,0.04198,0.048638,0.056052,0.064273,0.073346,0.083318,0.094231,0.106124,0.119034,0.132992,0.148023,0.164146,0.181375,0.199713,0.219157,0.239693,0.261299,0.283942,0.307578,0.332151,0.357597,0.383838,0.410785,0.438343,0.4664,0.494842,0.523542,0.552368,0.581183,0.609845,0.638211,0.666136,0.693478,0.7201,0.745869,0.77066,0.794359,0.816864,0.838086,0.857953,0.876407,0.893409,0.908939,0.922994,0.935591,0.946762,0.956558,0.965045,0.972301,0.978417,0.983492,0.987631,0.990943,0.993538,0.995523,0.997001,0.998068,0.998811,0.999307,0.999622,0.99981,0.999914,0.999966,0.999989,0.999997,1,1,1,1,1,1];
+/* 1枚のカード（5×5・まん中FREE・1〜75）が k 回目までに1列そろう確率（厳密計算） */
+const F1=[0,0,0,0,0.000003,0.000017,0.000052,0.000125,0.000256,0.000473,0.000808,0.0013,0.001995,0.002947,0.004216,0.005872,0.007989,0.010653,0.013954,0.017993,0.022874,0.02871,0.035616,0.043712,0.05312,0.063961,0.076353,0.090408,0.106232,0.123916,0.143539,0.16516,0.188814,0.214512,0.242233,0.271928,0.303508,0.336849,0.371789,0.408129,0.445631,0.484023,0.523003,0.56224,0.601387,0.640081,0.677958,0.714658,0.749837,0.783176,0.814392,0.843246,0.869552,0.893182,0.91407,0.932215,0.947681,0.960588,0.971114,0.979475,0.985926,0.990739,0.994194,0.996563,0.998104,0.999041,0.999566,0.999831,0.999947,0.999988,0.999999,1,1,1,1,1];
 const h1=k=>{const a=F1[k-1],b=F1[k];return a>=1?1:(b-a)/(1-a)};
 function firstStats(P){
  const G=k=>1-Math.pow(1-F1[k],P);let mode=1,best=-1;const q=t=>{for(let k=1;k<=N;k++)if(G(k)>=t)return k;return N};
