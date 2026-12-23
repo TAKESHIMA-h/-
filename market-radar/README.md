@@ -6,6 +6,8 @@
 - `update.py` … 株価とニュースを取得し、`data.json` と `index.html` を作る(`python3 update.py`)
 - `history.json` … 予想の記録。答え合わせに使うので、過去の行は消したり直したりしない
 - `template.html` … 画面。`index.html` は自動生成なので直接直さない
+- `charts.json` … 折れ線グラフ用の終値(自動生成)
+- `worker.src.js` … 1分ごとに株価を取り次ぐCloudflare Workerの元。`worker.js` は画面込みの完成品(自動生成)
 - `test_update.py` … 計算のテスト(`python3 -m unittest test_update`)
 
 ## 調査で更新するときの決まり

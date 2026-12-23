@@ -39,7 +39,12 @@ class T(unittest.TestCase):
         t = int(dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc).timestamp())
         raw = json.dumps({"chart": {"result": [{"meta": {"gmtoffset": 32400}, "timestamp": [t - 86400, t, t + 86400],
             "indicators": {"quote": [{"close": [10, None, 11]}], "adjclose": [{"adjclose": [5, None, 6]}]}}]}})
-        self.assertEqual(u.parse_yahoo(raw, "2026-12-21"), ([("2026-12-20", 5)], 10))
+        self.assertEqual(u.parse_yahoo(raw, "2026-12-21"), ([("2026-12-20", 5)], [("2026-12-20", 10)]))
+
+    def test_chart_keeps_first_and_last(self):
+        c = series(lambda i: i + 1)
+        g = u.chart_points(c)
+        self.assertEqual((g["p"][0], g["p"][-1], len(g["d"])), (1, 1300, 211 + u.YEAR))
 
     def test_broken_split_rejected(self):
         t = 1700000000

@@ -23,7 +23,7 @@ def get(url):
 
 
 def parse_yahoo(raw, today):
-    """[(日付, 調整後終値)] と、最後の実際の終値を返す。取引中の値は使わない。"""
+    """[(日付, 配当込みの調整後終値)] と [(日付, 画面に出す終値)] を返す。取引中の値は使わない。"""
     res = json.loads(raw)["chart"]["result"][0]
     ind = res["indicators"]
     close = ind["quote"][0]["close"]
@@ -39,12 +39,34 @@ def parse_yahoo(raw, today):
     for a, b in zip(days, days[1:]):
         if not .6 < rows[b][0] / rows[a][0] < 1.67:
             raise ValueError(f"{b} の値が不自然に飛んでいる")
-    return [(d, rows[d][0]) for d in days], rows[days[-1]][1]
+    return [(d, rows[d][0]) for d in days], [(d, rows[d][1]) for d in days]
 
 
 def fetch_series(sym, today):
     q = urllib.parse.quote(sym)
     return parse_yahoo(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?range=10y&interval=1d"), today)
+
+
+def parse_live(raw):
+    """今の値段、前の日の終値、今日の5分ごとの値動き。worker.src.js の live() と同じ形にする。"""
+    res = json.loads(raw)["chart"]["result"][0]
+    m = res["meta"]
+    ps = res["indicators"]["quote"][0].get("close") or []
+    return {"p": m["regularMarketPrice"], "prev": m["previousClose"], "t": m["regularMarketTime"],
+            "pts": [[t, x] for t, x in zip(res.get("timestamp") or [], ps) if x]}
+
+
+def fetch_live(sym):
+    q = urllib.parse.quote(sym)
+    return parse_live(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?range=1d&interval=5m"))
+
+
+def chart_points(c):
+    """折れ線グラフ用。直近1年は毎日、それより前は5営業日ごと。日付は1970年からの日数。"""
+    old, new = c[:-YEAR], c[-YEAR:]
+    pts = old[::5] + new
+    epoch = dt.date(1970, 1, 1)
+    return {"d": [(dt.date.fromisoformat(d) - epoch).days for d, _ in pts], "p": [round(x, 1) for _, x in pts]}
 
 
 def fetch_news(q, n=3):
@@ -155,25 +177,34 @@ def main():
     if "--no-fetch" in sys.argv:
         prices, bench, market = old.get("prices", {}), old.get("bench"), old.get("market", {})
         news, graded, errors = old.get("news", {}), old.get("graded"), old.get("errors", [])
-        updated = old.get("updated")
+        updated, charts, live = old.get("updated"), load("charts.json", {}), old.get("live", {})
     else:
-        prices, market, news, series, errors = {}, {}, {}, {}, []
+        prices, market, news, series, errors, charts, live = {}, {}, {}, {}, [], {}, {}
         codes = {t["code"] for t in research["themes"]} | {c for e in log for c in e["codes"]}
         syms = [BENCH, "^N225", "JPY=X"] + [c + ".T" for c in sorted(codes)]
         pool = ThreadPoolExecutor(4)
         jobs = [(sym, pool.submit(fetch_series, sym, today)) for sym in syms]
+        ljobs = [(sym, pool.submit(fetch_live, sym)) for sym in syms if sym != BENCH]
         njobs = [(t["id"], pool.submit(fetch_news, t["name"].split("(")[0])) for t in research["themes"]]
         for sym, job in jobs:
             try:
-                s, close = job.result()
+                s, closes = job.result()
+                close = closes[-1][1]
                 key = sym[:-2] if sym.endswith(".T") and sym != BENCH else sym
                 series[key] = s
                 if sym in ("^N225", "JPY=X"):
                     market[sym] = {"close": close, "date": s[-1][0], "r1": s[-1][1] / s[-1 - YEAR][1] - 1}
                 else:
                     prices[key] = {**metrics(s), "close": close, "date": s[-1][0]}
+                    if sym != BENCH:
+                        charts[key] = chart_points(closes)
             except Exception as e:  # 1銘柄の失敗で全体を止めない。画面には「取得できず」と出す
                 errors.append(f"{sym}: {type(e).__name__}: {e}")
+        for sym, job in ljobs:
+            try:
+                live[sym] = job.result()
+            except Exception as e:
+                errors.append(f"live {sym}: {type(e).__name__}: {e}")
         for tid, job in njobs:
             try:
                 news[tid] = job.result()
@@ -191,15 +222,22 @@ def main():
             dump("history.json", log)
         graded = grade(log, series)
     data = {"updated": updated, "prices": prices, "bench": bench, "market": market,
-            "news": news, "graded": graded, "errors": errors}
+            "news": news, "graded": graded, "live": live, "errors": errors}
     dump("data.json", data)
+    (HERE / "charts.json").write_text(json.dumps(charts, separators=(",", ":")) + "\n", "utf-8")
     view = {k: research[k] for k in ("researched_on", "summary", "macro", "events")}
-    view.update(updated=updated, bench=bench, market=market, news=news, graded=graded, top=top,
+    view.update(updated=updated, bench=bench, market=market, news=news, graded=graded, top=top, live=live,
+                charts={r["code"]: charts[r["code"]] for r in top if r["code"] in charts},
                 log=[{"date": e["date"], "codes": e["codes"]} for e in log])
     blob = json.dumps(view, ensure_ascii=False).replace("<", "\\u003c")
     html = (HERE / "template.html").read_text("utf-8")
     assert html.count("/*DATA*/null") == 1
-    (HERE / "index.html").write_text(html.replace("/*DATA*/null", blob), "utf-8")
+    page = html.replace("/*DATA*/null", blob)
+    (HERE / "index.html").write_text(page, "utf-8")
+    # Cloudflare Workersに置く版。同じ画面に、1分ごとの株価の取り次ぎを足したもの
+    syms = [r["code"] + ".T" for r in top] + ["^N225", "JPY=X"]
+    src = (HERE / "worker.src.js").read_text("utf-8")
+    (HERE / "worker.js").write_text(src.replace("/*SYMS*/[]", json.dumps(syms)).replace('/*PAGE*/""', json.dumps(page, ensure_ascii=False)), "utf-8")
     for i, r in enumerate(top, 1):
         print(i, r["code"], r["name"], r["score"], f"(根拠{r['evidence']} 株価{r['trend']})")
     print("取得エラー:", *(errors or ["なし"]), sep="\n  ")
