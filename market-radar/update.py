@@ -115,7 +115,7 @@ def trend_score(m, bench_r1):
     return round(10 * clamp(m["cagr5"] / .25)
                  + 10 * clamp((m["r1"] - bench_r1 + .2) / .4)
                  + 10 * clamp((m["vs200"] + .1) / .2)
-                 + 10 * clamp((m["maxdd"] + .7) / .5))
+                 + 10 * clamp((m["maxdd"] + .7) / .5), 1)
 
 
 def rank(themes, prices, bench_r1):
@@ -124,7 +124,7 @@ def rank(themes, prices, bench_r1):
         m = prices.get(t["code"])
         ts = trend_score(m, bench_r1) if m and bench_r1 is not None else None
         rows.append({**t, "evidence": sum(t["s"]), "trend": ts, "m": m,
-                     "score": sum(t["s"]) + (ts or 0)})
+                     "score": round(sum(t["s"]) + (ts or 0), 1)})
     rows.sort(key=lambda r: (-r["score"], r["code"]))
     return rows[:10]
 
@@ -184,7 +184,7 @@ def main():
         syms = [BENCH, "^N225", "JPY=X"] + [c + ".T" for c in sorted(codes)]
         pool = ThreadPoolExecutor(4)
         jobs = [(sym, pool.submit(fetch_series, sym, today)) for sym in syms]
-        ljobs = [(sym, pool.submit(fetch_live, sym)) for sym in syms if sym != BENCH]
+        ljobs = [(sym, pool.submit(fetch_live, sym)) for sym in syms]
         njobs = [(t["id"], pool.submit(fetch_news, t["name"].split("(")[0])) for t in research["themes"]]
         for sym, job in jobs:
             try:
@@ -226,7 +226,7 @@ def main():
     dump("data.json", data)
     (HERE / "charts.json").write_text(json.dumps(charts, separators=(",", ":")) + "\n", "utf-8")
     view = {k: research[k] for k in ("researched_on", "summary", "macro", "events")}
-    view.update(updated=updated, bench=bench, market=market, news=news, graded=graded, top=top, live=live,
+    view.update(updated=updated, bench=bench, market=market, news=news, graded=graded, top=top, live=live, bsym=BENCH,
                 charts={r["code"]: charts[r["code"]] for r in top if r["code"] in charts},
                 log=[{"date": e["date"], "codes": e["codes"]} for e in log])
     blob = json.dumps(view, ensure_ascii=False).replace("<", "\\u003c")
@@ -234,8 +234,8 @@ def main():
     assert html.count("/*DATA*/null") == 1
     page = html.replace("/*DATA*/null", blob)
     (HERE / "index.html").write_text(page, "utf-8")
-    # Cloudflare Workersに置く版。同じ画面に、1分ごとの株価の取り次ぎを足したもの
-    syms = [r["code"] + ".T" for r in top] + ["^N225", "JPY=X"]
+    # Cloudflare Workersに置く版。同じ画面に、20秒ごとの株価の取り次ぎを足したもの
+    syms = [r["code"] + ".T" for r in top] + ["^N225", "JPY=X", BENCH]
     src = (HERE / "worker.src.js").read_text("utf-8")
     (HERE / "worker.js").write_text(src.replace("/*SYMS*/[]", json.dumps(syms)).replace('/*PAGE*/""', json.dumps(page, ensure_ascii=False)), "utf-8")
     for i, r in enumerate(top, 1):
