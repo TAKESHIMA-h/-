@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>長期投資レーダー</title>
+<meta name="claude:search" content="日本株の長期投資候補トップ10を、根拠・リスク・やめどきつきで並べるダッシュボード。過去に1年持った場合の損益の幅、金額シミュレーション、予想の答え合わせを見られる。紺色の帯に赤紫の印。株スクリーナー、投資ノート。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#e9edf8);--mut:light-dark(#4d5a7a,#a9b4d0);--line:light-dark(#d3d9e8,#263459);--soft:light-dark(#f1f3f9,#0f1b3d);--hot:light-dark(#d10d54,#ff5c94);--blue:light-dark(#2f5fd0,#7fa4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,b.n{font-family:"Red Hat Display","Zen Kaku Gothic New","Hiragino Sans",sans-serif;line-height:1.2;font-weight:700}
+h1{font-size:clamp(30px,5vw,46px);margin:0 0 10px}h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}
+p{margin:0 0 12px;max-width:44em}a{color:var(--blue)}small,.s{font-size:14px;color:var(--mut)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>div{max-width:1160px;margin:auto}
+.top{--ink:#fff;--mut:#bcc8e6;--line:#34487c;--hot:#ff5c94;--blue:#8fb0ff;background:#0b1f4b;color:#fff}.soft{background:var(--soft)}
+.warn{border:1px solid var(--hot);border-radius:6px;padding:12px 16px;margin:16px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.facts b{display:block;font-size:26px}
+.rg{display:grid;grid-template-columns:minmax(96px,190px) minmax(0,1fr) 62px;gap:12px;align-items:center;min-height:36px;font-size:15px}
+.rg span:last-child{text-align:right}.tr{position:relative;height:30px}
+.tr i{position:absolute;top:50%;transform:translateY(-50%);border-radius:4px}
+.wh{height:2px;background:var(--mut)}.bx{height:12px;background:var(--blue)}.md{width:4px;height:20px;background:#fff;margin-left:-2px}
+.zero{width:1px;height:100%;background:var(--mut);border-radius:0!important}.ls{height:2px;background:var(--hot)}
+.ax{height:20px;font-size:13px;color:var(--mut)}.ax em{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+details.t{border-top:1px solid var(--line)}details.t:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 84px;gap:12px;padding:16px 0;align-items:start;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b.n{font-size:30px}summary strong{font-size:19px;display:block;line-height:1.4}
+.sc{text-align:right}.sc b{font-size:24px}.sc u{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;text-decoration:none}.sc u i{display:block;height:100%;background:var(--blue)}
+.more{color:var(--blue);font-size:14px}details[open] .more{display:none}
+.in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 36px;padding:0 0 22px 56px}
+h3{font-size:16px;margin:10px 0 4px}ul{margin:0;padding-left:1.2em}li{margin-bottom:6px}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:18px}
+label{display:block;font-weight:500;margin-bottom:12px}
+input,select{display:block;width:100%;max-width:320px;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink);margin-top:4px}
+.res div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0}.res b{font-size:20px;white-space:nowrap}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.ev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.in{padding-left:0}summary{grid-template-columns:32px minmax(0,1fr) 62px}.rg{grid-template-columns:84px minmax(0,1fr) 46px;font-size:14px;gap:8px}table{font-size:13px}th,td{padding:8px 4px}}
+</style></head><body>
+<header class="band top"><div>
+<h1>長期で見る、次の候補トップ10</h1>
+<p id="sum"></p><p class="s" id="asof"></p>
+<section id="range"></section>
+<div class="facts" id="facts"></div>
+</div></header>
+<main>
+<section class="band"><div>
+<h2>トップ10と、その根拠</h2>
+<p>点数は「調べた根拠」60点と「株価の動き」40点の合計。上がる確率ではありません。押すと根拠、リスク、やめどきが開きます。</p>
+<div class="chips" id="chips"></div><div id="list"></div>
+</div></section>
+<section class="band soft"><div>
+<h2>「毎日1.1倍」は起こらない</h2>
+<p>1万円が毎日1.1倍になると、1年後(245営業日)は約138兆円。現実にはありえない額です。これをうたう投資話は詐欺を疑ってください。デイトレードで得をした人は少なく、<a href="https://www.cnbc.com/2020/11/20/attention-robinhood-power-users-most-day-traders-lose-money.html">ブラジルの約1,600人を1年追った研究では3%</a>でした。</p>
+<div class="sim"><div>
+<label>入れる金額(円)<input id="amt" type="number" inputmode="numeric" min="0" step="10000" value="100000"></label>
+<label>銘柄<select id="pick"></select></label>
+</div><div class="res" id="res" aria-live="polite"></div></div>
+</div></section>
+<section class="band"><div>
+<h2>予想の答え合わせ</h2>
+<p>選んだ10銘柄を、同じ日に市場全体(TOPIX連動の投信)を買った場合と比べます。ここで負け続けるなら、このアプリの予想は使わず市場全体を買うほうが合理的です。</p>
+<div class="scroll" id="grade"></div>
+</div></section>
+<section class="band soft"><div><h2>これから見る日</h2><div id="events"></div></div></section>
+<section class="band"><div>
+<h2>点数の付け方と、弱点</h2>
+<ul>
+<li>根拠60点: 業績に出ているか、国の政策や需要の追い風があるか、何年も続きそうか。各20点。AIが調べて付けた判断なので、間違えることがあります。</li>
+<li>株価40点: 5年間の伸び、市場全体より強いか、200日平均より上か、過去の暴落の浅さ。各10点を自動計算。</li>
+<li>候補は今うまくいっている会社から選んでいます。そのため過去の成績は、実力より良く見えます。</li>
+<li>株価が割高かどうか(PERなど)は点数に入っていません。良い会社でも、高く買えば損をします。</li>
+<li>情報源には報道や個人の分析も含みます。買う前に、会社の決算資料を必ず確認してください。</li>
+</ul>
+<p class="s" style="margin-top:14px">このページは調べものの補助で、投資の助言ではありません。生活費や借りたお金は使わないでください。</p>
+</div></section>
+</main>
+<script>
+{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P=(x,d=0)=>(x>0?'+':'')+(x*100).toFixed(d)+'%',Y=x=>Math.round(x).toLocaleString('ja-JP')+'円';
+const link=(u,t)=>/^https:\/\//.test(u)?`<a href="${E(u)}">${E(t)}</a>`:E(t);
+const short=r=>r.name.replace(/\(.*/,'').replace('フィナンシャル・グループ','').replace(/(製作所|業|グループ)$/,'');
+const has=D.top.filter(r=>r.m);
+$('sum').textContent=D.summary;
+$('asof').textContent=`調査日 ${D.researched_on}`+(D.bench?` / 株価は ${D.bench.date} の終値`:'');
+if(has.length){
+ const lo=-.8,hi=2,x=v=>(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*100;
+ const bar=(a,b,c)=>`<i class="${c}" style="left:${x(a)}%;width:${x(b)-x(a)}%"></i>`;
+ const rows=[...has.map(r=>[short(r),r.m]),...(D.bench?[['市場全体',D.bench]]:[])];
+ $('range').innerHTML=`<h2 style="font-size:22px;margin-top:22px">1年持っていたら、過去10年ではどうなったか</h2>
+ <p class="s">細い線は最悪から最高まで、赤い部分は損。青い帯は真ん中の半分、白い印は中央値。右の数字は損で終わった割合。+200%より上は切っています。</p>`+
+ rows.map(([n,m])=>{const h=m.hold,t=`最悪${P(h.worst)}、中央値${P(h.med)}、最高${P(h.best)}`;
+ return `<div class="rg" title="${E(n)} ${t}"><span>${E(n)}</span><span class="tr" role="img" aria-label="${t}"><i class="zero" style="left:${x(0)}%"></i>${bar(h.worst,h.best,'wh')}${h.worst<0?bar(h.worst,Math.min(0,h.best),'ls'):''}${bar(h.q1,h.q3,'bx')}<i class="md" style="left:${x(h.med)}%"></i></span><span>${Math.round(h.loss*100)}%</span></div>`}).join('')+
+ `<div class="rg"><span></span><span class="tr ax">${[-.5,0,1,2].map(v=>`<em style="left:${x(v)}%${v==2?';transform:translateX(-100%)':''}">${P(v)}</em>`).join('')}</span><span></span></div>`;
+}else $('range').innerHTML='<p class="warn">株価をまだ取得できていません。いまの順位は、調べた根拠の点数だけで付けています。</p>';
+const M=D.market||{},f=[];
+if(M['^N225'])f.push({k:'日経平均',v:Y(M['^N225'].close),n:`${M['^N225'].date} 1年で${P(M['^N225'].r1)}`});
+if(M['JPY=X'])f.push({k:'1ドル',v:M['JPY=X'].close.toFixed(1)+'円',n:M['JPY=X'].date});
+$('facts').innerHTML=[...f,...D.macro].map(m=>`<div>${E(m.k)}<b class="n">${E(m.v)}</b><small>${m.s?link(m.s,m.n):E(m.n)}</small></div>`).join('');
+const card=(r,i)=>{const m=r.m,nw=(D.news||{})[r.id]||[];return `<details class="t"><summary><b class="n">${i+1}</b><span><small>${E(r.theme)} ・ ${E(r.lens.join('、'))}</small><strong>${E(r.name)} <small>${E(r.code)}</small></strong>${E(r.why)} <span class="more">根拠とやめどき</span></span><span class="sc"><b class="n">${r.score}</b><small>/${m?100:60}</small><u><i style="width:${r.score/(m?1:.6)}%"></i></u></span></summary>
+<div class="in"><div><h3>根拠</h3><ul>${r.ev.map(e=>`<li>${E(e.t)} ${link(e.s,'出典')}</li>`).join('')}</ul>${nw.length?`<h3>最近のニュース(自動収集)</h3><ul>${nw.map(n=>`<li>${link(n.u,n.t)} <small>${E(n.d)}</small></li>`).join('')}</ul>`:''}</div>
+<div><h3>外れるとしたら</h3><p>${E(r.risk)}</p><h3>やめどき</h3><p>${E(r.exit)}</p><h3>株価</h3>${m?`<p>${Y(m.close)}(100株で${Y(m.close*100)})<br>1年 ${P(m.r1)} / 5年は年平均 ${P(m.cagr5)}<br>最高値から ${P(m.from_high)} / 過去最大の下落 ${P(m.maxdd)}</p>`:'<p>取得できていません</p>'}<p class="s">根拠 ${r.evidence}/60 ・ 株価 ${r.trend??'—'}/40</p></div></div></details>`};
+let lens='すべて';
+const lenses=['すべて',...new Set(D.top.flatMap(r=>r.lens))];
+const draw=()=>{
+ $('chips').innerHTML=lenses.map(l=>`<button type="button" data-l="${E(l)}" aria-pressed="${l===lens}">${E(l)}</button>`).join('');
+ $('list').innerHTML=D.top.map((r,i)=>lens==='すべて'||r.lens.includes(lens)?card(r,i):'').join('');
+};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){lens=b.dataset.l;draw();[...$('chips').children].find(x=>x.dataset.l===lens).focus()}};
+draw();
+const opts=[...(D.bench?[['市場全体(TOPIX連動)',D.bench]]:[]),...has.map(r=>[r.name,r.m])];
+$('pick').innerHTML=opts.map((o,i)=>`<option value="${i}">${E(o[0])}</option>`).join('')||'<option>株価の取得待ち</option>';
+const sim=()=>{const a=Math.max(0,+$('amt').value||0),o=opts[+$('pick').value];
+ $('res').innerHTML=o?[['1年後、最悪だった場合',o[1].hold.worst],['1年後、真ん中の結果',o[1].hold.med],['1年後、最高だった場合',o[1].hold.best],['最高値で買い、底まで下がった場合',o[1].maxdd]].map(([k,v])=>`<div><span>${k}<br><small>${P(v)}</small></span><b>${Y(a*(1+v))}</b></div>`).join('')+'<p class="s" style="margin-top:10px">過去約10年の実績を当てはめた金額です。次も同じになる保証はなく、最悪を下回ることもあります。</p>':'<p>株価を取得すると、過去の最悪と最高を金額で確認できます。</p>'};
+$('amt').oninput=$('pick').onchange=sim;sim();
+const g=(D.graded||[]).filter(r=>r.n);
+$('grade').innerHTML=g.length?`<table><thead><tr><th>期間</th><th>選んだ銘柄</th><th>市場全体</th><th>市場に勝った割合</th><th>件数</th></tr></thead><tbody>${g.map(r=>`<tr><td>${r.label}</td><td>${P(r.avg,1)}</td><td>${P(r.bench,1)}</td><td>${Math.round(r.win*100)}%</td><td>${r.n}</td></tr>`).join('')}</tbody></table>`:`<p class="warn">${D.log.length?`${E(D.log[0].date)} の終値から記録を始めました。`:'まだ記録がありません。株価を取得した日から始まります。'}成績は次の更新から出ます。良し悪しを判断できるのは、早くて1年後です。</p>`;
+$('events').innerHTML=D.events.map(e=>`<div class="ev"><b>${E(e.d.replace(/-/g,'/'))}</b><span><b>${E(e.t)}</b><br>${E(e.w)}</span></div>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,i=['amt','pick'],$=x=>document.getElementById(x);const s=()=>h?.snapshot(()=>({v:i.map(x=>$(x).value)}));i.forEach(x=>$(x).addEventListener('input',s));h?.ready?.(d=>{d?.v?.forEach((v,n)=>{const e=$(i[n]),o=e.value;e.value=v;if(e.value!==v)e.value=o});$('amt').dispatchEvent(new Event('input'))})</script>
+</body></html>

@@ -1,0 +1,418 @@
+{
+ "updated": "2026-12-23 20:48",
+ "prices": {
+  "1812": {
+   "r1": -0.09744847634934284,
+   "cagr5": 0.34671984521710986,
+   "maxdd": -0.6042504404732763,
+   "vs200": -0.051681031718699644,
+   "from_high": -0.321444520854541,
+   "hold": {
+    "worst": -0.39266324226700955,
+    "q1": -0.04287538410519076,
+    "med": 0.1333237283666764,
+    "q3": 0.4316368387695133,
+    "best": 1.9230912408929997,
+    "loss": 0.32701849345963013
+   },
+   "years": 10.0,
+   "close": 5068.0,
+   "date": "2026-12-23"
+  },
+  "3038": {
+   "r1": -0.28638036571070724,
+   "cagr5": -0.06944806077080934,
+   "maxdd": -0.4604850149389955,
+   "vs200": -0.06566652087734715,
+   "from_high": -0.41436826606697075,
+   "hold": {
+    "worst": -0.4429077415196754,
+    "q1": -0.024514365313400455,
+    "med": 0.12930365137274613,
+    "q3": 0.42188847163659804,
+    "best": 1.6768600042271178,
+    "loss": 0.29409111411817773
+   },
+   "years": 10.0,
+   "close": 2722.0,
+   "date": "2026-12-23"
+  },
+  "6501": {
+   "r1": 0.21701915368214886,
+   "cagr5": 0.37106720841470753,
+   "maxdd": -0.45113347668979586,
+   "vs200": 0.13500762372249908,
+   "from_high": -0.01864722834378707,
+   "hold": {
+    "worst": -0.38910461597120716,
+    "q1": 0.04037055157851377,
+    "med": 0.25432389390744037,
+    "q3": 0.4910614642579849,
+    "best": 1.3402584329936404,
+    "loss": 0.1980153360396933
+   },
+   "years": 10.0,
+   "close": 5789.0,
+   "date": "2026-12-23"
+  },
+  "6758": {
+   "r1": 0.05993855725020936,
+   "cagr5": 0.09450418686828277,
+   "maxdd": -0.3978495866436703,
+   "vs200": 0.16618559858693183,
+   "from_high": -0.08529558784848013,
+   "hold": {
+    "worst": -0.3103736689128529,
+    "q1": 0.010618764116192558,
+    "med": 0.1847915673845697,
+    "q3": 0.40496526239983743,
+    "best": 1.0787190239456375,
+    "loss": 0.2277852954442941
+   },
+   "years": 10.0,
+   "close": 4262.0,
+   "date": "2026-12-23"
+  },
+  "6857": {
+   "r1": 0.44809998432472087,
+   "cagr5": 0.6055962508243842,
+   "maxdd": -0.5136784048362655,
+   "vs200": -0.08129210925456931,
+   "from_high": -0.3511350059737156,
+   "hold": {
+    "worst": -0.35958909935253813,
+    "q1": 0.1540891676310303,
+    "med": 0.5089922745402937,
+    "q3": 1.182647467015593,
+    "best": 4.51207147572489,
+    "loss": 0.11502029769959404
+   },
+   "years": 10.0,
+   "close": 27155.0,
+   "date": "2026-12-23"
+  },
+  "6954": {
+   "r1": 0.08736294929629906,
+   "cagr5": 0.06421369885480299,
+   "maxdd": -0.6125164821421181,
+   "vs200": -0.042356866294608886,
+   "from_high": -0.2752063330483261,
+   "hold": {
+    "worst": -0.5095962744204638,
+    "q1": -0.09296867241054807,
+    "med": 0.03241014253848773,
+    "q3": 0.21853901691105881,
+    "best": 1.1981855313943224,
+    "loss": 0.44248985115020295
+   },
+   "years": 10.0,
+   "close": 6034.0,
+   "date": "2026-12-23"
+  },
+  "7011": {
+   "r1": -0.07750852674132314,
+   "cagr5": 0.7024143710848922,
+   "maxdd": -0.5488808795533031,
+   "vs200": -0.0969195686192309,
+   "from_high": -0.32326949782989556,
+   "hold": {
+    "worst": -0.48085999248684597,
+    "q1": -0.0036241695640074623,
+    "med": 0.21827395734668142,
+    "q3": 0.8033738326804158,
+    "best": 2.230109957603794,
+    "loss": 0.2584573748308525
+   },
+   "years": 10.0,
+   "close": 3493.0,
+   "date": "2026-12-23"
+  },
+  "7532": {
+   "r1": -0.2244975723187309,
+   "cagr5": 0.18659582803043562,
+   "maxdd": -0.4488891431494356,
+   "vs200": -0.11585148073408325,
+   "from_high": -0.3190829959143128,
+   "hold": {
+    "worst": -0.37298461541759487,
+    "q1": 0.06912687113069649,
+    "med": 0.23009904313628793,
+    "q3": 0.3521960353009679,
+    "best": 0.7396335476033811,
+    "loss": 0.19079837618403248
+   },
+   "years": 10.0,
+   "close": 743.7000122070312,
+   "date": "2026-12-23"
+  },
+  "8058": {
+   "r1": 0.4397560637011162,
+   "cagr5": 0.37468476410298557,
+   "maxdd": -0.3724408566301062,
+   "vs200": 0.03744950544413883,
+   "from_high": -0.12043937262132154,
+   "hold": {
+    "worst": -0.3083614807494516,
+    "q1": 0.012619149765565885,
+    "med": 0.2882476653038879,
+    "q3": 0.48559564348929407,
+    "best": 1.4078374998673615,
+    "loss": 0.2399639152007217
+   },
+   "years": 10.0,
+   "close": 5107.0,
+   "date": "2026-12-23"
+  },
+  "8306": {
+   "r1": 0.28792172813765204,
+   "cagr5": 0.41058009203803314,
+   "maxdd": -0.5367821821187138,
+   "vs200": -0.054326122777910824,
+   "from_high": -0.19199868489369287,
+   "hold": {
+    "worst": -0.39770228063842017,
+    "q1": -0.03664896067002077,
+    "med": 0.28433028938228544,
+    "q3": 0.5089076292944323,
+    "best": 1.0622403173497585,
+    "loss": 0.2674785746504285
+   },
+   "years": 10.0,
+   "close": 3030.0,
+   "date": "2026-12-23"
+  }
+ },
+ "bench": {
+  "r1": 0.18061295509398434,
+  "cagr5": 0.1725891982218748,
+  "maxdd": -0.32601966511039016,
+  "vs200": 0.0016188026785883824,
+  "from_high": -0.06852444038373684,
+  "hold": {
+   "worst": -0.23797443621314407,
+   "q1": 0.018097905740914966,
+   "med": 0.12388536936547712,
+   "q3": 0.2505210321790057,
+   "best": 0.6677501568516477,
+   "loss": 0.2109304426377597
+  },
+  "years": 10.0,
+  "close": 4078.0,
+  "date": "2026-12-23"
+ },
+ "market": {
+  "^N225": {
+   "close": 60196.62890625,
+   "date": "2026-12-23",
+   "r1": 0.21579186792670768
+  },
+  "JPY=X": {
+   "close": 161.7530059814453,
+   "date": "2026-12-23",
+   "r1": 0.016170506870476276
+  }
+ },
+ "news": {
+  "grid": [
+   {
+    "t": "北九州市において、区役所業務改革に向けた閉域環境での生成AI活用実証を開始：日立 - Hitachi Global",
+    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBka3RIS1JPeUxvSzZ1Q0pxSDNXbEQ0UGdTOS13VFNHbUNDT0R6NkNBMVdmWGNOYTdCRzFLdXFHTUdNOFcwTWI0WXF0ZW1qRWl5aXJIc25XSzBtMEd2VjJZNnpnX1JxVE00OEE?oc=5",
+    "d": "22 Dec 2026"
+   },
+   {
+    "t": "OpenAI、日立製作所及び富士通による表敬訪問 - 内閣府ホームページ",
+    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1kWmFiZ0Rmemt3OFhRSEpyT050N2NIeVJGUUZQdkIwb3czdE5DQWhFRUF0NWFHUXZFMUxXM1NXdDJESjZKM0xTTnBWNkI3WUpUVGpjQklwS1RrdHAxZE1MZk5QR0VyUnNNS2EwRDdmQWRSXzdF?oc=5",
+    "d": "17 Dec 2026"
+   },
+   {
+    "t": "日立と東芝が台湾向け高速鉄道車両12編成の追加契約を約1,240億円で締結 - 東芝",
+    "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeTZtWno2VDA2UTgteEpFUDV1MXNVVjdBY00tYThwTzF3aGpKcUFpLXhhUW0yb09IRUZPSWJfRTNPZ1U4TE5KQk5QNEQyNjRHMm5OZjJ4a29lS0RpZVRIQ1pnLWlud2ozUnF1TUVXaGViZ1NUU3QzT2ZXdzJCdlhpU2Z6c1lBdw?oc=5",
+    "d": "17 Dec 2026"
+   }
+  ],
+  "defense": [
+   {
+    "t": "三菱重工業に公取委が勧告 発注なしでも下請け36社に固定台などを無償保管させる 最長10年以上 - Yahoo!ニュース",
+    "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4wWkpJTEZGNUxEVTNZM1VOQkdxY0x6MG9HbVN6dkpyRzJjcEhBZkhpeDJ4aFFDeWNQZE9ya0xqdlFiaXl6RmV2aTQxWlZkNTRTRS00Q1FudUVUdlM3Ri1iLWJZdzA2Z21TNVdrSFowNloyV0p4U2ZkenB2X3BLWGc?oc=5",
+    "d": "16 Dec 2026"
+   },
+   {
+    "t": "三菱重工業株が急伸 初の防衛産業戦略決定を好感 - 日本経済新聞",
+    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9NRVR6RDhjVTg3MERhOFVjRDJfTFFmNjBMT1lpaU9STEIxbTdGU2xYU2lOVzdqMEJwRE9UNEU5RUg2OXBqWGNGZUY5cjFqOWg0NUhfQzlZYm14bnN3WXhZY2s1dGUxN0hzQWlCZQ?oc=5",
+    "d": "21 Dec 2026"
+   },
+   {
+    "t": "農業が地球温暖化に打ち勝つための先進技術 - Spectra by MHI",
+    "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcFB3VzZib3VycWEzcUU2S0J1SjNLQ01yNmtBeXNIUkh6bVptWHpjMV9yYnNTY3RzUENQRGhQdWpiNEI4SndJNnRtZ3VLTEdpUS1ZcldCbGVSUFo5QlV0VGREeE5kWkZoNW5NcVR4ejZFN3RRLUZKbzdaSEtMbG1vd2tVZ3g4T3JFNkltcW9HVGRZa1BXanpZ?oc=5",
+    "d": "21 Dec 2026"
+   }
+  ],
+  "bank": [
+   {
+    "t": "三菱UFJフィナンシャル・グループの保有銘柄一覧 - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBiZEtoV3oybVpOOVV6Y3ctV21JV1lrVTJIbV93bUZOQ0cxTktnRlFTMUxlaWwxc1A2X3pxNTBndnlBbU9pSDFVZDBvb3RTY3NTcWhnVzJCTzFabUU?oc=5",
+    "d": "17 Dec 2026"
+   },
+   {
+    "t": "ＭＵＦＧ、中小向けデジタルサービス開始 3年で預金残高1兆円超に - Reuters",
+    "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdGVqcGN5YWRHTFBmWlBTdzUzakRuTkJyZEV5WHRFT3JaYS1UN1ZWV1J2RFNqeFlEZ3FSbl9vNWxLMDAwdTdyckM1Q2dpQUs2azV5MzdPNVJrZlg5S3lxTVlwcktGTlRxUVJ5eGF0RlJ4dzNNN2dFWnNyUXYtdUhCM2dsWmlWaWJWMlV0SllkLXNGZw?oc=5",
+    "d": "17 Dec 2026"
+   },
+   {
+    "t": "Third Intelligence、MUFGおよび三菱UFJ銀行の法人向けデジタル金融サービス「BizMO」において、AIを活用して経営判断を支援する「BizMO AI」機能を共同で開発 - PR TIMES",
+    "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB1TUF6N3RyeGlMaDdLel95MXlldEQzUmhLejlkemFaMDJMdFlDenFUd3A4V1FjRk1raFNrcmdEcEk2LXdoSUQ5T3lCYjJvYmlOam1LdWlVZG1fWGtJemxVamdRRERibGZ1Z20w?oc=5",
+    "d": "17 Dec 2026"
+   }
+  ],
+  "robot": [
+   {
+    "t": "フィジカルAI株が国産モデル開発で大幅高 ファナック2カ月ぶり高値 - 日本経済新聞",
+    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB6aTJQMERzdzY0dU5PMXVVaWd1MUx6RGVXOFhtQXp5X0hwS284UU4wWUxNTVhZLVhLbkNUSkNSeERiOWZwbTZvWG41SkI4Tl9ZYWtUbUNJM2ttM1ZsVHRveTJTS0ljSFJiNVRKVg?oc=5",
+    "d": "21 Dec 2026"
+   },
+   {
+    "t": "ファナック(株)【FANUY】：株価・株式情報 - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9jYklCQjR6WGdtcWFLR2VsbS0xR1FlUWN5dlNscldFUFFXRk5VWGItX1k3UEstaDkzbFZBNm44LXlBVWpaaDNJOTNQZ29VMEZn?oc=5",
+    "d": "23 Dec 2026"
+   },
+   {
+    "t": "インタビュー／日立製作所・網谷憲晴氏、ファナック・安部健一郎氏 - 日刊工業新聞",
+    "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBGQWJfdnY2bDFxRVhrNkhLM1ZyRlNwa1hQNjVoLTdLemxqMENyUU1RSEJOQWNub2QzeVV1Vks3SWFwTklLYktpNWtDeVlTM3hMbzEydjdIeHQ?oc=5",
+    "d": "17 Dec 2026"
+   }
+  ],
+  "trade": [
+   {
+    "t": "三菱商事、素材・社会インフラ部門を来春統合 事業の見直しを推進 - 日本経済新聞",
+    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1Sa0JJaURaZnVJd3ZoSy16SGFHZVg1ZFVtcjZkM1ZkOUt4WVlRV2ZzNjY3QkpkWGhqaTN3am1ESWJPb1Y4R2htLWgtSjJ6dlZ2akhLV1JfdDk0Nmh6RGhzWkpKXzY3Smd2U0ZkTQ?oc=5",
+    "d": "18 Dec 2026"
+   },
+   {
+    "t": "【27年の商社業界】三菱商事・三井物産が「純利益1兆円時代」へ突入！王座陥落の伊藤忠が踏み切った巨額投資の勝算 - ダイヤモンド・オンライン",
+    "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1HNUlhNkFJWExRYmd3bDhmeWdXazhPa1Zyelp6NDVzbWNsRENlMTZkbU9aYXRscXA3akJiaW5NVWdlXzZUZGNqQ25teWE?oc=5",
+    "d": "21 Dec 2026"
+   },
+   {
+    "t": "常任幹事8社インタビュー〈パート1〉三菱商事・三菱重工業【三菱ブランドの血脈－広報が受け継ぐ彌太郎の志＃8】 - ニュースイッチ by 日刊工業新聞社",
+    "u": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1zRmxIb0lGaVlsV291ZUl4X3BMa1Z4YjI5bHNQc1RSd0RPMTYzLXFOWHVZQmt1Mmd2R2hKQnBuTDNPdw?oc=5",
+    "d": "17 Dec 2026"
+   }
+  ],
+  "chip": [
+   {
+    "t": "【アドバンテスト／注目銘柄の最新決算を読む】半導体テスター「世界シェア70％超」へ 海外売上高比率99％、来期業績の鍵を握る「世界のAI投資拡大」（マネーポストWEB） - Yahoo!ニュース",
+    "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jOE0xX29uZklEME9ycGdZcGV5QU9YWnhOLWVYREVyRVJhQUw4RWtxTUlGSFpxNWJtTTZKREJLR1lubVpDV0hVdFdUbmNDZGZIT1U0OWV1azREVzlDOFBxeTFZQThtbC1vOXM5NEJvSXY2TW1lUGxpQ04zWU53S0U?oc=5",
+    "d": "16 Dec 2026"
+   },
+   {
+    "t": "アドバンテスト、日経平均比率が再び上限超過 10月にウエート引き下げへ - BigGo ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1kTFE5U1JCcldQLWZ0dlJPRVVndC1wY29JR3dXMGxWeWZ3MHJtUVJlemREb0JvdlJzWHRkeEU5ejJ2Q2hvSmFnaUpBRUJkbTRXb3pLcnpjVDJIV1paSFlaQmd2SjFkTlJqNGZPdkV2VXJPOVJt?oc=5",
+    "d": "21 Dec 2026"
+   },
+   {
+    "t": "アドバンテスト株、4日続伸 NVIDIA株高で見直し買い - 日本経済新聞",
+    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB3eUZHd2xNbHJTd2psc1JxaTFncmxLb3JpM2gteXNRaHNQYm5sZG9sbFVVR2NYampTaEFrN1JQVTBJSk5qM2NpemVadkwwMWozdGpvb1FBY1JwdzNpbFJXUzluWS1nX1RRRnp3Sw?oc=5",
+    "d": "21 Dec 2026"
+   }
+  ],
+  "ip": [
+   {
+    "t": "ソニーの強みは、変化し続ける力にある。 社長 CEOの十時 裕樹がトップアナリストと語る、変革を支える力と成長戦略 - Sony",
+    "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBES214Y21QTFRzMkpQaWwyOGYxMW5MUXBIbzNBMU5oV2lxRDdMSmJ1eGpDNTJhbzdubEd2TUtzRDVubElmRUxmMFlfN3JYa2RRdG1tZEM2R2pRMzlBTUE?oc=5",
+    "d": "21 Dec 2026"
+   },
+   {
+    "t": "ソニーグループの本社ビル 売却へ - Yahoo!ニュース",
+    "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43UmZuVGl1VUFBems2YjBjUElZT0VlTDRhTXgzY2djTEJmeUpkbmtHSkZTMVpUZXRDNndodkZMb0xqRWRKWW1EYThPSmtYZXFh?oc=5",
+    "d": "22 Dec 2026"
+   },
+   {
+    "t": "【速報】ソニーグループの本社ビル売却へ - 47NEWS",
+    "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5GeGFRTWpVVkFYRGM1TWVOWkYzaGF0QmFxOFFHdHBGalpMWjlNZXlHbDdqZERndHNJT1NneG1vSnhydUJjU1VsZmwxRQ?oc=5",
+    "d": "22 Dec 2026"
+   }
+  ],
+  "inbound": [
+   {
+    "t": "「ドン・キホーテ」など展開の会社 顧客74万件余の情報漏えい - NHKニュース",
+    "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55ZFpwSlpIbkdiREFaVlBmamFvOUZSdzBoeE04NzV0dVRiR25CcUNfN1U0UlVPaVNTRkRYeTBzaDlRUmZqcFZSVUNWTEdaRHhndG5oblNvR1FNOG9FSXpj?oc=5",
+    "d": "19 Dec 2026"
+   },
+   {
+    "t": "ドン・キホーテなど展開PPIH 不正アクセスで顧客・取引先情報約75万件流出 電話番号・氏名・銀行口座番号・パスポート番号など含まれる（TBS NEWS DIG Powered by JNN） - Yahoo!ニュース",
+    "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBVZHhCVVlEVmlmZ3FaRFBOZFc1MTBpZmlFNm5GSEw1alJKaDBQaTMwOHYyV2VETDZqaUlYQjBLVUVxRk50RFJQZE16M0NpSkxON0ItNmh4MTB4UUhmTFhURlI2TDI1MUhQMVNILTAyenZhUHBqUldqNngwTkV5MVk?oc=5",
+    "d": "20 Dec 2026"
+   },
+   {
+    "t": "PPIH、majica会員情報と取引先情報の漏えいを公表 - 激流オンライン",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5SM240dnhuLUpqbzd5YlA3Q3QwdG8xV1RrY0swcDlyalR2b2pRY1dKZDJVQjJEcTV5WEJFM0RLOGpTUzZWalNXVTZyZmIyTlg1eWc?oc=5",
+    "d": "21 Dec 2026"
+   }
+  ],
+  "build": [
+   {
+    "t": "鹿島建設の保有銘柄一覧 - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA3Q0tzRHpzd05lS0dhM21hck5rYzFwZHVhSkZ1WWNtRVpPWmZ3NkdZZXNlQzFvNkFMNnlzM2lyVWMzMTAtb2d1dHFBaW1SQkt4OHMyTnRObzNCbFk?oc=5",
+    "d": "20 Dec 2026"
+   },
+   {
+    "t": "なぜ紀平梨花は鹿島建設と契約したのか？新所属先の全貌と新たな挑戦の現在地 - abvmucet25.co.in",
+    "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1pRVZiUXk2WUFDOVFkZWdnR3dXTUZvYjE5bzlEUFY2YnZVUkFSTEZrZXVhY0dKT1RoaVptaGpsVVl0NE1BVHQ4UmNBNHUzQU5WWWNIRGFfV2U3MmFUcGNid2wxNndyWmcwZVNUekhyMmQ1UQ?oc=5",
+    "d": "22 Dec 2026"
+   },
+   {
+    "t": "【ゼネコン】特許資産規模ランキング2026 トップ3は鹿島建設、大成建設、竹中工務店 - ニコニコニュース",
+    "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAtdG5yQlgxcHFUT0RiaDBHUGNfXzlxTDhGWkpQNDRFZ3FJVnBHLVFUeVktUFhQeEFWUWhNTDFqcmpaSTJNMmF5MVBLRHlXT0NhTW94Zg?oc=5",
+    "d": "18 Dec 2026"
+   }
+  ],
+  "food": [
+   {
+    "t": "神戸物産が大幅反落､11月経常益大幅減を嫌気 - 四季報オンライン",
+    "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4zUEdQcUdaUXlsWVVSQm5DT2JlQk5jLTFUY0loWGs4SGItUU1JZ3BYdnQtcGc5dVRhczZhT3NpM2xub3IxZ090ZUtlVjVHdW8xT1JVTS11Zw?oc=5",
+    "d": "23 Dec 2026"
+   },
+   {
+    "t": "神戸物産[3038]：2026年11月度 月次IRニュース 2026年12月22日(適時開示) ：日経会社情報DIGITAL - 日本経済新聞",
+    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBTZnQ2dEZXVGdOdG5GTjgzaTNlei0zMDVlbS1ZeVlhOHFiLVAzZG5kcF94U2xtLWxoQ3RqTlNJeVJXeFFCLTB1VVg0TlFUaWIxaU8zN2FweThGSDgzb09lajN2V0FBM1hPcnc?oc=5",
+    "d": "22 Dec 2026"
+   },
+   {
+    "t": "神戸物産の保有銘柄一覧 - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9UQk5jTzdxY1ZBbmxNWGVFcnVnTFdsQkRvNTV6dkYxTDhmY2t2R200Z2ZfZHBqWHhwZndqc04wOEdZNlpQUkhUNGN1XzdJVjNob25nS0MxRlJTdGhv?oc=5",
+    "d": "17 Dec 2026"
+   }
+  ]
+ },
+ "graded": [
+  {
+   "label": "最新まで",
+   "n": 0,
+   "avg": null,
+   "bench": null,
+   "win": null
+  },
+  {
+   "label": "1か月後",
+   "n": 0,
+   "avg": null,
+   "bench": null,
+   "win": null
+  },
+  {
+   "label": "3か月後",
+   "n": 0,
+   "avg": null,
+   "bench": null,
+   "win": null
+  },
+  {
+   "label": "1年後",
+   "n": 0,
+   "avg": null,
+   "bench": null,
+   "win": null
+  }
+ ],
+ "errors": []
+}
