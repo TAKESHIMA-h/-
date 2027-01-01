@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-31 18:44",
+ "updated": "2027-01-01 18:45",
  "prices": {
   "1812": {
    "r1": -0.10661801258368797,
    "cagr5": 0.3533380976524889,
-   "maxdd": -0.6042505766268387,
-   "vs200": -0.04464448045347047,
+   "maxdd": -0.6042505248911244,
+   "vs200": -0.04464448177146041,
    "from_high": -0.3209089600975201,
    "hold": {
-    "worst": -0.3926633398060222,
-    "q1": -0.044298686119842334,
-    "med": 0.13247779303088336,
-    "q3": 0.4290603189989164,
-    "best": 1.9230912408929997,
+    "worst": -0.3926632317974872,
+    "q1": -0.044298382382720325,
+    "med": 0.13247785008078194,
+    "q3": 0.42906021992723775,
+    "best": 1.923091520194708,
     "loss": 0.3291253381424707
    },
    "years": 10.1,
@@ -21,16 +21,16 @@
   },
   "3038": {
    "r1": -0.2704586326196451,
-   "cagr5": -0.06723410263184249,
-   "maxdd": -0.4604850149389955,
+   "cagr5": -0.06723409109902623,
+   "maxdd": -0.46048495826157365,
    "vs200": -0.0359229595542897,
-   "from_high": -0.40006095147970167,
+   "from_high": -0.4000608884545783,
    "hold": {
-    "worst": -0.4429077415196754,
+    "worst": -0.442907800554154,
     "q1": -0.026476594772159356,
-    "med": 0.1266043634219276,
-    "q3": 0.4218885067206346,
-    "best": 1.6768602625696691,
+    "med": 0.12660412514908237,
+    "q3": 0.42188843655255703,
+    "best": 1.6768600695505715,
     "loss": 0.2962128043282236
    },
    "years": 10.1,
@@ -40,15 +40,15 @@
   "6501": {
    "r1": 0.22537124482838555,
    "cagr5": 0.3990036479505983,
-   "maxdd": -0.45113355419586965,
+   "maxdd": -0.45113347668979586,
    "vs200": 0.171551147752663,
    "from_high": 0.0,
    "hold": {
-    "worst": -0.3891045642354438,
-    "q1": 0.040370745661935326,
-    "med": 0.2530892842105641,
-    "q3": 0.49106173307988077,
-    "best": 1.3402582876579636,
+    "worst": -0.3891047020971431,
+    "q1": 0.04037074966028986,
+    "med": 0.25308926034466794,
+    "q3": 0.49106215590765223,
+    "best": 1.3402584082677973,
     "loss": 0.19792605951307485
    },
    "years": 10.1,
@@ -57,16 +57,16 @@
   },
   "6758": {
    "r1": 0.06989412493860869,
-   "cagr5": 0.09292077491018547,
-   "maxdd": -0.3978495866436703,
-   "vs200": 0.1654344766864233,
+   "cagr5": 0.09292079433481293,
+   "maxdd": -0.3978495459469754,
+   "vs200": 0.1654344762994009,
    "from_high": -0.08057397896360596,
    "hold": {
     "worst": -0.3103736689128529,
-    "q1": 0.010618884453685862,
+    "q1": 0.010618824284942763,
     "med": 0.1835246475093375,
-    "q3": 0.403733777704089,
-    "best": 1.0787192687032827,
+    "q3": 0.403733708181812,
+    "best": 1.0787194955998514,
     "loss": 0.22768259693417492
    },
    "years": 10.1,
@@ -80,9 +80,9 @@
    "vs200": -0.08062693786763275,
    "from_high": -0.34982078853046594,
    "hold": {
-    "worst": -0.3595891903201377,
-    "q1": 0.1562439110808842,
-    "med": 0.5070753486374191,
+    "worst": -0.3595891576091752,
+    "q1": 0.15624360351560407,
+    "med": 0.5070750688343135,
     "q3": 1.1826473172704914,
     "best": 4.51207147572489,
     "loss": 0.11496844003606853
@@ -93,15 +93,15 @@
   },
   "6954": {
    "r1": 0.06120535230255508,
-   "cagr5": 0.07858115589524628,
+   "cagr5": 0.07858120489945031,
    "maxdd": -0.6125165272276467,
    "vs200": -0.0036948020749429933,
    "from_high": -0.24625782894899673,
    "hold": {
-    "worst": -0.5095962744204638,
-    "q1": -0.0929687195248925,
-    "med": 0.032410070491132315,
-    "q3": 0.2163020728705931,
+    "worst": -0.5095963195059925,
+    "q1": -0.09296867241054807,
+    "med": 0.03241028663319834,
+    "q3": 0.21630191073632798,
     "best": 1.1981855313943224,
     "loss": 0.44229035166816955
    },
@@ -112,15 +112,15 @@
   "7011": {
    "r1": -0.07956463926091706,
    "cagr5": 0.7035373654807404,
-   "maxdd": -0.5483002464764857,
+   "maxdd": -0.5483003102212121,
    "vs200": -0.07646563984086174,
    "from_high": -0.3139700234227485,
    "hold": {
-    "worst": -0.48085995254025937,
-    "q1": -0.003857661503174903,
-    "med": 0.21762811332194176,
+    "worst": -0.48085999401600177,
+    "q1": -0.003858189263058698,
+    "med": 0.21762827074555413,
     "q3": 0.8033738326804158,
-    "best": 2.230109957603794,
+    "best": 2.2301101574068283,
     "loss": 0.2587917042380523
    },
    "years": 10.1,
@@ -130,14 +130,14 @@
   "7532": {
    "r1": -0.18239559241609216,
    "cagr5": 0.19595468158921658,
-   "maxdd": -0.44888926902951487,
-   "vs200": -0.08666375408356364,
-   "from_high": -0.30210455444824136,
+   "maxdd": -0.44888908502249447,
+   "vs200": -0.08666375341248811,
+   "from_high": -0.30210463281297195,
    "hold": {
-    "worst": -0.3729845228259444,
-    "q1": 0.06499788432088027,
-    "med": 0.2293646804400753,
-    "q3": 0.3521958634213649,
+    "worst": -0.37298471672780775,
+    "q1": 0.064997736706778,
+    "med": 0.22936458886683697,
+    "q3": 0.3521960632743819,
     "best": 0.7396335363727822,
     "loss": 0.19296663660955815
    },
@@ -146,17 +146,17 @@
    "date": "2026-12-30"
   },
   "8058": {
-   "r1": 0.5337631531980687,
+   "r1": 0.533763261909715,
    "cagr5": 0.3838038962914314,
-   "maxdd": -0.372440839384267,
-   "vs200": 0.07266260609793296,
+   "maxdd": -0.3724407890307304,
+   "vs200": 0.07266260662965629,
    "from_high": -0.09012751234745275,
    "hold": {
-    "worst": -0.30836137681010234,
-    "q1": 0.01261923797454556,
-    "med": 0.2896291315215618,
+    "worst": -0.3083614287797809,
+    "q1": 0.012619239073804023,
+    "med": 0.2896295357637615,
     "q3": 0.485894569985728,
-    "best": 1.4078377163910796,
+    "best": 1.4078376797164571,
     "loss": 0.23985572587917042
    },
    "years": 10.1,
@@ -165,16 +165,16 @@
   },
   "8306": {
    "r1": 0.28824084552168494,
-   "cagr5": 0.4236847531005221,
+   "cagr5": 0.4236848186790134,
    "maxdd": -0.5367822267951431,
    "vs200": -0.0355924009801879,
    "from_high": -0.17333198784503234,
    "hold": {
-    "worst": -0.39770224228083306,
-    "q1": -0.03664884598507279,
+    "worst": -0.39770229050482997,
+    "q1": -0.03664890114606234,
     "med": 0.28656296441938545,
-    "q3": 0.508907395756452,
-    "best": 1.0622401040197245,
+    "q3": 0.5089073483855593,
+    "best": 1.0622405373186803,
     "loss": 0.2673579801623084
    },
    "years": 10.1,
@@ -183,17 +183,17 @@
   }
  },
  "bench": {
-  "r1": 0.19106384614134475,
-  "cagr5": 0.17834945098145027,
-  "maxdd": -0.32601971557950715,
+  "r1": 0.19106376306484107,
+  "cagr5": 0.17834948233471803,
+  "maxdd": -0.3260194648768825,
   "vs200": 0.02217965134338651,
   "from_high": -0.047738693467336724,
   "hold": {
-   "worst": -0.23797428498124307,
-   "q1": 0.01814365939343565,
+   "worst": -0.2379744002238232,
+   "q1": 0.018143660945387996,
    "med": 0.12429301455143738,
    "q3": 0.2503291478337022,
-   "best": 0.6677501568516477,
+   "best": 0.6677498973673262,
    "loss": 0.21074007220216606
   },
   "years": 10.0,
@@ -207,51 +207,51 @@
    "r1": 0.2113298772495633
   },
   "JPY=X": {
-   "close": 162.46400451660156,
-   "date": "2026-12-31",
-   "r1": 0.027199971443194304
+   "close": 162.5500030517578,
+   "date": "2027-01-01",
+   "r1": 0.0258368857185447
   }
  },
  "news": {
   "grid": [
+   {
+    "t": "(株)日立製作所【6501】：株価・株式情報（夜間PTS含む） - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1Td3ZhMk5EWTVIUEtCdHVpS1FHMlBVYzB3Qkh3REFWREtRV0NQSThxVDE2b2o5TG05SUxUSHpWTzR0Y3M5U1ZQZ0pYazlBQm9QREE?oc=5",
+    "d": "30 Dec 2026"
+   },
    {
     "t": "日立製作所株が10カ月ぶり上場来高値 業績拡大期待で見直し買い - 日本経済新聞",
     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9jM3RGRzBuX2p1M0VxdS13SDlxQWFDN2l6MF9kSW03NjBjbXgtSXJERFM5eHd6Sks0bGMyS24zMXVEREw5X2pCbmpaRkpBNjExczlFcTE2RmtTbm5BTzdSTVR3RF8yQkdFYU03Qg?oc=5",
     "d": "30 Dec 2026"
    },
    {
-    "t": "日立製作所／AIエージェント開発、サプライチェーン最適化を横断的に支援 - 物流ニュースのLNEWS",
-    "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5IcDZldmlLTHVYZXJVZU02dHY4RHdpdkNrSkRoaHdaYU54UzRlRTBtdEcxVUwtWWw2bzhiVmNXTHJycVltT0VBZk5BcmtyWjhCVjBtUg?oc=5",
-    "d": "25 Dec 2026"
-   },
-   {
-    "t": "(株)日立製作所【HTHIY】：株価・株式情報 - Yahoo!ファイナンス",
-    "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1sbW5DNlQwVHN5dlZ4RkdjaXVnbjJ4TGtWVWstLVdjcWtGcjdSdmlXSXRKVmdIdl9Fa0lIZ0YyUm5WU1lLZ1hFSWhmU2Q1eHhy?oc=5",
-    "d": "31 Dec 2026"
+    "t": "日立はなぜSakana AIと組んだのか？ フィジカルAIの「停止リスク」に備えるセキュリティ戦略（1/3 ページ） - ITmedia",
+    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5FZE1hVnVMU3BqS0Q4S0o0OFZKWng3VGpDdkQ4cFZMWFhpMEpTVWhVU1JDeFFPbVRlZ1JtWEI4NUp1UDhSWjJmaHQ3U2F5Z0RGeFAwWlhRZFB5azhYUklGS1VXUnh5T0ZGTGEzQS1KV0VadWx2?oc=5",
+    "d": "27 Dec 2026"
    }
   ],
   "defense": [
    {
-    "t": "三菱重工と三菱造船、山口県および下関市と新工場建設に関する協定を締結 - Mitsubishi Heavy Industries, Ltd.",
-    "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9DMUp1VzhtUjN5SHBwU1E5ZHZqeDRaQlRMak5HeDc4S2l3Tk5OUV94TGxWbHk4SVl4d3ZJWEJmZFc0UXZlQVRDaWxrZWtWLU5teEJ3?oc=5",
-    "d": "24 Dec 2026"
-   },
-   {
-    "t": "岩崎弥太郎命名の「長崎造船所」名称廃止へ 三菱重工が組織改編（西日本新聞me） - Yahoo!ニュース",
-    "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1FR3ZiSGZtSkM1aXRlSVFEaXZudlBYUk5NYVM1MDZwSjZfOTlmZ1VOVVpoS29TSlFnNXA2S1ZyRWU3RjdkaXJwVVR4RjVjNUl0UnQ1eTZvbzZLRmVYZVpJNDkwNURuTUNTQl9UUGVHdEVxUXE2cllMU2UwTlRNMFE?oc=5",
-    "d": "25 Dec 2026"
+    "t": "三菱重工業(株)【7011】：株価・株式情報（夜間PTS含む） - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE01a0RZRWNtbVg5UWhTQl9OcV9PWFRiR2h2dGptenF3SXBjby1JSjBvcS1uN2paUjctd3dKX0cxcHpTdTFrVlRTTE5kd0tCMnJDTkE?oc=5",
+    "d": "30 Dec 2026"
    },
    {
     "t": "U-21チーム ベトナム・タイキャンプ supported by 三菱重工 実施について - 浦和レッズ",
     "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5IRjBOQzRSdW96N0c0ckNpNFVETXh2M25LM3RTMHNrYkg4NWt1SjNfRUVuUm5RVUFHT1pyVTBSZ2VkSUJqTlBuVmd3Qk1tTVRpeXFHOWRhTjZLYWlKWXZhOE1Sc01BQQ?oc=5",
     "d": "28 Dec 2026"
+   },
+   {
+    "t": "三菱重工業(株)【7011】：掲示板 - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE03cDRMM2RrZnB1Yk1uTzlKSS1nV3llejU0TEUtN24ya0RfakZRb3lWVkIwSklzNzBROXkxdjJWcmFIalJlOGZCVVdSUWFnT1RzeHBTZzFZTS1ZZw?oc=5",
+    "d": "30 Dec 2026"
    }
   ],
   "bank": [
    {
-    "t": "金融庁、三菱UFJ銀の改善命令解除 銀証の情報共有違反 - ニッキンONLINE",
-    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Cd3pwMGQ0LVMtSmcwbHpiX0ctdlJkSlRmeDVVVGtpc3c2a2NsLTFLYml6YU1iQWlLUDlkaUQyeFBRUFBZMnBmMzBYdDZ6SE1KdVI0N0NR?oc=5",
-    "d": "25 Dec 2026"
+    "t": "(株)三菱ＵＦＪフィナンシャル・グループ【8306】：株価・株式情報（夜間PTS含む） - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1FenpfMXBKZXdCTGdxZng4UnRVdmhxckE0UmxXMG56MUNZR1EycHp1Yk1weFhmTmVtOXlmakJkd09Hckx3LTF6SFQwT28waFowUnc?oc=5",
+    "d": "30 Dec 2026"
    },
    {
     "t": "三菱ＵＦＪフィナンシャル・グループ[8306]：2027年3月期 中間決算短信（連結）＜米国会計基準＞ 2026年12月29日(適時開示) ：日経会社情報DIGITAL - 日本経済新聞",
@@ -259,16 +259,16 @@
     "d": "29 Dec 2026"
    },
    {
-    "t": "三菱UFJカード、Google Play Pointsと“ステータスマッチ” - Impress Watch",
-    "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA0ZjFVQ21tOTlPOWxULVJhYmNEOGJSRE5NQ1NzNldOSFVzTmVGdC1SSGpEMERvNmcxcVFHSlE3VHFkQ013a1lrVWpkVk5SQWUxU19jeTBlUy04aUdIQzl6TTJJdks?oc=5",
+    "t": "金融庁、三菱UFJ銀の改善命令解除 銀証の情報共有違反 - ニッキンONLINE",
+    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Cd3pwMGQ0LVMtSmcwbHpiX0ctdlJkSlRmeDVVVGtpc3c2a2NsLTFLYml6YU1iQWlLUDlkaUQyeFBRUFBZMnBmMzBYdDZ6SE1KdVI0N0NR?oc=5",
     "d": "25 Dec 2026"
    }
   ],
   "robot": [
    {
-    "t": "【日本株】2027年･新春の｢おすすめ大型株｣2銘柄！ 株価下落で割安になったフィジカルAIの本命株｢ファナック｣、ゲーム事業が好調な｢ソニーグループ｣に注目！ (ダイヤモンド・ザイ) - Yahoo!ニュース",
-    "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWWZxTzFuWThjLUNxNTVaWnRKVUFlbFg3Q3VZYThNTFR1TjNsTDhsSTFSRVFYdXV0Y292ZWlSbHpqbHNYLWhFVWNrdlFqc3VHbHRsSW9RaV9OeVVUWkhKZVd0eWJMVDN3RWY0OXZrM2JCZHluLVk5OXNtejRpNE5YUm1ySVNuX3NFWkdpb2Rn?oc=5",
-    "d": "29 Dec 2026"
+    "t": "ファナック(株)【6954】：株価・株式情報（夜間PTS含む） - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5QRzgyVmF5TTNTbm01TGZWblkzbHBRTGJjQl9zYVcxaW55VGlMbHFMaXNNUUVoTFlYZkcxU18tREQydUpncHR1WWFiYTA5V2RETXc?oc=5",
+    "d": "30 Dec 2026"
    },
    {
     "t": "ファナック（6954）の株価が好決算でも14％下落｜今後は受注2,819億円に注目 - 日本投資機構株式会社",
@@ -276,33 +276,33 @@
     "d": "29 Dec 2026"
    },
    {
-    "t": "[実践！ リスキリング:第２シリーズ]第３回：簡単だけれど、四苦八苦 - robot digest",
-    "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB5VmFPck5OZ0VvQWpiU0UxdFlwcFFqRlRpU2ZnV3BHbktqdldJYXllb3RJY21zR0pLcUlzUUlRcDRhRVhKSkR3d1ZRZjNyVHp2aXhVb25XSmJvejllaEdXSXc5OWZLeGxLUUZR?oc=5",
-    "d": "27 Dec 2026"
+    "t": "【日本株】2027年･新春の｢おすすめ大型株｣2銘柄！ 株価下落で割安になったフィジカルAIの本命株｢ファナック｣、ゲーム事業が好調な｢ソニーグループ｣に注目！ - ダイヤモンド・オンライン",
+    "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9WOW1LQ3g5LU00Qlg4YmlpeGhhd3NqYjJzZDJtSUxKLWFhQzJKWUNkN0ZkSTlDRjQ3d3p4MFBsLTIzdFR6Nm1RSGhNNDFYeDJadEZr?oc=5",
+    "d": "28 Dec 2026"
    }
   ],
   "trade": [
    {
-    "t": "三菱商事、米国でIP輸出に再挑戦 「流通まで関わる」に勝算 - 日本経済新聞",
-    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9vZjhlSGZCLUNUUzNqbGxIMGpfaGZwYjNPNG1pQS16eDB6ekpTWWdjUGs0TTN1R2NjT2ljSnRHWHh4cmpzV1RrSGE3OTQ5bmhacjhOWFZ2VndEbUFmMHFaMEtESVZ0eUpwTEpMcw?oc=5",
-    "d": "29 Dec 2026"
-   },
-   {
-    "t": "三菱商事(株)【MTSUY】：株価・株式情報 - Yahoo!ファイナンス",
-    "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1mS2dERDhJUEpRcDJORFk4NEpnS01xNlVJZ0hkMnlWMDQzLWt0cXlDV3dZSUs2NFRkTlFFRUR2SnRNRkRBeVBFT1Z6elA4UURB?oc=5",
+    "t": "三菱商事 - Mitsubishi Corporation",
+    "u": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOenMzWnNUeTVHblIxT2gyY1VUOHBER0RKbnVIQ0F2WDQyNlJNcWdOdnRYRE5Ia3pGOG1WZ0V2cklDaE9IMGhybXgxb1dqNld4VTNMNWx3dTBRV0hsOFFEeUp4VWVoUFU4X1RRNjlzUDJybEU4UzMtRlp1bGYzSms2eUt4R0J5NUxkdlYxRk43aWd5dkdBa1J1Mk5hNEZPdE8xaEE2QWk5ZjQ2RW5GR3BkaDhvaWwxTXh3LXQ1RHdFLUtmcGloakQtbHlsY3ZkcEp2NWlwRlJfM1lObk1Sa3pwd05vX2c2WWlmWXNEdi15YUprbUMzcVZWN1ZPQmo4ajUtQkd1MHVWbGJ4Q2h3?oc=5",
     "d": "31 Dec 2026"
    },
    {
-    "t": "復興支援から地域の自立へ…三菱商事復興支援財団が育んだワイナリー「復興の願いをワインに託して」 - 現代ビジネス",
-    "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1jYVNGLVJEVXIzZ0ExZVhkMjdhMmxPRl93c1NSVFdTT2JSNG5WRG5sZ1Z5VEliTnVHWVYtQ1puLTltbXFuLUtyQk1kVmROUzQ?oc=5",
-    "d": "25 Dec 2026"
+    "t": "三菱商事・中西社長がファンドと総合商社3つの違いを熱弁「単なる集合じゃない」、過去最高益1.2兆円へ飛躍する原動力の正体 - ダイヤモンド・オンライン",
+    "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE05V2xBdDNsYTRZMk43NTQtNTdia3Q3czNUamdtQi1FQVFMNHRwa3V1RVJhejN1MTEzV21ZTVlsZTdmVXNnY0VGaE1sbEg?oc=5",
+    "d": "31 Dec 2026"
+   },
+   {
+    "t": "三菱商事、米国でIP輸出に再挑戦 「流通まで関わる」に勝算 - 日本経済新聞",
+    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9vZjhlSGZCLUNUUzNqbGxIMGpfaGZwYjNPNG1pQS16eDB6ekpTWWdjUGs0TTN1R2NjT2ljSnRHWHh4cmpzV1RrSGE3OTQ5bmhacjhOWFZ2VndEbUFmMHFaMEtESVZ0eUpwTEpMcw?oc=5",
+    "d": "29 Dec 2026"
    }
   ],
   "chip": [
    {
-    "t": "アドバンテストで「労災」、スギ薬局で「過労死」…… それでも規制緩和と“静かな昇進”が進む日本企業の危うさ - ITmedia",
-    "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1KSmRNZFBLQnRVOTFscy1SVmpaS1NDYVN5bmc0UC1Tc2xicVJDNE5hclJuU2FpYThaMzA1Vm1tQXRMZF9GSjJaZ3RQTFFvZGlycThPRTBmckw1OWhWNV9SZlo4N2xHaU1OSjZ3bDNTeXFxdw?oc=5",
-    "d": "24 Dec 2026"
+    "t": "アドバンテストなど半導体関連が軟調､米国株安が波及 - 四季報オンライン",
+    "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5rMHh5dVUzcDJ4XzlXMFhFRGNwOV9sVFlqN0M1WTRuMXdocWg3RHBCck1YTk5KU3h2aDVXcHN1T0FJZUlhZDBHcXZTYXdRclhmNnJmVmdEZw?oc=5",
+    "d": "30 Dec 2026"
    },
    {
     "t": "アドバンテスト株が一時2.8%安 米半導体株安波及、持ち高調整売り - 日本経済新聞",
@@ -310,33 +310,33 @@
     "d": "30 Dec 2026"
    },
    {
-    "t": "アドバンテストなど半導体関連が軟調､米国株安が波及 - 四季報オンライン",
-    "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5rMHh5dVUzcDJ4XzlXMFhFRGNwOV9sVFlqN0M1WTRuMXdocWg3RHBCck1YTk5KU3h2aDVXcHN1T0FJZUlhZDBHcXZTYXdRclhmNnJmVmdEZw?oc=5",
-    "d": "30 Dec 2026"
+    "t": "アドバンテスト(6857)株価は今後どうなる？高値からの下落と推論AI需要を分析 - 日本投資機構株式会社",
+    "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1NSnh5WUNtMXZNeXJYaEdsYUVZa1hMd1FRM0t5eVJpel9oN1FoMlBvOXJFUVVySFFKVDl3dzVPbWtYbzYtWHVVbjZaV1NZWXN3VXZJOF9lRWpFQQ?oc=5",
+    "d": "29 Dec 2026"
    }
   ],
   "ip": [
    {
-    "t": "【日本株】2027年･新春の｢おすすめ大型株｣2銘柄！ 株価下落で割安になったフィジカルAIの本命株｢ファナック｣、ゲーム事業が好調な｢ソニーグループ｣に注目！ (ダイヤモンド・ザイ) - Yahoo!ニュース",
-    "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWWZxTzFuWThjLUNxNTVaWnRKVUFlbFg3Q3VZYThNTFR1TjNsTDhsSTFSRVFYdXV0Y292ZWlSbHpqbHNYLWhFVWNrdlFqc3VHbHRsSW9RaV9OeVVUWkhKZVd0eWJMVDN3RWY0OXZrM2JCZHluLVk5OXNtejRpNE5YUm1ySVNuX3NFWkdpb2Rn?oc=5",
-    "d": "29 Dec 2026"
+    "t": "ソニー、CDPの気候変動に関する調査において、6年連続で最高評価を獲得 | ニュースリリース | ソニーグループポータル - Sony",
+    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YYV9xcjhVc0d2b0QweDQ4TTdVTUhnSU9vUzNHWGdrUEFnZ3VCN3B6M3U5VkJ4X1pTNmlxTjhxVzNaZDdhZG1XSVk4UFJ5azZCM2FuMTJuU1h2NGFzZlhTRWhmaVM4RmVodnc?oc=5",
+    "d": "26 Dec 2026"
    },
    {
-    "t": "タレントXの応募者管理サービスで情報漏洩 ソニーGや日立にも影響 - 日本経済新聞",
-    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9FcTVKUHg0SmI4S0JrNlZKTXl2RlpYbTRvaXRtNHY0X05KMWE0MHRrVERSN0JoQU5IV3B4N2FIWThtemVPdHZtQ2Itb3RQcFlIX19kQ1VIcFZvbXMwSUxzOFpUcnhTZ0lqRVlVTw?oc=5",
-    "d": "29 Dec 2026"
+    "t": "ソニーグループ(株)【6758】：掲示板 - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zb3c3d3VzSFdjRVpNTXpIbjlHSmg1ZmtmSk9vWTdOWmNGd2VjU2YxUmt1QnY4UDNGOHgzVGY1S0UyT0M4bEpsbzdwdjE2SlpITG9NQkJVcVpxdw?oc=5",
+    "d": "30 Dec 2026"
    },
    {
-    "t": "【年間ランキング】2026年一番売れたソニー製品はこれだっ！＜金額編＞ - www.call-t.co.jp",
-    "u": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5iYzBYUTUzTXVMLVNGa0dNdVdVSDVCekh5d3Etd0xva2VzOHR5bU5ORFVvSDJ0UlRKMU5HbER3Zk9nZXBSTjNsSnRnam9UTEhSNk5XUWRUcjFRWV9NVGRmZ0tn?oc=5",
-    "d": "31 Dec 2026"
+    "t": "PS5のSIEなどソニーグループ5社が「アメリカ政府」を訴える。任天堂に続き、トランプ関税の“全額返還”を求めて - AUTOMATON",
+    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9rM29ST2JoNGdvYjFCV3N0VmNGcmp3ODRWa0I2NlExN0xGcXJTUUpJSkNXUlNuZFJJVnFROC02NmlBOS02UDRqd1ZNT1hrSTQ0cGs5VTFYb29kOG1UQ05oMVFac3dvQU5zdVVqWQ?oc=5",
+    "d": "01 Jan 2027"
    }
   ],
   "inbound": [
    {
-    "t": "PPIHとトライアルHDの通期決算を大解剖！ 強力な成長の源泉と背景 - ダイヤモンド・チェーンストアオンライン",
-    "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5RZXJXdjA5dFlrZG1ocnhScG4tNk5OczdUX0VRS0hJdnY5M285WHdrUjhsbzFhc3Y1ZmJ1Ym0yUlZpZGhqa0JkV2dSWVJIY09DUE8tenJxX25odUZa?oc=5",
-    "d": "25 Dec 2026"
+    "t": "(株)パン・パシフィック・インターナショナルホールディングス【7532】：株価・株式情報（夜間PTS含む） - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1uR3BJM1VvSU1OMWxYNkg4ZjNfakFtVlk1aUdjb3dsbXBUdTl3OU82YmJXUzNiUUNSaHIxcVBOTzR4dF9zaEJ6azFNdVlzcGQ5RUE?oc=5",
+    "d": "30 Dec 2026"
    },
    {
     "t": "「ドンキ」が「オリンピック」を買収！“買われた側”と“買った側”が再生に挑んだ【激動の6カ月】：ガイアの夜明け - テレビ東京",
@@ -344,33 +344,33 @@
     "d": "25 Dec 2026"
    },
    {
-    "t": "無印がドンキを逆転、成長エンジンは東アジア ヴェリタスEYE（12月25日） - 日本経済新聞",
-    "u": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9NU2lMZGdkZ18xZEhZLWUybVBMNlViY1EtckI5SWtkNy1DWC15MWhNRjJiZFhQc0VVTUQxOElGOFdSQm13bFhqUmFJeWtvSnFCbGlnZHBMR3B6LUtsZ1U0Sy1CaTdBODl0b2p1NGZwMldDdUVQclg1YUpwRWFSZw?oc=5",
-    "d": "25 Dec 2026"
+    "t": "新店／MEGAドン・キホーテOlympic高井戸店／ダブル体制で挑むオリンピック転換1号店 - 激流オンライン",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE84WV9rZmNvODh0d2ZNTXhmWHQ0U01WU0x6TmoyRU0xQ1VPQUM5M0U2dU00ejRHQmhGRG02N044VkdXYVNZOFlVaEx5X1ctNWk2Q0E?oc=5",
+    "d": "27 Dec 2026"
    }
   ],
   "build": [
    {
-    "t": "不動テトラ[1813]：鹿島建設株式会社による当社株式に対する公開買付けに関する賛同の意見表明及び応募推奨のお知らせ 2026年12月25日(適時開示) ：日経会社情報DIGITAL - 日本経済新聞",
-    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9yOXdGYl9XLUFBUGdhWHFVenNBSnQtZzZoVVlTdE4wQThWS2xJZmtBT2lYaW9mX1NRNG9WamZVbW43MWZyX3dseTZ1X096Rnh1bXM5Rnd5QVFQdXZmUWVfVmg5ZG84VURLeXc?oc=5",
+    "t": "鹿島【1812】：株価・株式情報（夜間PTS含む） - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE44SVd6bnR5azJpY1lwZTNtOWJIYjRtVDNkUkdXaHN0VXc3U2JzOVFHcUNrZS01d3FRYVZpXzd0LTkyVXllS29JMDhHeEluYVJmRHc?oc=5",
+    "d": "30 Dec 2026"
+   },
+   {
+    "t": "鹿島建設が不動テトラを626億円で非公開化へ 買付価格は前日終値の約2倍、賛同表明 - ビジネス+IT",
+    "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA4bjBmd0taOERud1o5MExDVGxFeDdNX0ZqN1p3YTVPMEJ4NHhWTzN5di12Zi1IYUo1OVVTVWU5WkZ4dmpvUWdzN2dvWmFjdEFlOHAw?oc=5",
     "d": "25 Dec 2026"
    },
    {
-    "t": "鹿島が不動テトラにＴＯＢ、連結子会社化へ 買付価格は前日終値の2倍 - Reuters",
-    "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQY2p5eXpjZTFPY2ZLVlBzLWt3N0xCVlFXTXR2b1J0WFM1LWI3UnRVSU1GWE1OSWlXOWZ6VGg0Rm5UR3R1R1poMDhxcTVKU1dqQTd3djRYVTdzZmNpY0s0NEhRWXpyWjJZR1AwYWlNSEVSSTJQZW80X0c5c1dCXzNJUnNDQk5FQQ?oc=5",
-    "d": "25 Dec 2026"
-   },
-   {
-    "t": "不動テトラ－買い気配 鹿島建設が1株5800円でTOB 上場廃止へ(トレーダーズ・ウェブ) - Yahoo!ファイナンス",
-    "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNc3lwcGxzbGtFQ3k4RnFNNVBZa0RQdkMyOVE0N3dIblhKS2Y3T3Z3MWpPTjN0bFlrcE5RM0dVVnhZc0h4SF9YUkFpRUxCYllrMExGaFpBMFRNSWVTaExCdVBUSDhmNzdxOHJndVZVRG9LSmpNNGwtbDd1NnN5eXlMMVROazRHa3M?oc=5",
-    "d": "28 Dec 2026"
+    "t": "鹿島、不動テトラにTOB - 建設通信新聞Digital",
+    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBITEYxQ3AyY205Zjhrek5OLW9ucl8xdFJxRjZuRk84NWtObzBnelVTVkN4UUlxY0J0RXB1TElPbVBkTEpZeTJuLWZPOUd5bXhtTjJWYkhR?oc=5",
+    "d": "29 Dec 2026"
    }
   ],
   "food": [
    {
-    "t": "神戸物産－ＳＢＩが目標株価引き下げ 機内食・都市型小型店の進ちょくに注目 - TradingView",
-    "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5XMVl4OVJBS0VhU3RaSk9WODNRZ3VTQjFuRzhXcjRSNG11anhtV0RsVEZnZkJFVnN4cFB3dlh4VTlpNUxaVHB0TXd2aGMtckU0M2pyNFRUYm5BRU90OUQzYmJVUHpxeUtKaW42bV9waw?oc=5",
-    "d": "25 Dec 2026"
+    "t": "(株)神戸物産【3038】：株主優待 - Yahoo!ファイナンス",
+    "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlcUpmYkdXbjZOVGFzMFBSNDJZaUFwekdLY0M0Ym9VclZhTjBwNmt2eGlQaWZhdG40ZU1jNm5IUUNqYmliYWU3RXhvVktnbnVTM29rNTRiRUVLc2tHYUdj?oc=5",
+    "d": "30 Dec 2026"
    },
    {
     "t": "ニトリＨＤや神戸物産は後場強含む、介入警戒感続くなかで為替が一時的にドル安・円高方向に振れる - 株探",
@@ -378,9 +378,9 @@
     "d": "30 Dec 2026"
    },
    {
-    "t": "前場コメント No.6 平和堂、ＦＩＸＥＲ、かんぽ、アズジェント、ギックス、神戸物産(トレーダーズ・ウェブ) - Yahoo!ファイナンス",
-    "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNelRUMkdrQUM5VUV5VEE5b2xHd213RGxrYlh3ZzFqR0lCQW1JRnBHTDRMeXdFcTU3NlRBcWNjanBwVTVqYTJtNV96VVhGM0ZpX1pWenNod1ZfdUFOQ3VIdW96VUo2ODhpc0JCVHpVOXgzNXlrblFEUWJBM3hoTHBCOVlBUVNmVWM?oc=5",
-    "d": "25 Dec 2026"
+    "t": "神戸物産の株価は今後どうなる？直近減益と通期達成に必要な22.5%増益を分析 - 日本投資機構株式会社",
+    "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5LX2FYZy1saGFGTmRLZDlKalZxNWpQSUtHU05hbEZQOEhaMkt2UGhhN2hqd3B0Y0w3T1IxNldwVndjdl9hVzdlNGI3VVVkOWd5WDBHOEtTRk9Fdw?oc=5",
+    "d": "29 Dec 2026"
    }
   ]
  },
@@ -922,481 +922,217 @@
    ]
   },
   "JPY=X": {
-   "p": 162.46,
-   "prev": 162.378,
-   "t": 1798710295,
+   "p": 162.55,
+   "prev": 162.75,
+   "t": 1798796653,
    "pts": [
     [
-     1798675200,
-     162.39999389648438
+     1798772400,
+     162.86399841308594
     ],
     [
-     1798675500,
-     162.4080047607422
+     1798773600,
+     162.86399841308594
     ],
     [
-     1798675800,
-     162.41400146484375
+     1798775100,
+     162.86399841308594
     ],
     [
-     1798676100,
-     162.36199951171875
+     1798781400,
+     162.5500030517578
     ],
     [
-     1798676400,
-     162.34300231933594
+     1798781700,
+     162.5500030517578
     ],
     [
-     1798676700,
-     162.36399841308594
+     1798782000,
+     162.5500030517578
     ],
     [
-     1798677000,
-     162.36099243164062
+     1798782300,
+     162.5500030517578
     ],
     [
-     1798677300,
-     162.3730010986328
+     1798782600,
+     162.5500030517578
     ],
     [
-     1798677600,
-     162.3470001220703
+     1798782900,
+     162.5500030517578
     ],
     [
-     1798677900,
-     162.33599853515625
+     1798783200,
+     162.5500030517578
     ],
     [
-     1798678200,
-     162.29600524902344
+     1798783500,
+     162.5500030517578
     ],
     [
-     1798678500,
-     162.31199645996094
+     1798783800,
+     162.5500030517578
     ],
     [
-     1798678800,
-     162.33799743652344
+     1798784100,
+     162.5500030517578
     ],
     [
-     1798679100,
-     162.31399536132812
+     1798784400,
+     162.5500030517578
     ],
     [
-     1798679400,
-     162.30299377441406
+     1798784700,
+     162.5500030517578
     ],
     [
-     1798679700,
-     162.28900146484375
+     1798785000,
+     162.5500030517578
     ],
     [
-     1798680000,
-     162.24899291992188
+     1798785300,
+     162.5500030517578
     ],
     [
-     1798680300,
-     162.3090057373047
+     1798785600,
+     162.5500030517578
     ],
     [
-     1798680600,
-     162.302001953125
+     1798785900,
+     162.5500030517578
     ],
     [
-     1798680900,
-     162.33999633789062
+     1798786200,
+     162.5500030517578
     ],
     [
-     1798681200,
-     162.2570037841797
+     1798786500,
+     162.5500030517578
     ],
     [
-     1798681500,
-     162.29800415039062
+     1798786800,
+     162.5500030517578
     ],
     [
-     1798681800,
-     162.3090057373047
+     1798787100,
+     162.5500030517578
     ],
     [
-     1798682100,
-     162.3509979248047
+     1798787400,
+     162.5500030517578
     ],
     [
-     1798682400,
-     162.3159942626953
+     1798788000,
+     162.5500030517578
     ],
     [
-     1798682700,
-     162.35299682617188
+     1798788300,
+     162.5500030517578
     ],
     [
-     1798683000,
-     162.3470001220703
+     1798788600,
+     162.5500030517578
     ],
     [
-     1798683300,
-     162.36900329589844
+     1798788900,
+     162.5500030517578
     ],
     [
-     1798683600,
-     162.35499572753906
+     1798789200,
+     162.5500030517578
     ],
     [
-     1798683900,
-     162.36300659179688
+     1798789500,
+     162.5500030517578
     ],
     [
-     1798684200,
-     162.34300231933594
+     1798789800,
+     162.5500030517578
     ],
     [
-     1798684500,
-     162.3699951171875
+     1798790100,
+     162.5500030517578
     ],
     [
-     1798684800,
-     162.3820037841797
+     1798790400,
+     162.5500030517578
     ],
     [
-     1798685100,
-     162.37399291992188
+     1798790700,
+     162.5500030517578
     ],
     [
-     1798685400,
-     162.4010009765625
+     1798791000,
+     162.5500030517578
     ],
     [
-     1798685700,
-     162.39500427246094
+     1798791300,
+     162.5500030517578
     ],
     [
-     1798686000,
-     162.3800048828125
+     1798791600,
+     162.5500030517578
     ],
     [
-     1798686300,
-     162.35899353027344
+     1798791900,
+     162.5500030517578
     ],
     [
-     1798686600,
-     162.37600708007812
+     1798792200,
+     162.5500030517578
     ],
     [
-     1798686900,
-     162.36199951171875
+     1798792500,
+     162.5500030517578
     ],
     [
-     1798687200,
-     162.3730010986328
+     1798793100,
+     162.5500030517578
     ],
     [
-     1798687500,
-     162.33399963378906
+     1798793400,
+     162.5500030517578
     ],
     [
-     1798687800,
-     162.30499267578125
+     1798793700,
+     162.5500030517578
     ],
     [
-     1798688100,
-     162.31300354003906
+     1798794000,
+     162.5500030517578
     ],
     [
-     1798688400,
-     162.34300231933594
+     1798794300,
+     162.5500030517578
     ],
     [
-     1798688700,
-     162.36399841308594
+     1798794600,
+     162.5500030517578
     ],
     [
-     1798689000,
-     162.34100341796875
+     1798794900,
+     162.5500030517578
     ],
     [
-     1798689300,
-     162.34100341796875
+     1798795200,
+     162.5500030517578
     ],
     [
-     1798689600,
-     162.33900451660156
+     1798795500,
+     162.5500030517578
     ],
     [
-     1798689900,
-     162.36700439453125
+     1798795800,
+     162.5500030517578
     ],
     [
-     1798690200,
-     162.36900329589844
+     1798796100,
+     162.5500030517578
     ],
     [
-     1798690500,
-     162.39199829101562
-    ],
-    [
-     1798690800,
-     162.39100646972656
-    ],
-    [
-     1798691100,
-     162.39999389648438
-    ],
-    [
-     1798691400,
-     162.38999938964844
-    ],
-    [
-     1798691700,
-     162.38800048828125
-    ],
-    [
-     1798692000,
-     162.39100646972656
-    ],
-    [
-     1798692300,
-     162.39300537109375
-    ],
-    [
-     1798692600,
-     162.41000366210938
-    ],
-    [
-     1798692900,
-     162.38400268554688
-    ],
-    [
-     1798693200,
-     162.39300537109375
-    ],
-    [
-     1798693500,
-     162.4080047607422
-    ],
-    [
-     1798693800,
-     162.3979949951172
-    ],
-    [
-     1798694100,
-     162.4080047607422
-    ],
-    [
-     1798694400,
-     162.41700744628906
-    ],
-    [
-     1798694700,
-     162.4320068359375
-    ],
-    [
-     1798695000,
-     162.41799926757812
-    ],
-    [
-     1798695300,
-     162.4320068359375
-    ],
-    [
-     1798695600,
-     162.43299865722656
-    ],
-    [
-     1798695900,
-     162.41799926757812
-    ],
-    [
-     1798696200,
-     162.3990020751953
-    ],
-    [
-     1798696500,
-     162.41000366210938
-    ],
-    [
-     1798696800,
-     162.41299438476562
-    ],
-    [
-     1798697100,
-     162.41200256347656
-    ],
-    [
-     1798697400,
-     162.3769989013672
-    ],
-    [
-     1798697700,
-     162.38900756835938
-    ],
-    [
-     1798698000,
-     162.41600036621094
-    ],
-    [
-     1798698300,
-     162.4080047607422
-    ],
-    [
-     1798698600,
-     162.41000366210938
-    ],
-    [
-     1798698900,
-     162.40499877929688
-    ],
-    [
-     1798699200,
-     162.4219970703125
-    ],
-    [
-     1798699500,
-     162.43099975585938
-    ],
-    [
-     1798699800,
-     162.4459991455078
-    ],
-    [
-     1798700100,
-     162.43699645996094
-    ],
-    [
-     1798700400,
-     162.4219970703125
-    ],
-    [
-     1798700700,
-     162.43899536132812
-    ],
-    [
-     1798701000,
-     162.4149932861328
-    ],
-    [
-     1798701300,
-     162.4320068359375
-    ],
-    [
-     1798701600,
-     162.4459991455078
-    ],
-    [
-     1798701900,
-     162.41299438476562
-    ],
-    [
-     1798702200,
-     162.43499755859375
-    ],
-    [
-     1798702500,
-     162.44500732421875
-    ],
-    [
-     1798702800,
-     162.4320068359375
-    ],
-    [
-     1798703100,
-     162.44500732421875
-    ],
-    [
-     1798703400,
-     162.4530029296875
-    ],
-    [
-     1798703700,
-     162.43699645996094
-    ],
-    [
-     1798704000,
-     162.4949951171875
-    ],
-    [
-     1798704300,
-     162.48899841308594
-    ],
-    [
-     1798704600,
-     162.51400756835938
-    ],
-    [
-     1798704900,
-     162.4969940185547
-    ],
-    [
-     1798705200,
-     162.47000122070312
-    ],
-    [
-     1798705500,
-     162.50399780273438
-    ],
-    [
-     1798705800,
-     162.50100708007812
-    ],
-    [
-     1798706100,
-     162.5489959716797
-    ],
-    [
-     1798706400,
-     162.552001953125
-    ],
-    [
-     1798706700,
-     162.52699279785156
-    ],
-    [
-     1798707000,
-     162.5290069580078
-    ],
-    [
-     1798707300,
-     162.51800537109375
-    ],
-    [
-     1798707600,
-     162.4980010986328
-    ],
-    [
-     1798707900,
-     162.50900268554688
-    ],
-    [
-     1798708200,
-     162.5019989013672
-    ],
-    [
-     1798708500,
-     162.51699829101562
-    ],
-    [
-     1798708800,
-     162.50399780273438
-    ],
-    [
-     1798709100,
-     162.4770050048828
-    ],
-    [
-     1798709400,
-     162.49600219726562
-    ],
-    [
-     1798709700,
-     162.47300720214844
-    ],
-    [
-     1798710000,
-     162.46200561523438
-    ],
-    [
-     1798710295,
-     162.4600067138672
+     1798796653,
+     162.5500030517578
     ]
    ]
   },
